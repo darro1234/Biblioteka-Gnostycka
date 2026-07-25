@@ -1,7 +1,7 @@
 {
   "name": "gnostyk-biblioteka",
   "private": true,
-  "version": "1.7.54",
+  "version": "1.7.69",
   "description": "Testy zabezpieczające Biblioteki Gnozy",
   "scripts": {
     "test": "node --test tests/*.test.js",

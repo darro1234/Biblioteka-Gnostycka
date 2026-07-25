@@ -4241,6 +4241,122 @@ body[data-theme="dark"] .dictionary-status-basic {
   margin-top: auto;
 }
 
+/* Home reading room */
+.home-reading-room {
+  padding: clamp(1rem, 2.5vw, 1.35rem);
+  border: 1px solid rgba(214, 170, 86, 0.22);
+  border-radius: 1rem;
+  background:
+    radial-gradient(circle at 92% 10%, rgba(216, 160, 82, 0.12), transparent 34%),
+    rgba(255,255,255,.025);
+}
+.home-section-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.home-section-heading h3 {
+  margin: .18rem 0 .3rem;
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(1.65rem, 3vw, 2.1rem);
+  font-weight: 700;
+  line-height: 1.05;
+}
+.home-section-heading p {
+  max-width: 45rem;
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.home-article-card {
+  display: grid;
+  grid-template-columns: 3.4rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: clamp(1rem, 2.5vw, 1.4rem);
+  border: 1px solid rgba(214, 170, 86, 0.2);
+  border-radius: .9rem;
+  background: rgba(8, 7, 6, 0.24);
+}
+.home-article-mark {
+  width: 3.4rem;
+  height: 3.4rem;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(216, 160, 82, 0.34);
+  border-radius: 50%;
+  color: var(--accent);
+  background: rgba(216, 160, 82, 0.08);
+}
+.home-article-mark .material-symbols-rounded {
+  font-size: 1.55rem;
+}
+.home-article-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .42rem;
+  color: var(--accent);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.home-article-copy h4 {
+  margin: .38rem 0 .55rem;
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(1.3rem, 2.5vw, 1.65rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+.home-article-copy > p {
+  max-width: 55rem;
+  margin: 0 0 .9rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.home-article-button {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+}
+.reading-room-all-button {
+  margin-top: 1rem;
+}
+.library-reading-room-panel {
+  display: block;
+}
+.library-reading-room-panel[hidden] {
+  display: none;
+}
+.reading-room-article-list {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1rem, 2.5vw, 1.35rem);
+}
+body[data-theme="light"] .home-reading-room,
+body[data-theme="sepia"] .home-reading-room {
+  border-color: var(--border);
+  background:
+    radial-gradient(circle at 92% 10%, rgba(132, 86, 39, 0.09), transparent 34%),
+    var(--panel);
+}
+body[data-theme="light"] .home-article-card,
+body[data-theme="sepia"] .home-article-card {
+  border-color: var(--border);
+  background: rgba(255,255,255,.34);
+}
+@media (max-width: 620px) {
+  .home-article-card {
+    grid-template-columns: 1fr;
+  }
+  .home-article-mark {
+    width: 2.8rem;
+    height: 2.8rem;
+  }
+}
+
 /* v1.2.4: Codex list rows with aligned statuses, without hand cursor */
 .codex-work-list {
   list-style: none;
@@ -5014,6 +5130,123 @@ body[data-theme="dark"] ::-moz-selection {
   font-family: var(--serif);
   font-size: 1.08rem;
   line-height: 1.35;
+}
+
+.addenda-featured-item {
+  border-color: color-mix(in srgb, var(--gold) 58%, var(--line));
+  background: color-mix(in srgb, var(--gold) 9%, var(--surface));
+}
+
+.translation-comparison-article {
+  padding-bottom: 2.5rem;
+}
+
+.translation-comparison-article h3 {
+  font-family: var(--serif);
+}
+
+.translation-comparison-article h2 {
+  margin: .25rem 0 1rem;
+  font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(1.65rem, 4vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.translation-article-kicker {
+  margin: 0;
+  color: var(--gold);
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.translation-article-lead {
+  margin: 0 0 2rem;
+  font-family: var(--serif);
+  font-size: 1.13rem;
+  line-height: 1.75;
+}
+
+.translation-article-part {
+  margin-top: 2rem;
+}
+
+.translation-article-part h3 {
+  margin: 0 0 .85rem;
+  font-size: 1.25rem;
+}
+
+.translation-article-part p {
+  margin: 0 0 1rem;
+  line-height: 1.75;
+}
+
+.translation-term-list {
+  display: grid;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.translation-term-card {
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--gold) 4%, var(--surface));
+}
+
+.translation-term-card h4 {
+  margin: 0 0 .9rem;
+  color: var(--reader-heading-color);
+  font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 1.08rem;
+  line-height: 1.35;
+}
+
+.translation-term-choice,
+.translation-term-reason {
+  min-width: 0;
+}
+
+.translation-term-choice {
+  margin-bottom: .9rem;
+  padding: .7rem .8rem;
+  border-left: 3px solid var(--gold);
+  border-radius: 0 8px 8px 0;
+  background: color-mix(in srgb, var(--gold) 9%, var(--surface));
+}
+
+.translation-term-choice span,
+.translation-term-reason > span {
+  display: block;
+  margin-bottom: .25rem;
+  color: var(--muted);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.translation-term-choice strong {
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+
+.translation-term-reason p {
+  margin: 0;
+  overflow-wrap: break-word;
+  line-height: 1.7;
+}
+
+.translation-article-note {
+  margin-top: 2rem;
+  padding: 1rem 1.1rem;
+  border-left: 3px solid var(--gold);
+  border-radius: 0 10px 10px 0;
+  background: color-mix(in srgb, var(--gold) 8%, var(--surface));
+  color: var(--muted);
+  line-height: 1.65;
 }
 
 

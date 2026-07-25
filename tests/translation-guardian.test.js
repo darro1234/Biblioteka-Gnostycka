@@ -832,3 +832,70 @@ test("version 1.7.54 preserves corrections found by the translation comparison",
     assert.doesNotMatch(audited, obsoletePattern);
   }
 });
+
+test("version 1.7.56 preserves the complete Coptic-based Polish translation of Thomas 1-114", () => {
+  const context = { window: {} };
+  vm.createContext(context);
+  vm.runInContext(read("books/gospel-of-thomas/data.js"), context);
+  const book = context.window.GNOSTYK_BOOK_MODULES["gospel-of-thomas"];
+  const pages = book.data.pages;
+  const firstTen = pages.filter(page => page.number >= 1 && page.number <= 10);
+
+  assert.equal(firstTen.length, 10);
+  for (const page of firstTen) {
+    assert.match(page.source, /Polski przekład z koptyjskiego tekstu Nag Hammadi Codex II/u);
+  }
+
+  const expected = new Map([
+    [1, /odnajdzie wykładnię tych słów, nie zakosztuje śmierci/u],
+    [2, /będzie panował nad Całością/u],
+    [3, /Królestwo zaś jest wewnątrz was i na zewnątrz was/u],
+    [4, /siedmiodniowego dziecka o miejsce życia/u],
+    [5, /Rozpoznaj to, co jest przed twoimi oczami/u],
+    [6, /Jakich zasad dotyczących jedzenia mamy przestrzegać/u],
+    [7, /Błogosławiony lew, którego zje człowiek/u],
+    [8, /piękną, dużą rybę/u],
+    [9, /sześćdziesiąt z miary i sto dwadzieścia z miary/u],
+    [10, /Rzuciłem ogień na świat i oto strzegę go/u],
+  ]);
+  for (const page of firstTen) {
+    assert.match(page.polish, expected.get(page.number));
+    assert.equal(page.preview.includes("rósł aż do nieba"), false);
+  }
+
+  const complete = pages.filter(page => page.number >= 1 && page.number <= 114);
+  assert.equal(complete.length, 114);
+  for (const page of complete) {
+    assert.match(page.source, /Polski przekład z koptyjskiego tekstu Nag Hammadi Codex II/u);
+  }
+
+  const restored = new Map([
+    [11, /To niebo przeminie.*Umarli nie żyją.*staliście się dwojgiem/u],
+    [19, /pięć drzew w Raju.*nie zakosztuje śmierci/u],
+    [31, /Żaden prorok.*żaden lekarz/u],
+    [50, /Ruch i spoczynek/u],
+    [51, /Kiedy umarli zaznają spoczynku/u],
+    [52, /Dwudziestu czterech proroków/u],
+    [53, /prawdziwe obrzezanie w duchu/u],
+    [60, /Samarytanina niosącego jagnię/u],
+    [69, /prześladowani w swym sercu/u],
+    [87, /ciału, które zależy od innego ciała/u],
+    [90, /moje jarzmo jest łagodne/u],
+    [92, /Teraz pragnę wam odpowiedzieć, lecz wy nie pytacie/u],
+    [101, /prawdziwa Matka dała mi Życie/u],
+    [114, /Maria odejdzie.*duchem żyjącym/u],
+  ]);
+  for (const [number, pattern] of restored) {
+    assert.match(pages.find(page => page.number === number).polish, pattern);
+  }
+
+  const forbidden = [
+    /pięć zmysłów na ziemi/u,
+    /Winorośl została zasadzone/u,
+    /moja usta/u,
+    /Moja droga jest trudna/u,
+    /Przenosicie twarz nieba/u,
+  ];
+  const polish = complete.map(page => page.polish).join("\n");
+  for (const pattern of forbidden) assert.doesNotMatch(polish, pattern);
+});

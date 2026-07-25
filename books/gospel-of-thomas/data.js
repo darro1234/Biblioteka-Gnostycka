@@ -26,61 +26,61 @@ window.GNOSTYK_BOOK_MODULES["gospel-of-thomas"] = {
         "number": 1,
         "page": 1,
         "title": "Logion 1",
-        "subtitle": "Oto tajemne słowa, które wypowiedział żyjący Jezus, a które zapisał Didymos Juda Tomasz. I powiedzia"
+        "subtitle": "Oto tajemne słowa, które wypowiedział Żyjący Jezus, a które zapisał Didymos Juda Tomasz. I powiedział"
       },
       {
         "number": 2,
         "page": 2,
         "title": "Logion 2",
-        "subtitle": "Jezus powiedział: Kto szuka, niech nie przestaje szukać, dopóki nie znajdzie. A kiedy znajdzie, zatr"
+        "subtitle": "Jezus powiedział: Kto szuka, niech nie przestaje szukać, dopóki nie znajdzie. Kiedy znajdzie, zatrwoży"
       },
       {
         "number": 3,
         "page": 3,
         "title": "Logion 3",
-        "subtitle": "Jezus powiedział: Jeśli ci, którzy was prowadzą, powiedzą wam: \"Królestwo jest w niebie\", wtedy ptak"
+        "subtitle": "Jezus powiedział: Jeśli ci, którzy was prowadzą, powiedzą wam: „Oto Królestwo jest w niebie”, wtedy ptaki"
       },
       {
         "number": 4,
         "page": 4,
         "title": "Logion 4",
-        "subtitle": "Jezus powiedział: Starzec nie zawaha się zapytać małe dziecko, mające siedem dni, o miejsce życia – "
+        "subtitle": "Jezus powiedział: Człowiek stary wiekiem nie zawaha się zapytać siedmiodniowego dziecka o miejsce życia"
       },
       {
         "number": 5,
         "page": 5,
         "title": "Logion 5",
-        "subtitle": "Jezus powiedział: Poznaj to, co jest przed twoim obliczem, a to, co jest ukryte przed tobą, zostanie"
+        "subtitle": "Jezus powiedział: Rozpoznaj to, co jest przed twoimi oczami, a to, co jest przed tobą ukryte, zostanie"
       },
       {
         "number": 6,
         "page": 6,
         "title": "Logion 6",
-        "subtitle": "Jego uczniowie zapytali Go: Czy chcesz, abyśmy pościli? Jak powinniśmy się modlić? Czy powinniśmy da"
+        "subtitle": "Jego uczniowie zapytali Go: Czy chcesz, abyśmy pościli? Jak mamy się modlić? Czy mamy dawać jałmużnę?"
       },
       {
         "number": 7,
         "page": 7,
         "title": "Logion 7",
-        "subtitle": "Jezus powiedział: Błogosławiony lew, którego człowiek zje – lew stanie się człowiekiem. I przeklęty "
+        "subtitle": "Jezus powiedział: Błogosławiony lew, którego zje człowiek, tak że lew stanie się człowiekiem. I przeklęty"
       },
       {
         "number": 8,
         "page": 8,
         "title": "Logion 8",
-        "subtitle": "Jezus powiedział: Człowiek jest jak roztropny rybak, który wrzucił swoją sieć do morza. Wyciągnął ją"
+        "subtitle": "I powiedział: Człowiek jest podobny do mądrego rybaka, który zarzucił sieć w morze i wyciągnął ją pełną"
       },
       {
         "number": 9,
         "page": 9,
         "title": "Logion 9",
-        "subtitle": "Jezus powiedział: Oto wyszedł siewca, wziął garść ziarna i zasiał. Niektóre upadły na drogę, ptaki p"
+        "subtitle": "Jezus powiedział: Oto siewca wyszedł, nabrał pełną garść i rozsiał ziarna. Niektóre padły przy drodze"
       },
       {
         "number": 10,
         "page": 10,
         "title": "Logion 10",
-        "subtitle": "Jezus powiedział: Przyniosłem ogień na świat, a oto – czuwam nad nim, aż zapłonie."
+        "subtitle": "Jezus powiedział: Rzuciłem ogień na świat i oto strzegę go, aż zapłonie."
       },
       {
         "number": 11,
@@ -714,100 +714,100 @@ window.GNOSTYK_BOOK_MODULES["gospel-of-thomas"] = {
         "number": 1,
         "title": "Logion 1",
         "text": "And he said, \"Whoever discovers the meaning of these sayings won't taste death.\"",
-        "polish": "Oto tajemne słowa, które wypowiedział żyjący Jezus, a które zapisał Didymos Juda Tomasz. I powiedział: Kto odnajdzie sens tych słów, nie zazna śmierci.",
-        "preview": "Oto tajemne słowa, które wypowiedział żyjący Jezus, a które zapisał Didymos Juda Tomasz. I powiedział: Kto odnajdzie sens tych słów, nie zazna śmierci.",
+        "polish": "Oto tajemne słowa, które wypowiedział Żyjący Jezus, a które zapisał Didymos Juda Tomasz. I powiedział: Kto odnajdzie wykładnię tych słów, nie zakosztuje śmierci.",
+        "preview": "Oto tajemne słowa, które wypowiedział Żyjący Jezus, a które zapisał Didymos Juda Tomasz. I powiedział: Kto odnajdzie wykładnię tych słów, nie zakosztuje śmierci.",
         "en": "And he said, \"Whoever discovers the meaning of these sayings won't taste death.\"",
-        "source": "Mark M. Mattison, public-domain English translation"
+        "source": "Polski przekład z koptyjskiego tekstu Nag Hammadi Codex II; kontrola: Coptic SCRIPTORIUM i P.Oxy. 654"
       },
       {
         "page": 2,
         "number": 2,
         "title": "Logion 2",
         "text": "Jesus said, \"Whoever seeks shouldn't stop until they find. When they find, they'll be disturbed. When they're disturbed, they'll be amazed, and reign over the All.\"",
-        "polish": "Jezus powiedział: Kto szuka, niech nie przestaje szukać, dopóki nie znajdzie. A kiedy znajdzie, zatrwoży się. A kiedy się zatrwoży, zadziwi się. I będzie panował nad wszystkim.",
-        "preview": "Jezus powiedział: Kto szuka, niech nie przestaje szukać, dopóki nie znajdzie. A kiedy znajdzie, zatrwoży się. A kiedy się zatrwoży, zadziwi się. I będzie panowa...",
+        "polish": "Jezus powiedział: Kto szuka, niech nie przestaje szukać, dopóki nie znajdzie. Kiedy znajdzie, zatrwoży się. Kiedy się zatrwoży, zadziwi się i będzie panował nad Całością.",
+        "preview": "Jezus powiedział: Kto szuka, niech nie przestaje szukać, dopóki nie znajdzie. Kiedy znajdzie, zatrwoży się. Kiedy się zatrwoży, zadziwi się i będzie panował nad Całością.",
         "en": "Jesus said, \"Whoever seeks shouldn't stop until they find. When they find, they'll be disturbed. When they're disturbed, they'll be amazed, and reign over the All.\"",
-        "source": "Mark M. Mattison, public-domain English translation"
+        "source": "Polski przekład z koptyjskiego tekstu Nag Hammadi Codex II; kontrola: Coptic SCRIPTORIUM i P.Oxy. 654"
       },
       {
         "page": 3,
         "number": 3,
         "title": "Logion 3",
         "text": "Jesus said, \"If your leaders tell you, 'Look, the kingdom is in heaven,' then the birds of heaven will precede you. If they tell you, 'It's in the sea,' then the fish will precede you. Rather, the kingdom is within you and outside of you. When you know yourselves, then you'll be known, and you'll realize that you're the children of the living Father. But if you don't know yourselves, then you live in poverty, and you are the poverty.\"",
-        "polish": "Jezus powiedział: Jeśli ci, którzy was prowadzą, powiedzą wam: \"Królestwo jest w niebie\", wtedy ptaki nieba was uprzedzą. Jeśli powiedzą, że jest w morzu, wtedy ryby was uprzedzą. Ale królestwo jest w was i poza wami. Kiedy poznacie samych siebie, wtedy będziecie poznani i zrozumiecie, że jesteście synami żyjącego Ojca. Ale jeśli siebie nie poznacie, wtedy jesteście w ubóstwie i jesteście ubóstwem.",
-        "preview": "Jezus powiedział: Jeśli ci, którzy was prowadzą, powiedzą wam: \"Królestwo jest w niebie\", wtedy ptaki nieba was uprzedzą. Jeśli powiedzą, że jest w morzu, wtedy...",
+        "polish": "Jezus powiedział: Jeśli ci, którzy was prowadzą, powiedzą wam: „Oto Królestwo jest w niebie”, wtedy ptaki nieba wyprzedzą was. Jeśli powiedzą wam: „Jest w morzu”, wtedy ryby wyprzedzą was. Królestwo zaś jest wewnątrz was i na zewnątrz was. Kiedy poznacie samych siebie, wtedy zostaniecie poznani i zrozumiecie, że jesteście synami Żyjącego Ojca. Jeśli jednak nie poznacie samych siebie, wtedy trwacie w ubóstwie i sami jesteście ubóstwem.",
+        "preview": "Jezus powiedział: Jeśli ci, którzy was prowadzą, powiedzą wam: „Oto Królestwo jest w niebie”, wtedy ptaki nieba wyprzedzą was. Jeśli powiedzą wam: „Jest w morzu”...",
         "en": "Jesus said, \"If your leaders tell you, 'Look, the kingdom is in heaven,' then the birds of heaven will precede you. If they tell you, 'It's in the sea,' then the fish will precede you. Rather, the kingdom is within you and outside of you. When you know yourselves, then you'll be known, and you'll realize that you're the children of the living Father. But if you don't know yourselves, then you live in poverty, and you are the poverty.\"",
-        "source": "Mark M. Mattison, public-domain English translation"
+        "source": "Polski przekład z koptyjskiego tekstu Nag Hammadi Codex II; kontrola: Coptic SCRIPTORIUM i P.Oxy. 654"
       },
       {
         "page": 4,
         "number": 4,
         "title": "Logion 4",
         "text": "Jesus said, \"The older person won't hesitate to ask a little seven-day-old child about the place of life, and they'll live, because many who are first will be last, and they'll become one.\"",
-        "polish": "Jezus powiedział: Starzec nie zawaha się zapytać małe dziecko, mające siedem dni, o miejsce życia – i żyć będzie. Wielu pierwszych stanie się ostatnimi i będą jednym.",
-        "preview": "Jezus powiedział: Starzec nie zawaha się zapytać małe dziecko, mające siedem dni, o miejsce życia – i żyć będzie. Wielu pierwszych stanie się ostatnimi i będą j...",
+        "polish": "Jezus powiedział: Człowiek stary wiekiem nie zawaha się zapytać siedmiodniowego dziecka o miejsce życia — i będzie żył. Wielu bowiem pierwszych stanie się ostatnimi i staną się jednym.",
+        "preview": "Jezus powiedział: Człowiek stary wiekiem nie zawaha się zapytać siedmiodniowego dziecka o miejsce życia — i będzie żył. Wielu bowiem pierwszych stanie się ostatnimi...",
         "en": "Jesus said, \"The older person won't hesitate to ask a little seven-day-old child about the place of life, and they'll live, because many who are first will be last, and they'll become one.\"",
-        "source": "Mark M. Mattison, public-domain English translation"
+        "source": "Polski przekład z koptyjskiego tekstu Nag Hammadi Codex II; kontrola: Coptic SCRIPTORIUM i P.Oxy. 654"
       },
       {
         "page": 5,
         "number": 5,
         "title": "Logion 5",
         "text": "Jesus said, \"Know what's in front of your face, and what's hidden from you will be revealed to you, because there's nothing hidden that won't be revealed.\"",
-        "polish": "Jezus powiedział: Poznaj to, co jest przed twoim obliczem, a to, co jest ukryte przed tobą, zostanie ci objawione. Albowiem nie ma nic ukrytego, co nie zostanie ujawnione.",
-        "preview": "Jezus powiedział: Poznaj to, co jest przed twoim obliczem, a to, co jest ukryte przed tobą, zostanie ci objawione. Albowiem nie ma nic ukrytego, co nie zostanie...",
+        "polish": "Jezus powiedział: Rozpoznaj to, co jest przed twoimi oczami, a to, co jest przed tobą ukryte, zostanie ci objawione. Nie ma bowiem nic ukrytego, co nie zostanie ujawnione.",
+        "preview": "Jezus powiedział: Rozpoznaj to, co jest przed twoimi oczami, a to, co jest przed tobą ukryte, zostanie ci objawione. Nie ma bowiem nic ukrytego, co nie zostanie ujawnione.",
         "en": "Jesus said, \"Know what's in front of your face, and what's hidden from you will be revealed to you, because there's nothing hidden that won't be revealed.\"",
-        "source": "Mark M. Mattison, public-domain English translation"
+        "source": "Polski przekład z koptyjskiego tekstu Nag Hammadi Codex II; kontrola: Coptic SCRIPTORIUM i P.Oxy. 654"
       },
       {
         "page": 6,
         "number": 6,
         "title": "Logion 6",
         "text": "His disciples said to him, \"Do you want us to fast? And how should we pray? Should we make donations? And what food should we avoid?\" Jesus said, \"Don't lie, and don't do what you hate, because everything is revealed in the sight of heaven; for there's nothing hidden that won't be revealed, and nothing covered up that will stay secret.\"",
-        "polish": "Jego uczniowie zapytali Go: Czy chcesz, abyśmy pościli? Jak powinniśmy się modlić? Czy powinniśmy dawać jałmużnę? Jakie przepisy należy zachowywać? Jezus powiedział: Nie kłamcie i nie czyńcie tego, czego nienawidzicie, ponieważ wszystko zostanie ujawnione w obliczu nieba. Bo nie ma nic ukrytego, co nie zostanie objawione i nie ma nic zakrytego, co nie zostanie odsłonięte.",
-        "preview": "Jego uczniowie zapytali Go: Czy chcesz, abyśmy pościli? Jak powinniśmy się modlić? Czy powinniśmy dawać jałmużnę? Jakie przepisy należy zachowywać? Jezus powied...",
+        "polish": "Jego uczniowie zapytali Go: Czy chcesz, abyśmy pościli? Jak mamy się modlić? Czy mamy dawać jałmużnę? Jakich zasad dotyczących jedzenia mamy przestrzegać? Jezus powiedział: Nie kłamcie i nie czyńcie tego, czego nienawidzicie, ponieważ wszystko jest jawne przed niebem. Nie ma bowiem nic ukrytego, co nie zostanie ujawnione, ani nic zakrytego, co pozostanie nieodsłonięte.",
+        "preview": "Jego uczniowie zapytali Go: Czy chcesz, abyśmy pościli? Jak mamy się modlić? Czy mamy dawać jałmużnę? Jakich zasad dotyczących jedzenia mamy przestrzegać? Jezus powiedział...",
         "en": "His disciples said to him, \"Do you want us to fast? And how should we pray? Should we make donations? And what food should we avoid?\" Jesus said, \"Don't lie, and don't do what you hate, because everything is revealed in the sight of heaven; for there's nothing hidden that won't be revealed, and nothing covered up that will stay secret.\"",
-        "source": "Mark M. Mattison, public-domain English translation"
+        "source": "Polski przekład z koptyjskiego tekstu Nag Hammadi Codex II; kontrola: Coptic SCRIPTORIUM i P.Oxy. 654"
       },
       {
         "page": 7,
         "number": 7,
         "title": "Logion 7",
         "text": "Jesus said, \"Blessed is the lion that's eaten by a human and then becomes human, but how awful for the human who's eaten by a lion, and the lion becomes human.\"",
-        "polish": "Jezus powiedział: Błogosławiony lew, którego człowiek zje – lew stanie się człowiekiem. I przeklęty człowiek, którego lew zje – lew stanie się człowiekiem.",
-        "preview": "Jezus powiedział: Błogosławiony lew, którego człowiek zje – lew stanie się człowiekiem. I przeklęty człowiek, którego lew zje – lew stanie się człowiekiem.",
+        "polish": "Jezus powiedział: Błogosławiony lew, którego zje człowiek, tak że lew stanie się człowiekiem. I przeklęty człowiek, którego zje lew, tak że lew stanie się człowiekiem.",
+        "preview": "Jezus powiedział: Błogosławiony lew, którego zje człowiek, tak że lew stanie się człowiekiem. I przeklęty człowiek, którego zje lew, tak że lew stanie się człowiekiem.",
         "en": "Jesus said, \"Blessed is the lion that's eaten by a human and then becomes human, but how awful for the human who's eaten by a lion, and the lion becomes human.\"",
-        "source": "Mark M. Mattison, public-domain English translation"
+        "source": "Polski przekład z koptyjskiego tekstu Nag Hammadi Codex II; kontrola: Coptic SCRIPTORIUM i P.Oxy. 654"
       },
       {
         "page": 8,
         "number": 8,
         "title": "Logion 8",
         "text": "He said, \"The human being is like a wise fisher who cast a net into the sea and drew it up from the sea full of little fish. Among them the wise fisher found a fine large fish and cast all the little fish back down into the sea, easily choosing the large fish. Anyone who has ears to hear should hear!\"",
-        "polish": "Jezus powiedział: Człowiek jest jak roztropny rybak, który wrzucił swoją sieć do morza. Wyciągnął ją z morza pełną małych ryb. Wśród nich znalazł dobrą, dużą rybę. Wyrzucił wszystkie małe ryby z powrotem do morza, bez wahania wybrał dużą rybę. Kto ma uszy, niech słucha.",
-        "preview": "Jezus powiedział: Człowiek jest jak roztropny rybak, który wrzucił swoją sieć do morza. Wyciągnął ją z morza pełną małych ryb. Wśród nich znalazł dobrą, dużą ry...",
+        "polish": "I powiedział: Człowiek jest podobny do mądrego rybaka, który zarzucił sieć w morze i wyciągnął ją z morza pełną małych ryb. Wśród nich mądry rybak znalazł piękną, dużą rybę. Wrzucił wszystkie małe ryby z powrotem do morza i bez trudu wybrał dużą rybę. Kto ma uszy do słuchania, niech słucha.",
+        "preview": "I powiedział: Człowiek jest podobny do mądrego rybaka, który zarzucił sieć w morze i wyciągnął ją z morza pełną małych ryb. Wśród nich mądry rybak znalazł piękną...",
         "en": "He said, \"The human being is like a wise fisher who cast a net into the sea and drew it up from the sea full of little fish. Among them the wise fisher found a fine large fish and cast all the little fish back down into the sea, easily choosing the large fish. Anyone who has ears to hear should hear!\"",
-        "source": "Mark M. Mattison, public-domain English translation"
+        "source": "Polski przekład z koptyjskiego tekstu Nag Hammadi Codex II; kontrola: Coptic SCRIPTORIUM"
       },
       {
         "page": 9,
         "number": 9,
         "title": "Logion 9",
         "text": "Jesus said, \"Look, a sower went out, took a handful of seeds, and scattered them. Some fell on the roadside; the birds came and gathered them. Others fell on the rock; they didn't take root in the soil and ears of grain didn't rise toward heaven. Yet others fell on thorns; they choked the seeds and worms ate them. Finally, others fell on good soil; it produced fruit up toward heaven, some sixty times as much and some a hundred and twenty.\"",
-        "polish": "Jezus powiedział: Oto wyszedł siewca, wziął garść ziarna i zasiał. Niektóre upadły na drogę, ptaki przyleciały i je zjadły. Inne upadły na skałę i nie zapuściły korzeni w ziemi, i nie wypuściły kłosów. I inne upadły między ciernie – zdusiły one ziarno i robaki je zjadły. I inne upadły na dobrą ziemię – wydały dobry plon, który rósł aż do nieba.",
-        "preview": "Jezus powiedział: Oto wyszedł siewca, wziął garść ziarna i zasiał. Niektóre upadły na drogę, ptaki przyleciały i je zjadły. Inne upadły na skałę i nie zapuściły...",
+        "polish": "Jezus powiedział: Oto siewca wyszedł, nabrał pełną garść i rozsiał ziarna. Niektóre padły przy drodze; przyleciały ptaki i pozbierały je. Inne padły na skałę; nie zapuściły korzeni w ziemi i nie wydały kłosów. Inne padły między ciernie; ciernie zagłuszyły ziarna, a robaki je zjadły. Inne zaś padły na dobrą ziemię i wydała ona dobry plon: sześćdziesiąt z miary i sto dwadzieścia z miary.",
+        "preview": "Jezus powiedział: Oto siewca wyszedł, nabrał pełną garść i rozsiał ziarna. Niektóre padły przy drodze; przyleciały ptaki i pozbierały je. Inne padły na skałę...",
         "en": "Jesus said, \"Look, a sower went out, took a handful of seeds, and scattered them. Some fell on the roadside; the birds came and gathered them. Others fell on the rock; they didn't take root in the soil and ears of grain didn't rise toward heaven. Yet others fell on thorns; they choked the seeds and worms ate them. Finally, others fell on good soil; it produced fruit up toward heaven, some sixty times as much and some a hundred and twenty.\"",
-        "source": "Mark M. Mattison, public-domain English translation"
+        "source": "Polski przekład z koptyjskiego tekstu Nag Hammadi Codex II; kontrola: Coptic SCRIPTORIUM"
       },
       {
         "page": 10,
         "number": 10,
         "title": "Logion 10",
         "text": "Jesus said, \"I've cast fire on the world, and look, I'm watching over it until it blazes.\"",
-        "polish": "Jezus powiedział: Przyniosłem ogień na świat, a oto – czuwam nad nim, aż zapłonie.",
-        "preview": "Jezus powiedział: Przyniosłem ogień na świat, a oto – czuwam nad nim, aż zapłonie.",
+        "polish": "Jezus powiedział: Rzuciłem ogień na świat i oto strzegę go, aż zapłonie.",
+        "preview": "Jezus powiedział: Rzuciłem ogień na świat i oto strzegę go, aż zapłonie.",
         "en": "Jesus said, \"I've cast fire on the world, and look, I'm watching over it until it blazes.\"",
-        "source": "Mark M. Mattison, public-domain English translation"
+        "source": "Polski przekład z koptyjskiego tekstu Nag Hammadi Codex II; kontrola: Coptic SCRIPTORIUM"
       },
       {
         "page": 11,
@@ -2656,3 +2656,78 @@ window.GNOSTYK_BOOK_MODULES["gospel-of-thomas"] = {
     "pages": {}
   }
 };
+
+// Polish reader layer revised directly against the Coptic text of NHC II,2.
+// The English layer remains a secondary control, not the translation base.
+(function applyThomasCopticPolishRevision() {
+  const book = window.GNOSTYK_BOOK_MODULES["gospel-of-thomas"];
+  if (!book?.data?.pages) return;
+  const revised = new Map([
+    [11, "Jezus powiedział: To niebo przeminie i to, które jest nad nim, także przeminie. Umarli nie żyją, a żyjący nie umrą. W dniach, gdy jedliście to, co martwe, czyniliście je żywym. Gdy znajdziecie się w Światłości, co uczynicie? W dniu, gdy byliście jednym, staliście się dwojgiem. Skoro zaś staliście się dwojgiem, co uczynicie?"],
+    [12, "Uczniowie powiedzieli do Jezusa: Wiemy, że odejdziesz od nas. Kto będzie nad nami przewodził? Jezus im powiedział: Gdziekolwiek będziecie, pójdziecie do Jakuba Sprawiedliwego, ze względu na którego powstały niebo i ziemia."],
+    [13, "Jezus powiedział do swoich uczniów: Porównajcie mnie i powiedzcie, do kogo jestem podobny. Szymon Piotr powiedział Mu: Jesteś podobny do sprawiedliwego anioła. Mateusz powiedział Mu: Jesteś podobny do mądrego filozofa. Tomasz powiedział Mu: Nauczycielu, moje usta zupełnie nie potrafią powiedzieć, do kogo jesteś podobny. Jezus powiedział: Nie jestem twoim nauczycielem, ponieważ piłeś i upiłeś się z tryskającego źródła, które odmierzyłem. Wziął go na bok i powiedział mu trzy słowa. Gdy Tomasz wrócił do swoich towarzyszy, zapytali go: Co powiedział ci Jezus? Tomasz im odpowiedział: Jeśli powiem wam jedno ze słów, które mi powiedział, podniesiecie kamienie i rzucicie nimi we mnie, a z kamieni wyjdzie ogień i was spali."],
+    [16, "Jezus powiedział: Być może ludzie sądzą, że przyszedłem rzucić pokój na świat. Nie wiedzą, że przyszedłem rzucić na ziemię podziały: ogień, miecz i wojnę. Gdy bowiem pięciu będzie w jednym domu, trzech stanie przeciw dwóm, a dwóch przeciw trzem; ojciec przeciw synowi, a syn przeciw ojcu. I staną jako samotni."],
+    [18, "Uczniowie powiedzieli do Jezusa: Powiedz nam, jaki będzie nasz koniec. Jezus powiedział: Czy odkryliście początek, że pytacie o koniec? Koniec bowiem będzie tam, gdzie jest początek. Błogosławiony, kto stanie w początku: pozna koniec i nie zakosztuje śmierci."],
+    [19, "Jezus powiedział: Błogosławiony ten, kto zaistniał, zanim zaistniał. Jeśli staniecie się moimi uczniami i będziecie słuchać moich słów, te kamienie będą wam służyć. Macie bowiem pięć drzew w Raju, które nie zmieniają się ani latem, ani zimą, a ich liście nie opadają. Kto je pozna, nie zakosztuje śmierci."],
+    [21, "Maria powiedziała do Jezusa: Do kogo podobni są Twoi uczniowie? Powiedział: Są podobni do małych dzieci mieszkających na polu, które do nich nie należy. Gdy przyjdą właściciele pola, powiedzą: Oddajcie nam nasze pole. Dzieci rozbiorą się przed nimi, aby im je pozostawić i oddać pole. Dlatego mówię: jeśli pan domu wie, że nadchodzi złodziej, będzie czuwał przed jego przyjściem i nie pozwoli mu włamać się do domu jego królestwa i zabrać jego dóbr. Wy zaś czuwajcie nad światem. Przepaszcie biodra wielką mocą, aby złodzieje nie znaleźli drogi do was, gdyż nadejdzie to, czego oczekujecie. Niech będzie pośród was człowiek rozumiejący. Gdy plon dojrzał, żniwiarz szybko przyszedł z sierpem w ręku i zebrał go. Kto ma uszy do słuchania, niech słucha."],
+    [23, "Jezus powiedział: Wybiorę was: jednego z tysiąca i dwóch z dziesięciu tysięcy, a staną jako jeden."],
+    [26, "Jezus powiedział: Widzisz drzazgę w oku swego brata, lecz belki we własnym oku nie widzisz. Gdy usuniesz belkę ze swego oka, wtedy przejrzysz jasno, aby usunąć drzazgę z oka swego brata."],
+    [27, "Jezus powiedział: Jeśli nie będziecie pościć od świata, nie znajdziecie Królestwa. Jeśli nie uczynicie szabatu szabatem, nie ujrzycie Ojca."],
+    [30, "Jezus powiedział: Gdzie jest trzech bogów, są oni bogami; gdzie jest dwóch albo jeden, Ja jestem z nim."],
+    [31, "Jezus powiedział: Żaden prorok nie jest przyjmowany w swojej wiosce i żaden lekarz nie leczy tych, którzy go znają."],
+    [33, "Jezus powiedział: To, co słyszysz jednym uchem, usłysz obojgiem uszu i głoś z dachów. Nikt bowiem nie zapala lampy i nie stawia jej pod korcem ani w ukrytym miejscu, lecz stawia ją na świeczniku, aby każdy, kto wchodzi i wychodzi, widział jej światło."],
+    [38, "Jezus powiedział: Wiele razy pragnęliście usłyszeć te słowa, które wam mówię, a nie macie nikogo innego, od kogo moglibyście ich usłyszeć. Nadejdą dni, gdy będziecie mnie szukać, lecz mnie nie znajdziecie."],
+    [40, "Jezus powiedział: Winorośl została zasadzona poza Ojcem. Ponieważ nie jest silna, zostanie wyrwana z korzeniem i zniszczona."],
+    [45, "Jezus powiedział: Nie zbiera się winogron z cierni ani fig z ostów, bo nie wydają owocu. Dobry człowiek wydobywa dobro ze swego skarbca, zły zaś wydobywa zło ze złego skarbca, który jest w jego sercu, i mówi złe rzeczy. Z obfitości serca bowiem mówi."],
+    [47, "Jezus powiedział: Człowiek nie może dosiadać dwóch koni ani napinać dwóch łuków. Sługa nie może służyć dwóm panom, bo jednego będzie szanował, a drugim wzgardzi. Nikt, kto pije stare wino, nie pragnie od razu młodego. Młodego wina nie wlewa się do starych bukłaków, aby ich nie rozerwało, ani starego wina do nowych bukłaków, aby go nie zepsuły. Nie przyszywa się nowej łaty do starej szaty, bo powstanie rozdarcie."],
+    [48, "Jezus powiedział: Jeśli dwóch zawrze pokój ze sobą w jednym domu, powiedzą górze: Przesuń się, a ona się przesunie."],
+    [50, "Jezus powiedział: Jeśli zapytają was: Skąd przyszliście?, odpowiedzcie: Przyszliśmy ze Światłości, z miejsca, w którym Światłość powstała sama z siebie, ustanowiła się i objawiła w ich obrazie. Jeśli zapytają: Czy to wy?, odpowiedzcie: Jesteśmy Jej dziećmi i wybranymi Żyjącego Ojca. Jeśli zapytają: Jaki jest znak waszego Ojca w was?, odpowiedzcie: Ruch i spoczynek."],
+    [51, "Jego uczniowie powiedzieli Mu: Kiedy umarli zaznają spoczynku i kiedy nadejdzie nowy świat? Powiedział im: To, czego oczekujecie, już nadeszło, lecz wy tego nie rozpoznajecie."],
+    [52, "Jego uczniowie powiedzieli Mu: Dwudziestu czterech proroków przemawiało w Izraelu i wszyscy mówili o Tobie. Powiedział im: Pominęliście Żyjącego, który jest przed wami, a mówiliście o umarłych."],
+    [53, "Jego uczniowie powiedzieli Mu: Czy obrzezanie jest pożyteczne, czy nie? Powiedział im: Gdyby było pożyteczne, ich ojcowie płodziliby dzieci już obrzezane przez matki. Lecz prawdziwe obrzezanie w duchu stało się pożyteczne pod każdym względem."],
+    [54, "Jezus powiedział: Błogosławieni ubodzy, albowiem do was należy Królestwo Niebios."],
+    [55, "Jezus powiedział: Kto nie znienawidzi swego ojca i matki, nie może zostać moim uczniem. Kto nie znienawidzi swych braci i sióstr i nie weźmie swego krzyża tak jak Ja, nie będzie mnie godny."],
+    [56, "Jezus powiedział: Kto poznał świat, znalazł trupa. A kto znalazł trupa, tego świat nie jest godny."],
+    [57, "Jezus powiedział: Królestwo mego Ojca podobne jest do człowieka, który miał dobre ziarno. Jego wróg przyszedł nocą i zasiał chwasty między dobrym ziarnem. Człowiek nie pozwolił wyrywać chwastów, mówiąc: Abyście wraz z chwastami nie wyrwali pszenicy. W dniu żniwa chwasty staną się widoczne; wtedy zostaną wyrwane i spalone."],
+    [58, "Jezus powiedział: Błogosławiony człowiek, który się utrudził: znalazł Życie."],
+    [59, "Jezus powiedział: Szukajcie Żyjącego, dopóki żyjecie, abyście nie umarli i nie próbowali Go zobaczyć, nie mogąc już Go ujrzeć."],
+    [60, "Zobaczyli Samarytanina niosącego jagnię do Judei. Jezus powiedział swoim uczniom: Co uczyni z jagnięciem? Odpowiedzieli: Zabije je i zje. Powiedział im: Dopóki żyje, nie zje go, lecz dopiero gdy je zabije i stanie się trupem. Powiedzieli: Inaczej nie może tego uczynić. Powiedział im: Wy także szukajcie sobie miejsca spoczynku, abyście nie stali się trupami i nie zostali zjedzeni."],
+    [61, "Jezus powiedział: Dwaj spoczną na jednym łożu: jeden umrze, drugi będzie żył. Salome powiedziała: Kim jesteś, człowieku? Jakbyś przyszedł od Jednego, wszedłeś na moje łoże i jadłeś z mojego stołu. Jezus powiedział jej: Jestem Tym, który pochodzi od Równego. Dano mi to, co należy do mego Ojca. Salome powiedziała: Jestem Twoją uczennicą. Jezus powiedział: Dlatego mówię: jeśli ktoś jest równy, napełni się Światłością; jeśli zaś jest podzielony, napełni się ciemnością."],
+    [65, "Powiedział: Pewien wierzyciel miał winnicę. Oddał ją rolnikom, aby ją uprawiali i aby otrzymał od nich jej plon. Posłał swego sługę, by rolnicy dali mu plon winnicy. Pochwycili sługę, pobili go i niemal zabili. Sługa wrócił i powiedział o tym swemu panu. Pan rzekł: Być może ich nie rozpoznał. Posłał innego sługę, lecz rolnicy pobili także jego. Wtedy pan posłał swego syna, mówiąc: Może uszanują mojego syna. Ponieważ wiedzieli, że jest dziedzicem winnicy, rolnicy pochwycili go i zabili. Kto ma uszy do słuchania, niech słucha."],
+    [68, "Jezus powiedział: Błogosławieni jesteście, gdy was nienawidzą i prześladują; nie znajdą bowiem miejsca tam, gdzie was prześladowano."],
+    [69, "Jezus powiedział: Błogosławieni ci, którzy byli prześladowani w swym sercu: oni prawdziwie poznali Ojca. Błogosławieni głodni, aby nasycił się brzuch tego, kto pragnie."],
+    [70, "Jezus powiedział: Jeśli wydobędziecie to, co jest w was, to, co macie, was zbawi. Jeśli nie macie tego w sobie, to, czego w sobie nie macie, was zabije."],
+    [74, "Powiedział: Panie, wielu stoi wokół studni, lecz nie ma nikogo w studni."],
+    [77, "Jezus powiedział: Ja jestem Światłością, która jest ponad wszystkim. Ja jestem Całością. Ze Mnie wyszła Całość i ku Mnie Całość się rozpostarła. Rozłupcie drewno — jestem tam. Podnieście kamień, a znajdziecie mnie tam."],
+    [83, "Jezus powiedział: Obrazy objawiają się człowiekowi, lecz Światłość, która jest w nich, pozostaje ukryta w obrazie Światłości Ojca. On się objawi, lecz Jego obraz pozostanie ukryty przez Jego Światłość."],
+    [84, "Jezus powiedział: Gdy widzicie swoje podobieństwo, radujecie się. Lecz gdy ujrzycie swoje obrazy, które powstały przed wami, które ani nie umierają, ani się nie objawiają — jak wiele będziecie musieli znieść!"],
+    [87, "Jezus powiedział: Biada ciału, które zależy od innego ciała, i biada duszy, która zależy od nich obu."],
+    [88, "Jezus powiedział: Aniołowie i prorocy przyjdą do was i dadzą wam to, co do was należy. Wy także dacie im to, co macie, i powiecie sobie: Kiedy przyjdą i wezmą to, co do nich należy?"],
+    [89, "Jezus powiedział: Dlaczego myjecie zewnętrzną stronę kielicha? Czy nie rozumiecie, że ten, kto stworzył wnętrze, stworzył także zewnętrze?"],
+    [90, "Jezus powiedział: Przyjdźcie do mnie, bo moje jarzmo jest łagodne, a moje panowanie lekkie, i znajdziecie dla siebie spoczynek."],
+    [91, "Powiedzieli Mu: Powiedz nam, kim jesteś, abyśmy Ci uwierzyli. Powiedział im: Badacie oblicze nieba i ziemi, lecz nie rozpoznaliście Tego, który jest przed wami, i nie potraficie zbadać tej chwili."],
+    [92, "Jezus powiedział: Szukajcie, a znajdziecie. Dawniej jednak nie odpowiedziałem wam na pytania, które mi zadawaliście. Teraz pragnę wam odpowiedzieć, lecz wy nie pytacie."],
+    [93, "Jezus powiedział: Nie dawajcie psom tego, co święte, aby nie rzuciły tego na gnój. Nie rzucajcie pereł świniom, aby ich nie podeptały."],
+    [96, "Jezus powiedział: Królestwo Ojca podobne jest do kobiety, która wzięła odrobinę zakwasu, ukryła go w mące i uczyniła z niej wielkie chleby. Kto ma uszy do słuchania, niech słucha."],
+    [100, "Pokazali Jezusowi złotą monetę i powiedzieli Mu: Ludzie Cezara żądają od nas podatku. Powiedział im: Oddajcie Cezarowi to, co należy do Cezara; oddajcie Bogu to, co należy do Boga; a Mnie oddajcie to, co należy do Mnie."],
+    [101, "Jezus powiedział: Kto nie znienawidzi swego ojca i matki tak jak Ja, nie może zostać moim uczniem. I kto nie pokocha swego ojca i matki tak jak Ja, nie może zostać moim uczniem. Moja bowiem matka [urodziła mnie], lecz moja prawdziwa Matka dała mi Życie."],
+    [103, "Jezus powiedział: Błogosławiony człowiek, który wie, którędy wejdą złodzieje, aby mógł powstać, zebrać swoje siły i przepasać biodra, zanim oni przyjdą."],
+    [104, "Powiedzieli Jezusowi: Chodź, módlmy się dziś i pośćmy. Jezus powiedział: Jaki grzech popełniłem albo w czym zostałem pokonany? Gdy jednak oblubieniec opuści komnatę ślubną, wtedy niech poszczą i się modlą."],
+    [108, "Jezus powiedział: Kto napije się z moich ust, stanie się taki jak Ja. Ja także stanę się nim, a to, co ukryte, zostanie mu objawione."],
+    [109, "Jezus powiedział: Królestwo podobne jest do człowieka, który miał skarb ukryty na swoim polu, lecz o nim nie wiedział. Po śmierci zostawił pole synowi. Syn również nie wiedział o skarbie; przejął pole i sprzedał je. Nabywca przyszedł, zaorał pole, znalazł skarb i zaczął pożyczać na procent, komu tylko chciał."],
+    [111, "Jezus powiedział: Niebiosa i ziemia zwiną się przed wami, a kto żyje dzięki Żyjącemu, nie ujrzy śmierci. Czy Jezus nie mówi: Kto odnalazł samego siebie, tego świat nie jest godny?"],
+    [114, "Szymon Piotr powiedział im: Niech Maria odejdzie od nas, ponieważ kobiety nie są godne Życia. Jezus powiedział: Oto poprowadzę ją, aby uczynić ją mężczyzną, aby także ona stała się duchem żyjącym, podobnym do was, mężczyzn. Każda bowiem kobieta, która uczyni siebie mężczyzną, wejdzie do Królestwa Niebios."]
+  ]);
+  const source = "Polski przekład z koptyjskiego tekstu Nag Hammadi Codex II; kontrola: Coptic SCRIPTORIUM, zachowane fragmenty greckie i przekład Marka M. Mattisona";
+  for (const page of book.data.pages) {
+    if (page.number < 11 || page.number > 114) continue;
+    if (revised.has(page.number)) page.polish = revised.get(page.number);
+    page.preview = page.polish.length > 180 ? `${page.polish.slice(0, 177).trimEnd()}...` : page.polish;
+    page.source = source;
+  }
+  for (const chapter of book.data.chapters) {
+    const page = book.data.pages.find(item => item.number === chapter.number);
+    if (page) chapter.subtitle = page.preview;
+  }
+  book.data.source = "Nag Hammadi Codex II,2. Współczesny polski przekład z tekstu koptyjskiego Coptic SCRIPTORIUM; zachowane fragmenty greckie i przekład Marka M. Mattisona wykorzystano kontrolnie. Warstwa koptyjska: CC-BY 4.0.";
+})();

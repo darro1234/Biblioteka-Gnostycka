@@ -1,5 +1,173 @@
 # Changelog
 
+## 1.7.69 - Ikona książki przy każdym artykule
+
+### PL
+- Usunięto ikonę książki z przycisku Czytelnia w głównym pasku nawigacji.
+- Każdy artykuł w Czytelni jest teraz oznaczony własną ikoną książki.
+
+### EN
+- Removed the book icon from the Reading Room button in the main navigation bar.
+- Every Reading Room article is now marked with its own book icon.
+
+## 1.7.68 - Osobna Czytelnia artykułów
+
+### PL
+- Dodano do głównego paska nawigacji osobny przycisk Czytelnia z ikoną książki używaną przy Ewangelii Tomasza.
+- Czytelnia ma teraz własną stronę z pełną listą artykułów, ułożoną od najnowszego.
+- Na stronie Home pozostawiono wyłącznie ostatnio dodany artykuł; obecnie jest nim opracowanie o Ewangelii Tomasza.
+
+### EN
+- Added a dedicated Reading Room button to the main navigation bar using the book icon associated with the Gospel of Thomas.
+- The Reading Room now has its own page with the complete article list ordered newest first.
+- The Home page now shows only the most recently added article, currently the Gospel of Thomas study.
+
+## 1.7.67 - Skrót na przycisku Dodatków Tomasza
+
+### PL
+- Przycisk powrotu z Dodatków Ewangelii Tomasza pokazuje teraz skrót „EwTm” w polskim interfejsie zamiast pełnej nazwy.
+- W angielskim interfejsie ten sam przycisk pokazuje „Gos. Thom.” zamiast „Gospel of Thomas”.
+- Test regresji sprawdza teraz rzeczywisty przycisk przełączający tekst księgi i Dodatki, a nie tylko etykietę karty w Czytelni.
+
+### EN
+- The return button from the Gospel of Thomas Addenda now shows “EwTm” in the Polish interface instead of the full title.
+- The same button shows “Gos. Thom.” in the English interface instead of “Gospel of Thomas”.
+- The regression test now covers the actual book/Addenda toggle rather than only the Reading Room card label.
+
+## 1.7.66 - Poprawna etykieta skrótu EwTm
+
+### PL
+- Etykieta artykułu o Ewangelii Tomasza pokazuje teraz wyłącznie skrót „EwTm” w polskim interfejsie.
+- W angielskim interfejsie widoczny jest wyłącznie skrót „Gos. Thom.”; pełna nazwa pozostaje tylko w podpowiedzi.
+- Dodano niezależne zabezpieczenie etykiety podczas przełączania języka.
+
+### EN
+- The Gospel of Thomas article label now shows only “EwTm” in the Polish interface.
+- The English interface shows only “Gos. Thom.”; the full title remains confined to the tooltip.
+- Added an explicit localization safeguard for the label when switching languages.
+
+## 1.7.65 - Polski skrót EwTm
+
+### PL
+- Na karcie artykułu w Czytelni zastąpiono zbyt długą nazwę Ewangelia Tomasza polskim skrótem naukowym „EwTm”.
+- W angielskiej wersji tej samej etykiety zastosowano skrót „Gos. Thom.”, a pełną nazwę zachowano w podpowiedzi.
+
+### EN
+- Replaced the overly long Gospel of Thomas label on the Reading Room card with the Polish scholarly abbreviation “EwTm”.
+- The English interface uses “Gos. Thom.” for the same label, while the full title remains available as a tooltip.
+
+## 1.7.64 - Polskie przekłady Ewangelii Tomasza
+
+### PL
+- Nadano artykułowi o Ewangelii Tomasza odrębny tytuł: „Między słowem a interpretacją. Jak tłumaczymy Ewangelię Tomasza”.
+- Dodano porównanie z akademickim przekładem Albertyny Dembskiej i Wincentego Myszora, publikowanym także w tomie pod redakcją Marka Starowieyskiego.
+- Rozszerzono artykuł o konkretne różnice w logionach 1–3, 16, 19, 77 i 114 oraz o zasady oznaczania luk rękopisu.
+
+### EN
+- Gave the Gospel of Thomas article a distinct title: “Between wording and interpretation: How we translate the Gospel of Thomas”.
+- Added comparison with the scholarly Polish translation by Albertyna Dembska and Wincenty Myszor, also published in a volume edited by Marek Starowieyski.
+- Expanded the article with concrete differences in sayings 1–3, 16, 19, 77, and 114 and with the treatment of manuscript gaps.
+
+## 1.7.63 - Artykuł o przekładzie Ewangelii Tomasza
+
+### PL
+- Dodano do Dodatków Ewangelii Tomasza dwujęzyczny artykuł o różnicach między przekładami i metodzie przekładu z koptyjskiego.
+- Wyjaśniono zachowanie gnostyckich pojęć: Żyjący, Królestwo, Światłość, Całość, poznanie siebie i jedność.
+- Dodano drugi artykuł do Czytelni na stronie głównej oraz pionowe karty decyzji przekładowych bez tabel.
+
+### EN
+- Added a bilingual article to the Gospel of Thomas Addenda on translation differences and the method of translating from Coptic.
+- Explained the preservation of Gnostic concepts including the Living One, Kingdom, Light, the All, self-knowledge, and unity.
+- Added a second Reading Room article on the home page with vertical translation-decision cards instead of tables.
+
+## 1.7.62 - Karty terminów w artykule
+
+### PL
+- Zastąpiono nieczytelną tabelę w artykule o przekładach pionowymi kartami terminów.
+- Każda karta pokazuje osobno pojęcie, formę używaną w przekładzie oraz pełne uzasadnienie bez ściskania i przewijania w poziomie.
+
+### EN
+- Replaced the hard-to-read table in the translation article with vertical term cards.
+- Each card now presents the concept, the chosen rendering, and the full rationale without cramped columns or horizontal scrolling.
+
+## 1.7.61 - Czytelna tabela artykułu
+
+### PL
+- Usunięto sztywną minimalną szerokość tabeli w artykule o różnicach między przekładami, dzięki czemu kolumna „Dlaczego” nie wychodzi już poza widoczny obszar.
+- Przydzielono kolumnie „Dlaczego” największą część szerokości tabeli i włączono bezpieczne zawijanie dłuższych treści.
+
+### EN
+- Removed the translation article table’s fixed minimum width so the “Why” column no longer extends beyond the visible article area.
+- Gave the “Why” column the largest share of the table width and enabled safe wrapping for longer content.
+
+## 1.7.60 - Spójne tytuły artykułu
+
+### PL
+- Dopasowano czcionkę tytułu artykułu na stronie głównej do standardowej typografii interfejsu Biblioteki Gnozy.
+- Dopasowano główny tytuł otwartego artykułu do tego samego bezszeryfowego kroju, pozostawiając śródtytuły i treść bez zmian.
+
+### EN
+- Matched the home-page article title to the standard Gnostic Library interface typography.
+- Matched the open article’s main title to the same sans-serif typeface while leaving section headings and body text unchanged.
+
+## 1.7.59 - Spójna typografia Czytelni
+
+### PL
+- Dopasowano krój głównego nagłówka Czytelni do typografii interfejsu Biblioteki Gnozy.
+- Zachowano bez zmian układ, kolory i szeryfowy tytuł artykułu.
+
+### EN
+- Matched the main Reading Room heading to the Gnostic Library interface typography.
+- Preserved the layout, colours, and serif article title unchanged.
+
+## 1.7.58 - Czytelnia na stronie głównej
+
+### PL
+- Dodano na stronie głównej sekcję Czytelnia przeznaczoną na artykuły, komentarze i opracowania.
+- Umieszczono w Czytelni wyróżnioną kartę artykułu o różnicach między przekładami Pistis Sophii i zachowaniu języka gnostyckiego.
+- Dodano bezpośrednie przejście z karty do artykułu w Dodatkach, działające także po wcześniejszym otwarciu innej księgi.
+
+### EN
+- Added a Reading Room section to the home page for articles, commentaries, and studies.
+- Featured the article on differences between Pistis Sophia translations and the preservation of Gnostic language.
+- Added direct navigation from the card to the Addenda article, including when another book was previously active.
+
+## 1.7.57 - Artykuł o różnicach między przekładami
+
+### PL
+- Dodano w Dodatkach osobny artykuł wyjaśniający, dlaczego przekłady Pistis Sophii różnią się podstawą tekstową, stylem i terminologią.
+- Opisano metodę polskiej wersji Biblioteki Gnozy: Mead 1921 jako podstawa ciągła oraz MacDermot i warstwa koptyjska jako kontrola porównawcza.
+- Dodano tabelę kluczowych pojęć oraz pełną wersję angielską artykułu, zachowując gnostycki język Światłości, Misteriów, eonów i Całości.
+
+### EN
+- Added a dedicated Addenda article explaining why translations of Pistis Sophia differ in textual basis, style, and terminology.
+- Documented the Gnostic Library Polish method: Mead 1921 as the continuous basis, with MacDermot and the Coptic layer used for comparative control.
+- Added a key-terms table and a complete English version while preserving the Gnostic language of Light, Mysteries, aeons, and the All.
+
+## 1.7.56 - Pełny Tomasz z tekstu koptyjskiego
+
+### PL
+- Przełożono i zweryfikowano prolog oraz wszystkie 114 logionów Ewangelii Tomasza na podstawie koptyjskiego tekstu Kodeksu Nag Hammadi II.
+- Przywrócono pominięte albo podmienione treści, w tym logiony 11, 19, 31, 51–60 i 87–92, oraz naprawiono przesuniętą numerację.
+- Dodano raport różnic względem poprzedniej warstwy polskiej i pełną ochronę 114 logionów.
+
+### EN
+- Translated and verified the prologue and all 114 sayings of the Gospel of Thomas against the Coptic text of Nag Hammadi Codex II.
+- Restored omitted or substituted content, including sayings 11, 19, 31, 51–60, and 87–92, and corrected displaced saying content.
+- Added a differences report against the previous Polish layer and complete regression protection for all 114 sayings.
+
+## 1.7.55 - Tomasz 1–10 z tekstu koptyjskiego
+
+### PL
+- Przetłumaczono prolog oraz logiony 1–10 Ewangelii Tomasza bezpośrednio z koptyjskiego tekstu Kodeksu Nag Hammadi II.
+- Przywrócono źródłowe odczytania, w tym Całość w logionie 2, pytanie o zasady dotyczące jedzenia w logionie 6 oraz liczby plonu w logionie 9.
+- Dodano osobną ochronę pierwszej partii przekładu oraz oznaczenie jej koptyjskiej podstawy źródłowej.
+
+### EN
+- Translated the prologue and sayings 1–10 of the Gospel of Thomas directly from the Coptic text of Nag Hammadi Codex II.
+- Restored source readings including the All in saying 2, the dietary-observance question in saying 6, and the crop yields in saying 9.
+- Added dedicated regression protection and source metadata for the first Coptic-based Polish translation batch.
+
 ## 1.7.54 - Korekty po porównaniu przekładów
 
 ### PL

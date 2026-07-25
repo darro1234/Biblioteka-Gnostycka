@@ -890,10 +890,220 @@ const translationPrinciples = [
   ["repentance", "pokuta", "modlitwa skruchy, lament i zwrot ku Światłości"]
 ];
 
+const translationComparisonArticle = {
+  pl: {
+    kicker: "Artykuł redakcyjny",
+    title: "Dlaczego przekłady Pistis Sophii różnią się od siebie?",
+    lead: "Każdy przekład Pistis Sophii jest zarazem próbą odtworzenia tekstu i decyzją o tym, jak mówić po polsku o świecie eonów, misteriów i Światłości. Różnice nie wynikają więc wyłącznie ze stylu tłumacza. Zaczynają się już na poziomie podstawy tekstowej, a kończą na pytaniu, czy zachować własny język gnostyckiego traktatu, czy zastąpić go pojęciami bardziej znanymi współczesnemu czytelnikowi.",
+    sections: [
+      {
+        title: "Nie wszystkie przekłady powstały z tej samej podstawy",
+        paragraphs: [
+          "Pierwszy angielski przekład G. R. S. Meada z 1896 roku opierał się przede wszystkim na łacińskim przekładzie M. G. Schwartzego. W wydaniu z 1921 roku Mead poprawił tekst i nadał mu formę, która przez dziesięciolecia kształtowała sposób czytania Pistis Sophii w języku angielskim. Jego przekład jest pełny i historycznie ważny, lecz zachowuje wiktoriański szyk, rozbudowane formuły narracyjne oraz niektóre rozstrzygnięcia zależne od wcześniejszej łaciny.",
+          "Violet MacDermot przełożyła tekst bezpośrednio z koptyjskiej edycji Carla Schmidta. Jej wersja jest dlatego najważniejszym punktem kontroli znaczenia, choć również nie rozwiązuje automatycznie każdego miejsca niejasnego. Rękopis koptyjski sam jest przekładem starszego tekstu greckiego, a jego język bywa uszkodzony, techniczny i wieloznaczny.",
+          "Polskie opracowania różnią się dodatkowo celem. Jedne podążają za Meadem, inne łączą kilka przekładów, a komentarz Jana van Rijckenborgha świadomie odczytuje dzieło w języku własnej szkoły duchowej. Taki komentarz może być wartościowy interpretacyjnie, ale nie powinien być traktowany jak neutralny przekład całego rękopisu."
+        ]
+      },
+      {
+        title: "Na czym opiera się przekład Biblioteki Gnozy?",
+        paragraphs: [
+          "Ciągłą podstawą naszej polskiej wersji jest publiczno-domenowe wydanie Meada z 1921 roku. Przekład został jednak zredagowany zdanie po zdaniu i porównawczo sprawdzony z wersją MacDermot oraz dostępną warstwą koptyjską. MacDermot i koptyjski służą do kontroli sensu, kontekstu i terminologii; nie oznacza to, że prezentujemy samodzielne wydanie krytyczne sporządzone bezpośrednio z rękopisu.",
+          "Celem nie było ani zachowanie wszystkich angielskich kalek Meada, ani przepisanie Pistis Sophii na zwykłą współczesną polszczyznę. Usunięto nienaturalny szyk i błędy wynikające z dosłowności, lecz pozostawiono strukturalne powtórzenia, uroczysty rytm dialogu, hierarchie bytów oraz terminy tworzące własny świat tego dzieła."
+        ]
+      },
+      {
+        title: "Co znaczy „zachować język gnostycki”?",
+        paragraphs: [
+          "W Pistis Sophii słowo niejednokrotnie jest częścią mapy rzeczywistości. „Światłość” nie oznacza jedynie fizycznego światła, „Misterium” nie jest po prostu zagadką, „eon” nie jest zwykłym odcinkiem czasu, a „władcy”, „emanacje”, „regiony” i „Skarbiec Światłości” wskazują określone poziomy kosmosu oraz działające w nich moce.",
+          "Zastąpienie tych nazw słowami łatwiejszymi mogłoby uczynić zdanie płynniejszym, ale zarazem zatarłoby system pojęć tekstu. Dlatego przekład zachowuje jego kontrolowaną obcość. Czytelnik ma otrzymać poprawną polszczyznę, lecz nadal rozpoznawać, że wchodzi w odmienny język religijny, a nie w parafrazę współczesnej duchowości."
+        ]
+      }
+    ],
+    tableTitle: "Przykładowe rozstrzygnięcia",
+    tableHeaders: ["Pojęcie", "Możliwe uproszczenie", "Biblioteka Gnozy", "Dlaczego"],
+    rows: [
+      ["Light", "światło", "Światłość", "sakralna moc i porządek, nie tylko zjawisko fizyczne"],
+      ["mystery", "tajemnica / zagadka", "Misterium", "objawienie, obrzęd i moc zbawcza"],
+      ["Treasury of Light", "skład światła", "Skarbiec Światłości", "utrwalona nazwa wyższego regionu"],
+      ["aeon", "wiek", "eon", "poziom lub porządek kosmiczny"],
+      ["rulers", "rządzący", "władcy", "techniczne określenie mocy niższych sfer"],
+      ["emanations", "twory", "emanacje", "moce wyłonione z innych bytów"],
+      ["repentance", "skrucha", "pokuta", "cała modlitwa Sophii: lament, zwrot i prośba o ratunek"],
+      ["the All", "wszystko", "Całość", "termin oznaczający pełnię porządku bytu, gdy wymaga tego kontekst"]
+    ],
+    conclusionTitle: "Wierność nie polega na kopiowaniu formy",
+    conclusion: "Wierny przekład nie musi brzmieć jak angielski tekst sprzed stu lat. Powinien zachować relacje, hierarchie, powtórzenia i pojęcia źródła, a równocześnie mówić poprawną polszczyzną. Taki jest kierunek tej wersji: Mead daje ciągłość tekstu, MacDermot i koptyjski pomagają kontrolować znaczenie, a udokumentowane decyzje terminologiczne chronią gnostycki charakter dzieła w kolejnych wydaniach.",
+    note: "Nota metodologiczna: jest to polski przekład na podstawie Meada (1921), poddany porównawczej kontroli z MacDermot (1978) i warstwą koptyjską. Nie jest to niezależna edycja krytyczna tekstu koptyjskiego."
+  },
+  en: {
+    kicker: "Editorial article",
+    title: "Why do translations of Pistis Sophia differ?",
+    lead: "Every translation of Pistis Sophia is both an attempt to recover the text and a decision about how to speak of aeons, mysteries, and the Light. Differences therefore begin with the textual basis and extend to a fundamental choice: whether to preserve the treatise's own Gnostic language or replace it with concepts more familiar to a modern reader.",
+    sections: [
+      {
+        title: "The translations do not all share the same basis",
+        paragraphs: [
+          "G. R. S. Mead's first English translation of 1896 relied chiefly on M. G. Schwartze's Latin version. Mead revised the work for his 1921 edition, which shaped English-language reading of Pistis Sophia for decades. It is complete and historically important, but retains Victorian syntax, expanded narrative formulas, and some readings inherited through the earlier Latin.",
+          "Violet MacDermot translated directly from Carl Schmidt's Coptic edition. Her version is therefore the principal control for meaning, although it cannot automatically resolve every obscure passage. The Coptic manuscript is itself a translation of an older Greek text, and its language is at times damaged, technical, and ambiguous.",
+          "Polish treatments also differ in purpose. Some follow Mead, others combine several translations, while Jan van Rijckenborgh's commentary consciously reads the work through the language of his own spiritual school. Such commentary may be interpretively valuable, but it should not be treated as a neutral translation of the whole manuscript."
+        ]
+      },
+      {
+        title: "What is the basis of the Gnostic Library translation?",
+        paragraphs: [
+          "The continuous basis of our Polish version is Mead's public-domain 1921 edition. The translation was nevertheless edited sentence by sentence and checked comparatively against MacDermot and the available Coptic layer. MacDermot and Coptic serve to control meaning, context, and terminology; this does not make the work an independent critical edition translated directly from the manuscript.",
+          "The aim was neither to preserve every English calque in Mead nor to rewrite Pistis Sophia in ordinary modern language. Unnatural syntax and literalist errors were removed, while structural repetitions, the solemn rhythm of the dialogue, hierarchies of beings, and the terms that form the work's distinctive world were retained."
+        ]
+      },
+      {
+        title: "What does preserving Gnostic language mean?",
+        paragraphs: [
+          "In Pistis Sophia a word is often part of a map of reality. The “Light” is more than physical light, a “Mystery” is not merely a puzzle, an “aeon” is not simply a period of time, and “rulers,” “emanations,” “regions,” and the “Treasury of Light” identify particular levels of the cosmos and the powers active within them.",
+          "Replacing these names with easier words might make an isolated sentence smoother, but it would blur the text's conceptual system. The translation therefore preserves a controlled otherness. Readers should encounter correct Polish while still recognizing that they are entering a distinct religious language rather than a paraphrase of modern spirituality."
+        ]
+      }
+    ],
+    tableTitle: "Examples of editorial decisions",
+    tableHeaders: ["Concept", "Possible simplification", "Gnostic Library", "Reason"],
+    rows: [
+      ["Light", "ordinary light", "Światłość", "a sacred power and order, not only a physical phenomenon"],
+      ["mystery", "secret / puzzle", "Misterium", "revelation, rite, and saving power"],
+      ["Treasury of Light", "store of light", "Skarbiec Światłości", "the established name of a higher region"],
+      ["aeon", "age", "eon", "a cosmic level or order"],
+      ["rulers", "those who govern", "władcy", "a technical term for powers of the lower spheres"],
+      ["emanations", "creatures", "emanacje", "powers brought forth from other beings"],
+      ["repentance", "remorse", "pokuta", "Sophia's whole prayer: lament, turning, and plea for rescue"],
+      ["the All", "everything", "Całość", "the fullness of the order of being where context requires it"]
+    ],
+    conclusionTitle: "Fidelity is not the copying of form",
+    conclusion: "A faithful translation need not sound like an English text written a century ago. It should preserve the source's relations, hierarchies, repetitions, and concepts while speaking correct Polish. That is the direction of this version: Mead provides textual continuity, MacDermot and Coptic help control meaning, and documented terminology decisions protect the work's Gnostic character across later releases.",
+    note: "Methodological note: this is a Polish translation based on Mead (1921), comparatively checked against MacDermot (1978) and the Coptic layer. It is not an independent critical edition of the Coptic text."
+  }
+};
+
+const thomasTranslationArticle = {
+  pl: {
+    kicker: "Artykuł redakcyjny",
+    title: "Między słowem a interpretacją. Jak tłumaczymy Ewangelię Tomasza",
+    lead: "Ewangelia Tomasza składa się z krótkich wypowiedzi, lecz ich przekład nie jest prosty. Jedno koptyjskie słowo może decydować, czy czytelnik zobaczy zwykłą sentencję moralną, czy element gnostyckiego języka poznania, Królestwa, Życia i Całości. Polska wersja Biblioteki Gnozy została przełożona z koptyjskiego tekstu Kodeksu Nag Hammadi II, z kontrolnym wykorzystaniem zachowanych fragmentów greckich oraz polskich i zagranicznych przekładów.",
+    sections: [
+      {
+        title: "Skąd biorą się różnice?",
+        paragraphs: [
+          "Pełny tekst Ewangelii Tomasza zachował się po koptyjsku w Kodeksie Nag Hammadi II. Jest to jednak przekład wcześniejszego tekstu greckiego. Trzy greckie fragmenty z Oxyrhynchus pokazują, że w obiegu istniały warianty: różniły się kolejnością słów, szczegółami i niekiedy sposobem zestawienia wypowiedzi.",
+          "Tłumacze inaczej traktują także miejsca uszkodzone, składnię zależną od kontekstu oraz słowa o szerokim polu znaczeniowym. Jedni wygładzają tekst, inni rekonstruują brakujące frazy, a jeszcze inni zachowują szorstkość rękopisu. Dlatego dwa poprawne przekłady mogą brzmieć inaczej, mimo że wychodzą z tej samej koptyjskiej podstawy."
+        ]
+      },
+      {
+        title: "Jak powstał przekład Biblioteki Gnozy?",
+        paragraphs: [
+          "Podstawą jest koptyjski tekst kodeksu, analizowany logion po logionie. Zachowane świadectwa greckie służą jako kontrola w tych miejscach, które obejmują, a istniejące przekłady pomagają rozpoznać możliwe interpretacje. Nie tłumaczyliśmy jednak polskiego tekstu z wersji angielskiej.",
+          "Tam, gdzie rękopis pozostawia niepewność, przekład nie udaje pewności większej niż źródło. Luki i wieloznaczności powinny pozostać widoczne, ponieważ dopisanie zbyt gładkiego rozwiązania zmieniałoby starożytny tekst w komentarz tłumacza."
+        ]
+      },
+      {
+        title: "Z jakimi polskimi przekładami porównujemy?",
+        paragraphs: [
+          "Najważniejszym polskim punktem odniesienia jest akademicki przekład z koptyjskiego przygotowany przez Albertynę Dembską i ks. Wincentego Myszora. Ukazał się on w zbiorze Teksty z Nag Hammadi, w osobnym opracowaniu Myszora oraz w Apokryfach Nowego Testamentu pod redakcją ks. Marka Starowieyskiego. Starowieyski był redaktorem tomu, nie tłumaczem tej Ewangelii; przypisanie mu samego przekładu byłoby nieścisłe.",
+          "Uwzględniamy także późniejsze polskie wydania czytelnicze i internetowe parafrazy, ale rozróżniamy przekład źródłowy od przekładu pośredniego oraz komentarza duchowego. Wersja powstała przez polskie przełożenie angielskiego, francuskiego lub niderlandzkiego opracowania może być literacko wartościowa, lecz znajduje się o jeden etap dalej od koptyjskiego świadectwa.",
+          "Porównanie nie ma wskazywać zwycięzcy. Przekład Dembskiej i Myszora pozostaje pionierskim, filologicznie ważnym osiągnięciem. Biblioteka Gnozy proponuje nowszą polszczyznę i konsekwentniej wyróżnia powracające pojęcia gnostyckie, a zarazem korzysta z późniejszych narzędzi i możliwości zestawienia całego tekstu z warstwą koptyjską."
+        ]
+      },
+      {
+        title: "Co oznacza zachowanie języka gnostyckiego?",
+        paragraphs: [
+          "Tomasz nie przedstawia rozbudowanego mitu eonów jak Pistis Sophia, ale posiada własną sieć pojęć: Żyjący, Królestwo, Całość, poznanie siebie, Światłość, jedność, spoczynek i ubóstwo. Słowa te powracają i objaśniają się nawzajem. Nie należy za każdym razem zastępować ich swobodnym synonimem.",
+          "Zachowanie języka gnostyckiego nie oznacza narzucania tekstowi późniejszego systemu. Oznacza pilnowanie jego wewnętrznych powiązań. Gdy koptyjski mówi o panowaniu nad Całością, nie spłaszczamy tego do potocznego „wszystkiego”; gdy mówi o Żyjącym, zachowujemy tytuł, a nie tylko opis osoby, która żyje."
+        ]
+      },
+      {
+        title: "Różnica między przekładem a interpretacją",
+        paragraphs: [
+          "Dobrym przykładem jest logion 19. Koptyjski tekst mówi o pięciu drzewach w Raju. Zastąpienie ich „pięcioma zmysłami” może być interpretacją symboliczną, ale nie jest przekładem tego, co zapisano w rękopisie. Podobnie logion 31 mówi o proroku i lekarzu, a nie o lampie. Nasza wersja przywraca tekst źródłowy, nawet gdy znana parafraza brzmi dla odbiorcy bardziej znajomo.",
+          "W logionie 114 zachowujemy niewygodę i obcość wypowiedzi o Marii, zamiast łagodzić ją dopisanym wyjaśnieniem. Zadaniem przekładu jest najpierw pokazać świadectwo, a dopiero komentarz może omawiać jego możliwe znaczenia."
+        ]
+      }
+    ],
+    tableTitle: "Konkretne różnice na przykładzie polskich przekładów",
+    tableHeaders: ["Miejsce", "Biblioteka Gnozy", "Porównanie i znaczenie"],
+    rows: [
+      ["Prolog i logion 1", "„Żyjący Jezus”, „wykładnia” i „nie zakosztuje śmierci”", "Dembska i Myszor zachowują sens źródłowej formuły, lecz starsza polszczyzna częściej używa „rzekł”. Nasza wersja zachowuje sakralny tytuł Żyjący i semicki idiom, a narrację podaje współczesnym językiem."],
+      ["Logion 2 — ⲡⲧⲏⲣϥ", "„będzie panował nad Całością”", "W polskich przekładach spotyka się „zapanuje nad wszystkim” albo „nad wszechświatem”. Całość jest u nas terminem systemowym: wskazuje pełnię porządku bytu i łączy logion 2 z logionem 77."],
+      ["Logion 3 — ⲙⲛ̄ⲧⲉⲣⲟ", "„Królestwo jest w was i poza wami”", "Starszy przekład Myszora jest bliższy surowej składni kodeksu; inne wersje wygładzają zdanie jako „Królestwo Boże”. Nie dopisujemy „Boże”, ponieważ tego określenia nie ma w tym miejscu rękopisu."],
+      ["Logion 16 — ⲙⲟⲛⲟⲭⲟⲥ", "„staną się samotni”", "Myszor omawiał możliwość oddania tego słowa jako samotnych lub obcych. Zachowujemy „samotni”, ponieważ ten sam termin wraca w logionach 49 i 75 i oznacza więcej niż zwykłe zerwanie więzi."],
+      ["Logion 19", "„pięć drzew w Raju”", "Przekład Dembskiej i Myszora również zachowuje pięć drzew. Popularna zamiana na „pięć zmysłów” jest interpretacją symbolu, nie tłumaczeniem koptyjskiego zdania."],
+      ["Logion 77 — Światłość i Całość", "„Ja jestem Światłością… Ja jestem Całością”", "Część polskich wersji używa małych liter i potocznego „wszystko”. Wielkie litery nie zmieniają brzmienia źródła, lecz pokazują czytelnikowi, że są to powracające pojęcia, a nie przypadkowe rzeczowniki."],
+      ["Logion 114", "zachowana dosadność oraz napięcie rękopisu", "Nie dopisujemy objaśnienia, które miałoby uczynić wypowiedź o Marii łatwiejszą. Przekłady i komentarze różnią się tu szczególnie, ponieważ jedne zachowują obcość tekstu, a inne od razu podają jego interpretację."],
+      ["Miejsca uszkodzone", "widoczna luka albo ostrożnie oznaczona rekonstrukcja", "Starsze i popularne wydania czasem uzupełniają zdanie bez wyraźnego sygnału. Nasz przekład pokazuje granice rękopisu, aby pewność komentarza nie udawała pewności źródła."]
+    ],
+    conclusionTitle: "Wierność słowom i sieci pojęć",
+    conclusion: "Nasza wersja ma być czytelna po polsku, ale nie za cenę usunięcia obcości Tomasza. Zachowuje powtarzające się terminy, paradoksy i napięcia tekstu, rozdziela przekład od interpretacji oraz pozostawia widoczną niepewność tam, gdzie nie daje jej rozstrzygnąć rękopis. Dzięki temu czytelnik otrzymuje nie współczesną parafrazę, lecz możliwie bliski dostęp do koptyjskiego świadectwa.",
+    note: "Nota metodologiczna: polski tekst przełożono z koptyjskiej Ewangelii Tomasza w Kodeksie Nag Hammadi II. Fragmenty greckie z Oxyrhynchus oraz przekład Albertyny Dembskiej i Wincentego Myszora, publikowany także w tomie pod redakcją Marka Starowieyskiego, wykorzystano porównawczo. Jest to współczesny przekład czytelniczy, nie nowa edycja krytyczna rękopisu."
+  },
+  en: {
+    kicker: "Editorial article",
+    title: "Between wording and interpretation: How we translate the Gospel of Thomas",
+    lead: "The Gospel of Thomas consists of short sayings, yet translating them is far from simple. A single Coptic word may determine whether a reader sees an ordinary moral maxim or part of a Gnostic language of knowledge, Kingdom, Life, and the All. The Gnostic Library's Polish version was translated from the Coptic text of Nag Hammadi Codex II, with the surviving Greek fragments and other translations used as controls.",
+    sections: [
+      {
+        title: "Where do the differences come from?",
+        paragraphs: [
+          "The complete Gospel of Thomas survives in Coptic in Nag Hammadi Codex II, but it is itself a translation of an earlier Greek text. Three fragments from Oxyrhynchus demonstrate textual variation in wording, detail, and the arrangement of sayings.",
+          "Translators also differ in their treatment of damaged passages, context-dependent syntax, and words with broad semantic ranges. Some smooth the text, some reconstruct missing phrases, and others preserve the manuscript's roughness. Two responsible translations can therefore sound different while using the same Coptic base."
+        ]
+      },
+      {
+        title: "How was the Gnostic Library translation made?",
+        paragraphs: [
+          "The Coptic codex is the base text and was examined saying by saying. The extant Greek witnesses serve as controls where available, while existing translations help identify possible interpretations. The Polish text was not translated from an English version.",
+          "Where the manuscript remains uncertain, the translation does not claim more certainty than the source permits. Gaps and ambiguities remain visible because an overly smooth completion would turn the ancient text into the translator's commentary."
+        ]
+      },
+      {
+        title: "Which Polish translations do we compare?",
+        paragraphs: [
+          "The principal Polish point of reference is the scholarly translation from Coptic by Albertyna Dembska and Wincenty Myszor. It appeared in Texts from Nag Hammadi, in Myszor's separate edition, and in New Testament Apocrypha edited by Marek Starowieyski. Starowieyski edited the volume; he was not the translator of this Gospel.",
+          "Later Polish reading editions and online paraphrases are also considered, but a source translation is distinguished from an indirect translation or spiritual commentary. A Polish version made through English, French, or Dutch may have literary merit while standing one stage farther from the Coptic witness.",
+          "The comparison is not a contest. The Dembska–Myszor translation remains a pioneering philological achievement. The Gnostic Library offers more contemporary Polish and more visibly preserves recurring Gnostic terms, while benefiting from later tools and direct alignment with the Coptic layer."
+        ]
+      },
+      {
+        title: "What does preserving Gnostic language mean?",
+        paragraphs: [
+          "Thomas does not present the elaborate aeonic mythology of Pistis Sophia, but it has its own network of concepts: the Living One, the Kingdom, the All, self-knowledge, Light, unity, rest, and poverty. These terms recur and illuminate one another, so they should not be replaced by a loose synonym each time.",
+          "Preserving Gnostic language does not mean imposing a later system on the text. It means protecting its internal connections. When the Coptic speaks of ruling over the All, the phrase is not flattened into ordinary “everything”; when it speaks of the Living One, the title is retained rather than reduced to a description of someone alive."
+        ]
+      },
+      {
+        title: "Translation and interpretation are not the same",
+        paragraphs: [
+          "Saying 19 speaks of five trees in Paradise. Replacing them with the “five senses” may be a symbolic interpretation, but it is not a translation of the manuscript. Likewise, saying 31 concerns a prophet and a physician, not a lamp. This version restores the source even where a familiar paraphrase may sound easier.",
+          "In saying 114 the difficult statement about Mary is allowed to retain its strangeness instead of being softened by an inserted explanation. Translation should first present the witness; commentary may then discuss possible meanings."
+        ]
+      }
+    ],
+    tableTitle: "Concrete differences in Polish translations",
+    tableHeaders: ["Passage", "Gnostic Library rendering", "Comparison and significance"],
+    rows: [
+      ["Prologue and saying 1", "“the Living Jesus,” “interpretation,” and “will not taste death”", "Dembska and Myszor preserve the substance of the source formula but use an older Polish narrative register. Our version retains the sacred title and Semitic idiom in contemporary prose."],
+      ["Saying 2 — ⲡⲧⲏⲣϥ", "“will rule over the All”", "Polish versions also offer “everything” or “the universe.” We treat the All as a recurring term that links sayings 2 and 77."],
+      ["Saying 3 — ⲙⲛ̄ⲧⲉⲣⲟ", "“the Kingdom is within you and outside you”", "Some versions expand this to “Kingdom of God.” We do not add “of God,” because that qualifier is absent here in the manuscript."],
+      ["Saying 16 — ⲙⲟⲛⲟⲭⲟⲥ", "“they will become solitary”", "Myszor discussed renderings involving solitude or estrangement. We retain the recurring term because it also shapes sayings 49 and 75."],
+      ["Saying 19", "“five trees in Paradise”", "The Dembska–Myszor translation likewise retains the five trees. Replacing them with the five senses is interpretation rather than translation."],
+      ["Saying 77 — Light and the All", "“I am the Light… I am the All”", "Some Polish versions use ordinary lowercase nouns and “everything.” Our capitals mark recurring concepts without inserting new words into the source."],
+      ["Saying 114", "the manuscript's bluntness and tension are retained", "No explanatory gloss is inserted to make the saying about Mary easier. Translation presents the witness first; commentary may interpret it afterward."],
+      ["Damaged passages", "a visible gap or a cautiously marked reconstruction", "The limits of the manuscript remain visible so that a commentator's confidence does not masquerade as the certainty of the source."]
+    ],
+    conclusionTitle: "Fidelity to words and conceptual connections",
+    conclusion: "This version aims to read naturally in Polish without removing Thomas's otherness. It preserves recurring terms, paradoxes, and tensions, distinguishes translation from interpretation, and leaves uncertainty visible where the manuscript cannot settle it. The result is intended as close access to the Coptic witness rather than a modern paraphrase.",
+    note: "Methodological note: the Polish text was translated from the Coptic Gospel of Thomas in Nag Hammadi Codex II. The Oxyrhynchus fragments and the Albertyna Dembska–Wincenty Myszor translation, also published in a volume edited by Marek Starowieyski, were used comparatively. This is a modern reading translation, not a new critical edition of the manuscript."
+  }
+};
+
 const translationReview = {
   misalignedIntroPages: new Set([19, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 44, 45, 46, 47]),
   compressedPages: new Set([19, 35, 36, 37, 38, 40, 42, 44, 45, 46, 47])
 };
 
-return { bookUiInfo, uiText, bookThemes, chapterRanges, translationPrinciples, translationReview };
+return { bookUiInfo, uiText, bookThemes, chapterRanges, translationPrinciples, translationComparisonArticle, thomasTranslationArticle, translationReview };
 })();

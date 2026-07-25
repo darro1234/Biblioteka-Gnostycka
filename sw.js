@@ -1,4 +1,4 @@
-const CACHE_NAME = "gnostyk-biblioteka-v1.7.54";
+const CACHE_NAME = "gnostyk-biblioteka-v1.7.69";
 
 const APP_SHELL = [
   "./",

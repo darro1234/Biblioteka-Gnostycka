@@ -58,6 +58,27 @@ test("service-worker application shell contains only existing files", () => {
   }
 });
 
+test("Thomas reading-room label uses scholarly abbreviations in both languages", () => {
+  const index = read("index.html");
+  assert.match(
+    index,
+    /id="thomasReadingRoomAbbreviation" data-i18n-en="Gos\. Thom\." data-i18n-pl="EwTm" title="Ewangelia Tomasza \/ Gospel of Thomas">EwTm<\/span>/,
+  );
+  const app = read("app.js");
+  assert.match(app, /setText\(thomasAbbreviation, lang === "en" \? "Gos\. Thom\." : "EwTm"\)/);
+  assert.doesNotMatch(app, /setText\(thomasAbbreviation, lang === "en" \? "Gospel of Thomas"/);
+  assert.match(
+    app,
+    /const bookReturnLabel = isThomasBook\s+\? \(currentLanguage\(\) === "pl" \? "EwTm" : "Gos\. Thom\."\)/,
+    "the visible return button in Thomas addenda must use abbreviations"
+  );
+  assert.doesNotMatch(
+    app,
+    /const bookReturnLabel = isThomasBook\s+\? \(currentLanguage\(\) === "pl" \? "Ewangelia Tomasza" : "Gospel of Thomas"\)/,
+    "the Thomas addenda return button must not restore the full title"
+  );
+});
+
 test("book registry and book metadata are complete and consistent", () => {
   const registry = json("books/index.json");
   assert.equal(registry.books.length, registry.availableBooks);
@@ -987,6 +1008,107 @@ test("Pistis Sophia explains the Polish translation method to readers", () => {
   assert.match(app, /aboutComparisonLabel/);
   assert.match(app, /aboutTerminologyLabel/);
   assert.match(read("URUCHOM_1.7.3_WINDOWS.cmd"), /%~dp0index\.html/);
+});
+
+test("Pistis Sophia addenda include the bilingual translation-comparison article", () => {
+  const content = read("app-content.js");
+  const app = read("app.js");
+  const styles = read("styles.css");
+
+  for (const required of [
+    "Dlaczego przekłady Pistis Sophii różnią się od siebie?",
+    "Why do translations of Pistis Sophia differ?",
+    "Ciągłą podstawą naszej polskiej wersji jest publiczno-domenowe wydanie Meada z 1921 roku.",
+    "Nie jest to niezależna edycja krytyczna tekstu koptyjskiego.",
+    "Światłość",
+    "Misterium",
+    "Skarbiec Światłości",
+    "Całość"
+  ]) {
+    assert.match(content, new RegExp(required.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+  }
+
+  assert.match(app, /id="addenda-translation-comparison"/);
+  assert.match(app, /editorialArticleButtonHtml\("translationComparisonArticle", "translation-comparison"\)/);
+  assert.match(app, /translationComparisonArticleButtonHtml\(\)/);
+  assert.match(app, /class="translation-term-list"/);
+  assert.match(app, /class="translation-term-card"/);
+  assert.match(app, /class="translation-term-choice"/);
+  assert.match(app, /class="translation-term-reason"/);
+  assert.doesNotMatch(app, /class="translation-comparison-table"/);
+  assert.match(styles, /\.translation-term-list\s*\{[^}]*display:\s*grid/s);
+  assert.match(styles, /\.translation-term-card\s*\{[^}]*border-radius:\s*12px/s);
+  assert.match(styles, /\.translation-term-reason p\s*\{[^}]*overflow-wrap:\s*break-word/s);
+});
+
+test("Reading Room has its own navigation panel and Home shows only the newest article", () => {
+  const html = read("index.html");
+  const app = read("app.js");
+  const styles = read("styles.css");
+
+  assert.match(html, /id="homeReadingRoomTitle"[^>]*>Czytelnia</);
+  const readingRoomToggle = html.match(/<button[^>]+id="libraryReadingRoomToggle"[\s\S]*?<\/button>/)?.[0] || "";
+  assert.match(readingRoomToggle, />Czytelnia<\/span>/);
+  assert.doesNotMatch(readingRoomToggle, /material-symbols-rounded|menu_book/);
+  assert.match(html, /id="libraryReadingRoomPanel"/);
+  assert.match(html, /data-nav-section="reading-room"/);
+  const homePanel = html.match(/id="libraryHomePanel"[\s\S]*?<\/section>\s*<section[^>]+id="libraryReadingRoomPanel"/)?.[0] || "";
+  assert.match(homePanel, /data-open-article="thomas-translation"/);
+  assert.doesNotMatch(homePanel, /data-open-article="translation-comparison"/);
+  const readingRoomPanel = html.match(/<section[^>]+id="libraryReadingRoomPanel"[\s\S]*?<\/section>/)?.[0] || "";
+  assert.match(readingRoomPanel, /data-open-article="thomas-translation"/);
+  assert.match(readingRoomPanel, /data-open-article="translation-comparison"/);
+  assert.equal((readingRoomPanel.match(/<span class="material-symbols-rounded">menu_book<\/span>/g) || []).length, 2);
+  assert.doesNotMatch(readingRoomPanel, /<span class="material-symbols-rounded">history_edu<\/span>/);
+  assert.ok(
+    readingRoomPanel.indexOf('data-open-article="thomas-translation"') < readingRoomPanel.indexOf('data-open-article="translation-comparison"'),
+    "newest article must appear first in the Reading Room"
+  );
+  assert.match(app, /const isReadingRoom = section === "reading-room"/);
+  assert.match(app, /libraryReadingRoomPanel/);
+  assert.match(app, /function openTranslationComparisonArticle\(\)/);
+  assert.match(app, /searchParams\.set\("article", "translation-comparison"\)/);
+  assert.match(app, /startupParams\.get\("article"\) === "translation-comparison"/);
+  assert.match(styles, /\.home-reading-room/);
+  assert.match(styles, /\.home-article-card/);
+  assert.match(styles, /\.reading-room-article-list/);
+  assert.match(
+    styles,
+    /\.home-article-copy h4\s*\{[^}]*font-family:\s*"Segoe UI",\s*system-ui,\s*-apple-system,\s*BlinkMacSystemFont,\s*sans-serif;/s
+  );
+  assert.match(
+    styles,
+    /\.translation-comparison-article h2\s*\{[^}]*font-family:\s*"Segoe UI",\s*system-ui,\s*-apple-system,\s*BlinkMacSystemFont,\s*sans-serif;/s
+  );
+});
+
+test("Gospel of Thomas has a bilingual translation article in Addenda and the Reading Room", () => {
+  const content = read("app-content.js");
+  const app = read("app.js");
+  const html = read("index.html");
+
+  for (const required of [
+    "Między słowem a interpretacją. Jak tłumaczymy Ewangelię Tomasza",
+    "Between wording and interpretation: How we translate the Gospel of Thomas",
+    "Podstawą jest koptyjski tekst kodeksu",
+    "pięć drzew w Raju",
+    "Żyjący",
+    "Całość",
+    "Nie tłumaczyliśmy jednak polskiego tekstu z wersji angielskiej.",
+    "Albertynę Dembską i ks. Wincentego Myszora",
+    "Starowieyski był redaktorem tomu, nie tłumaczem tej Ewangelii",
+    "Konkretne różnice na przykładzie polskich przekładów"
+  ]) {
+    assert.match(content, new RegExp(required.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+  }
+
+  assert.match(html, /data-open-article="thomas-translation"/);
+  assert.match(app, /id="addenda-thomas-translation"/);
+  assert.match(app, /data-addenda-article="\$\{escapeHtml\(articleId\)\}"/);
+  assert.match(app, /function openThomasTranslationArticle\(\)/);
+  assert.match(app, /searchParams\.set\("book", "gospel-of-thomas"\)/);
+  assert.match(app, /startupParams\.get\("article"\) === "thomas-translation"/);
+  assert.match(app, /return "thomas-addenda"/);
 });
 
 test("release guard runs the complete Pistis Sophia translation checker", () => {

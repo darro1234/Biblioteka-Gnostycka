@@ -24,7 +24,7 @@ if (isLogionBook && activeBookModule?.coptic) {
 const libraryMeta = {
   id: "gnostyk-biblioteka",
   name: "Biblioteka Gnozy",
-  version: "1.7.54",
+  version: "1.7.69",
   updated: "2026-07-15",
   currentWork: {
     id: activeBook.id || "pistis-sophia",
@@ -133,6 +133,7 @@ function normalizeReaderMode(mode) {
 }
 
 function readerRenderPlan() {
+  if (isThomasBook && state.sidebarMode === "addenda") return "thomas-addenda";
   return window.GNOSTYK_READER_ENGINE.renderPlan({
     mode: state.readerMode,
     isPistis: isPistisBook(),
@@ -298,6 +299,7 @@ const els = {
   thomasDetailsToggle: document.querySelector("#thomasDetailsToggle"),
   thomasDetailsPanel: document.querySelector("#thomasDetailsPanel"),
   libraryHomeToggle: document.querySelector("#libraryHomeToggle"),
+  libraryReadingRoomToggle: document.querySelector("#libraryReadingRoomToggle"),
   homeRecentUpdates: document.querySelector("#homeRecentUpdates"),
   browseBooksButton: document.querySelector("#browseBooksButton"),
   homeContinueButton: document.querySelector("#homeContinueButton"),
@@ -319,6 +321,7 @@ const els = {
   footerChanges: document.querySelector("#footerChangesButton"),
   footerSupport: document.querySelector("#footerSupportButton"),
   libraryHomePanel: document.querySelector("#libraryHomePanel"),
+  libraryReadingRoomPanel: document.querySelector("#libraryReadingRoomPanel"),
   libraryBooksPanel: document.querySelector("#libraryBooksPanel"),
   libraryInfoPanel: document.querySelector("#libraryInfoPanel"),
   libraryContactPanel: document.querySelector("#libraryContactPanel"),
@@ -822,11 +825,70 @@ function addendaButtonHtml(page) {
   `;
 }
 
+function editorialArticleContent(articleKey = "translationComparisonArticle") {
+  const article = window.GNOSTYK_APP_CONTENT?.[articleKey]?.[currentLanguage() === "pl" ? "pl" : "en"];
+  if (!article) return "";
+  const sections = article.sections.map(section => `
+    <section class="translation-article-part">
+      <h3>${escapeHtml(section.title)}</h3>
+      ${section.paragraphs.map(paragraph => `<p>${escapeHtml(paragraph)}</p>`).join("")}
+    </section>
+  `).join("");
+  const termCards = article.rows.map(row => `
+    <article class="translation-term-card">
+      <h4>${escapeHtml(row[0])}</h4>
+      <div class="translation-term-choice">
+        <span>${escapeHtml(article.tableHeaders[1])}</span>
+        <strong>${escapeHtml(row[1])}</strong>
+      </div>
+      <div class="translation-term-reason">
+        <span>${escapeHtml(article.tableHeaders[2])}</span>
+        <p>${escapeHtml(row[2])}</p>
+      </div>
+    </article>
+  `).join("");
+  return `
+    <p class="translation-article-kicker">${escapeHtml(article.kicker)}</p>
+    <h2>${escapeHtml(article.title)}</h2>
+    <p class="translation-article-lead">${escapeHtml(article.lead)}</p>
+    ${sections}
+    <section class="translation-article-part">
+      <h3>${escapeHtml(article.tableTitle)}</h3>
+      <div class="translation-term-list">${termCards}</div>
+    </section>
+    <section class="translation-article-part">
+      <h3>${escapeHtml(article.conclusionTitle)}</h3>
+      <p>${escapeHtml(article.conclusion)}</p>
+    </section>
+    <aside class="translation-article-note">${escapeHtml(article.note)}</aside>
+  `;
+}
+
+function editorialArticleButtonHtml(articleKey, articleId) {
+  const article = window.GNOSTYK_APP_CONTENT?.[articleKey]?.[currentLanguage() === "pl" ? "pl" : "en"];
+  if (!article) return "";
+  return `
+    <button class="nav-item addenda-featured-item" data-page="1" data-addenda-article="${escapeHtml(articleId)}" type="button">
+      <strong>${escapeHtml(article.title)}</strong>
+      <span>${escapeHtml(article.kicker)} · ${escapeHtml(compactText(article.lead, 165))}</span>
+    </button>
+  `;
+}
+
+function translationComparisonArticleButtonHtml() {
+  return editorialArticleButtonHtml("translationComparisonArticle", "translation-comparison");
+}
+
 function renderPistisAddendaContinuousText() {
   const pages = pistisAddendaPages();
   const isSource = state.readerMode === "source";
   const modeClass = isSource ? " source-prose" : "";
-  return pages.map(page => {
+  const article = `
+    <section class="addenda-text-section translation-comparison-article" id="addenda-translation-comparison">
+      ${editorialArticleContent()}
+    </section>
+  `;
+  return article + pages.map(page => {
     const pageNumber = Number(page.page);
     const text = pageNumber === PISTIS_TEXT_START_PAGE
       ? pistisPage48Introduction(page)
@@ -841,6 +903,14 @@ function renderPistisAddendaContinuousText() {
       </section>
     `;
   }).join("");
+}
+
+function renderThomasAddenda() {
+  return `
+    <section class="addenda-text-section translation-comparison-article" id="addenda-thomas-translation">
+      ${editorialArticleContent("thomasTranslationArticle")}
+    </section>
+  `;
 }
 
 function markButtonHtml(page) {
@@ -2418,6 +2488,11 @@ function localizeDataText() {
     const value = lang === "en" ? item.dataset.i18nEn : item.dataset.i18nPl;
     if (typeof value === "string") setText(item, value);
   });
+  const thomasAbbreviation = document.querySelector("#thomasReadingRoomAbbreviation");
+  if (thomasAbbreviation) {
+    setText(thomasAbbreviation, lang === "en" ? "Gos. Thom." : "EwTm");
+    thomasAbbreviation.title = lang === "en" ? "Gospel of Thomas" : "Ewangelia Tomasza";
+  }
 }
 
 function localizeLibraryInfo() {
@@ -2978,6 +3053,7 @@ function setAppView(view) {
 function setLibrarySection(section) {
   const isHome = section === "home" || !section;
   const isBooks = section === "books";
+  const isReadingRoom = section === "reading-room";
   const isInfo = section === "info";
   const isContact = section === "contact";
   const isPrivacy = section === "privacy";
@@ -2988,6 +3064,7 @@ function setLibrarySection(section) {
   const isSettings = section === "settings";
   const isSupport = section === "support";
   if (els.libraryHomePanel) els.libraryHomePanel.hidden = !isHome;
+  if (els.libraryReadingRoomPanel) els.libraryReadingRoomPanel.hidden = !isReadingRoom;
   if (els.libraryBooksPanel) els.libraryBooksPanel.hidden = !isBooks;
   if (els.libraryInfoPanel) els.libraryInfoPanel.hidden = !isInfo;
   if (els.libraryContactPanel) els.libraryContactPanel.hidden = !isContact;
@@ -3000,6 +3077,7 @@ function setLibrarySection(section) {
   if (els.librarySupportPanel) els.librarySupportPanel.hidden = !isSupport;
   state.settingsOpen = isSettings;
   els.libraryHomeToggle?.classList.toggle("is-active", isHome);
+  els.libraryReadingRoomToggle?.classList.toggle("is-active", isReadingRoom);
   els.libraryBooksToggle?.classList.toggle("is-active", isBooks);
   els.libraryInfoToggle?.classList.toggle("is-active", isInfo);
   els.libraryContactToggle?.classList.toggle("is-active", isContact);
@@ -3011,6 +3089,7 @@ function setLibrarySection(section) {
   els.librarySettingsToggle?.classList.toggle("is-active", isSettings);
   els.librarySupportToggle?.classList.toggle("is-active", isSupport);
   els.libraryHomeToggle?.setAttribute("aria-expanded", String(isHome));
+  els.libraryReadingRoomToggle?.setAttribute("aria-expanded", String(isReadingRoom));
   els.libraryBooksToggle?.setAttribute("aria-expanded", String(isBooks));
   els.libraryInfoToggle?.setAttribute("aria-expanded", String(isInfo));
   els.libraryContactToggle?.setAttribute("aria-expanded", String(isContact));
@@ -3021,7 +3100,7 @@ function setLibrarySection(section) {
   els.libraryToolsToggle?.setAttribute("aria-expanded", String(isTools));
   els.librarySettingsToggle?.setAttribute("aria-expanded", String(isSettings));
   els.librarySupportToggle?.setAttribute("aria-expanded", String(isSupport));
-  const target = isHome ? els.libraryHomePanel : isInfo ? els.libraryInfoPanel : isContact ? els.libraryContactPanel : isPrivacy ? els.libraryPrivacyPanel : isChanges ? els.libraryChangesPanel : isHelp ? els.libraryHelpPanel : isDictionary ? els.libraryDictionaryPanel : isTools ? els.libraryToolsPanel : isSettings ? els.settingsPanel : isSupport ? els.librarySupportPanel : els.libraryBooksPanel;
+  const target = isHome ? els.libraryHomePanel : isReadingRoom ? els.libraryReadingRoomPanel : isInfo ? els.libraryInfoPanel : isContact ? els.libraryContactPanel : isPrivacy ? els.libraryPrivacyPanel : isChanges ? els.libraryChangesPanel : isHelp ? els.libraryHelpPanel : isDictionary ? els.libraryDictionaryPanel : isTools ? els.libraryToolsPanel : isSettings ? els.settingsPanel : isSupport ? els.librarySupportPanel : els.libraryBooksPanel;
   if (state.view !== "reader") {
     requestAnimationFrame(() => target?.scrollIntoView({ behavior: "smooth", block: "nearest" }));
   }
@@ -3093,6 +3172,64 @@ function navigateFromAddendaSidebar(pageNumber) {
   });
 }
 
+function navigateToTranslationComparisonArticle() {
+  state.sidebarMode = "addenda";
+  state.tab = "chapters";
+  state.page = 1;
+  saveReadingState();
+  renderReader();
+  renderLists();
+  setTab(state.tab);
+  requestAnimationFrame(() => {
+    document.querySelector("#addenda-translation-comparison")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+}
+
+function navigateToThomasTranslationArticle() {
+  state.sidebarMode = "addenda";
+  state.tab = "chapters";
+  state.page = 1;
+  saveReadingState();
+  renderReader();
+  renderLists();
+  setTab(state.tab);
+  requestAnimationFrame(() => {
+    document.querySelector("#addenda-thomas-translation")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+}
+
+function openTranslationComparisonArticle() {
+  if (!isPistisBook()) {
+    const targetUrl = new URL(window.location.href);
+    targetUrl.searchParams.set("book", "pistis-sophia");
+    targetUrl.searchParams.set("view", "reader");
+    targetUrl.searchParams.set("page", "1");
+    targetUrl.searchParams.set("article", "translation-comparison");
+    window.location.href = targetUrl.toString();
+    return;
+  }
+  setAppView("reader");
+  closeReaderPanels();
+  closeMobileSheet();
+  navigateToTranslationComparisonArticle();
+}
+
+function openThomasTranslationArticle() {
+  if (!isThomasBook) {
+    const targetUrl = new URL(window.location.href);
+    targetUrl.searchParams.set("book", "gospel-of-thomas");
+    targetUrl.searchParams.set("view", "reader");
+    targetUrl.searchParams.set("page", "1");
+    targetUrl.searchParams.set("article", "thomas-translation");
+    window.location.href = targetUrl.toString();
+    return;
+  }
+  setAppView("reader");
+  closeReaderPanels();
+  closeMobileSheet();
+  navigateToThomasTranslationArticle();
+}
+
 function navigateFromPistisChapterSidebar(chapterNumber, pageNumber) {
   const chapter = data.chapters.find(item => Number(item.number) === Number(chapterNumber));
   const targetPage = Number(chapter?.page || pageNumber || PISTIS_TEXT_START_PAGE);
@@ -3156,6 +3293,9 @@ function renderReader() {
     const plan = readerRenderPlan();
     if (plan === "pistis-addenda-continuous") {
       body = renderPistisAddendaContinuousText();
+      els.pageText.innerHTML = body;
+    } else if (plan === "thomas-addenda") {
+      body = renderThomasAddenda();
       els.pageText.innerHTML = body;
     } else if (plan === "pistis-text-continuous") {
       body = renderPistisContinuousText();
@@ -3236,6 +3376,16 @@ function renderLists() {
 function renderChapters() {
   if (!els.chapters) return;
 
+  if (isThomasBook && state.sidebarMode === "addenda") {
+    const article = window.GNOSTYK_APP_CONTENT?.thomasTranslationArticle?.[currentLanguage() === "pl" ? "pl" : "en"];
+    const normalizedQuery = state.query.trim().toLowerCase();
+    const articleMatches = !normalizedQuery || `${article?.title || ""} ${article?.lead || ""}`.toLowerCase().includes(normalizedQuery);
+    els.chapters.innerHTML = articleMatches
+      ? `<div class="addenda-sidebar-heading"><strong>${escapeHtml(t("addendaMaterials"))}</strong><span>${escapeHtml(currentLanguage() === "pl" ? "Artykuły i opracowania Ewangelii Tomasza" : "Articles and studies on the Gospel of Thomas")}</span></div>${editorialArticleButtonHtml("thomasTranslationArticle", "thomas-translation")}`
+      : `<div class="empty">${t("noResults")}</div>`;
+    return;
+  }
+
   if (isPistisBook() && state.sidebarMode === "addenda") {
     const normalizedQuery = state.query.trim().toLowerCase();
     const pages = pistisAddendaPages().filter(page => {
@@ -3244,8 +3394,11 @@ function renderChapters() {
       const text = `${addendaTitleForPage(page)} ${page.preview || ""} ${page.polish || polishTranslations[pageNumber] || ""} ${page.text || ""}`.toLowerCase();
       return text.includes(normalizedQuery);
     });
-    els.chapters.innerHTML = pages.length
-      ? `<div class="addenda-sidebar-heading"><strong>${escapeHtml(t("addendaMaterials"))}</strong><span>${escapeHtml(t("addendaLead"))}</span></div>${pages.map(addendaButtonHtml).join("")}`
+    const article = window.GNOSTYK_APP_CONTENT?.translationComparisonArticle?.[currentLanguage() === "pl" ? "pl" : "en"];
+    const articleMatches = !normalizedQuery || `${article?.title || ""} ${article?.lead || ""}`.toLowerCase().includes(normalizedQuery);
+    const articleButton = articleMatches ? translationComparisonArticleButtonHtml() : "";
+    els.chapters.innerHTML = (pages.length || articleButton)
+      ? `<div class="addenda-sidebar-heading"><strong>${escapeHtml(t("addendaMaterials"))}</strong><span>${escapeHtml(t("addendaLead"))}</span></div>${articleButton}${pages.map(addendaButtonHtml).join("")}`
       : `<div class="empty">${t("noResults")}</div>`;
     return;
   }
@@ -3280,21 +3433,24 @@ function renderAddenda() {
   if (!els.addenda) return;
   const pages = pistisAddendaPages();
   els.addenda.innerHTML = pages.length
-    ? `<div class="empty addenda-lead">${escapeHtml(t("addendaLead"))}</div>${pages.map(addendaButtonHtml).join("")}`
+    ? `<div class="empty addenda-lead">${escapeHtml(t("addendaLead"))}</div>${translationComparisonArticleButtonHtml()}${pages.map(addendaButtonHtml).join("")}`
     : `<div class="empty">${t("noResults")}</div>`;
 }
 
 function updatePistisSectionUi() {
   if (state.tab === "addenda") state.tab = "chapters";
-  const available = isPistisBook();
+  const available = isPistisBook() || isThomasBook;
   if (!available) state.sidebarMode = "chapters";
   if (els.addendaSidebarToggle) {
     els.addendaSidebarToggle.hidden = !available;
     const showingAddenda = available && state.sidebarMode === "addenda";
-    setText(els.addendaSidebarToggle, showingAddenda ? t("showPistis") : t("showAddenda"));
+    const bookReturnLabel = isThomasBook
+      ? (currentLanguage() === "pl" ? "EwTm" : "Gos. Thom.")
+      : t("showPistis");
+    setText(els.addendaSidebarToggle, showingAddenda ? bookReturnLabel : t("showAddenda"));
     els.addendaSidebarToggle.classList.toggle("is-active", showingAddenda);
     els.addendaSidebarToggle.setAttribute("aria-pressed", String(showingAddenda));
-    els.addendaSidebarToggle.setAttribute("title", showingAddenda ? t("showPistis") : t("showAddenda"));
+    els.addendaSidebarToggle.setAttribute("title", showingAddenda ? bookReturnLabel : t("showAddenda"));
   }
   els.readerSidebar?.classList.toggle("is-addenda-mode", available && state.sidebarMode === "addenda");
   if (els.sidebarTabs) els.sidebarTabs.hidden = available && state.sidebarMode === "addenda";
@@ -3470,7 +3626,11 @@ document.addEventListener("click", event => {
 
   const pageButton = target.closest("[data-page]");
   if (pageButton) {
-    if (pageButton.matches("[data-addenda-page]")) {
+    if (pageButton.matches("[data-addenda-article]")) {
+      pageButton.dataset.addendaArticle === "thomas-translation"
+        ? navigateToThomasTranslationArticle()
+        : navigateToTranslationComparisonArticle();
+    } else if (pageButton.matches("[data-addenda-page]")) {
       navigateFromAddendaSidebar(pageButton.dataset.addendaPage);
     } else if (pageButton.matches("[data-pistis-chapter]") && isPistisBook()) {
       navigateFromPistisChapterSidebar(pageButton.dataset.pistisChapter, pageButton.dataset.page);
@@ -3563,6 +3723,7 @@ function updateVisitCounter() {
 }
 
 listen(els.libraryHomeToggle, "click", () => setLibrarySection("home"));
+listen(els.libraryReadingRoomToggle, "click", () => setLibrarySection("reading-room"));
 listen(els.browseBooksButton, "click", () => setLibrarySection("books"));
 listen(els.homeContinueButton, "click", continueLastWork);
 listen(els.homeSupportButton, "click", () => setLibrarySection("support"));
@@ -3664,6 +3825,15 @@ document.addEventListener("click", event => {
   event.stopImmediatePropagation();
   openLibraryWork(workLink.dataset.openWork || "pistis-sophia");
 }, true);
+
+document.addEventListener("click", event => {
+  const articleLink = event.target.closest("[data-open-article]");
+  if (!articleLink) return;
+  event.preventDefault();
+  articleLink.dataset.openArticle === "thomas-translation"
+    ? openThomasTranslationArticle()
+    : openTranslationComparisonArticle();
+});
 
 document.addEventListener("keydown", event => {
   if (event.key !== "Enter" && event.key !== " ") return;
@@ -3894,7 +4064,7 @@ listen(els.copy, "click", async () => {
 });
 
 listen(els.addendaSidebarToggle, "click", () => {
-  if (!isPistisBook()) return;
+  if (!isPistisBook() && !isThomasBook) return;
   state.sidebarMode = state.sidebarMode === "addenda" ? "chapters" : "addenda";
   state.tab = "chapters";
   state.query = "";
@@ -4031,6 +4201,12 @@ window.addEventListener("offline", updateOfflineNotice);
 renderReader();
 renderLists();
 setTab(state.tab);
+if (startupParams.get("article") === "translation-comparison" && isPistisBook()) {
+  navigateToTranslationComparisonArticle();
+}
+if (startupParams.get("article") === "thomas-translation" && isThomasBook) {
+  navigateToThomasTranslationArticle();
+}
 restoreNotesFromStoredBackup();
 
 if ("serviceWorker" in navigator && location.protocol !== "file:") {
