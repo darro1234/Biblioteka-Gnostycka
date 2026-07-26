@@ -1,10 +1,10 @@
 {
   "name": "pistis-text-addenda",
-  "version": "1.7.79",
+  "version": "1.7.89",
   "updated": "2026-07-15",
-  "currentWork": "philip-translation-article-and-book-guards",
+  "currentWork": "interlinear-book-routing",
   "structure": "modular-books",
   "date": "2026-07-26",
   "releaseType": "public",
-  "latestPublicVersion": "1.7.79"
+  "latestPublicVersion": "1.7.89"
 }

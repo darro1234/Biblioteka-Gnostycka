@@ -35,6 +35,16 @@ test("all JavaScript files have valid syntax", () => {
   assert.ok(files.length >= 10, "expected the application JavaScript files");
 });
 
+test("Nag Hammadi codices stay sequential in the mobile DOM order", () => {
+  const output = execFileSync(process.execPath, [path.join(root, "tools/check-codex-order.js")], {
+    cwd: root,
+    encoding: "utf8"
+  });
+  assert.match(output, /\[OK\] Strażnik kodeksów: kolejność I–XIII/);
+  assert.equal(json("package.json").scripts["test:codex-order"], "node tools/check-codex-order.js");
+  assert.match(read("tools/release.py"), /tools\/check-codex-order\.js/);
+});
+
 test("every application version source agrees with VERSION.json", () => {
   const version = json("VERSION.json").version;
   assert.equal(json("package.json").version, version);
@@ -231,6 +241,9 @@ test("Philip is consistently presented as a complete PL/EN/COPT book", () => {
   assert.match(app, /Ewangelia Filipa · pełny tekst PL\/EN\/COPT/);
   assert.match(content, /mobileMeta: "Pełny tekst PL\/EN\/COPT · NHC II,3"/);
   assert.match(app, /activeBook\?\.id === "gospel-of-philip" \? philipAboutFields/);
+  assert.match(app, /const citationUnitLabel = isPhilipBook[\s\S]*?"Sekcja"[\s\S]*?"Section"[\s\S]*?: "Logion";/);
+  assert.match(app, /data-mobile-citation="mead"[\s\S]*?isLogionReader \? citationUnitLabel : "Mead"/);
+  assert.match(app, /data-mobile-citation="schwpet"[\s\S]*?isLogionReader \? citationSourceLabel : "Schw\.-Pet\."/);
 });
 
 test("Gospel of Philip about panel uses Philip-specific source and terminology", () => {
@@ -282,6 +295,7 @@ test("browser smoke test covers startup, reader modes, navigation, and book swit
     assert.ok(browserTest.includes(`"${control}"`), `browser test control missing: ${control}`);
   }
   assert.match(browserTest, /book=gospel-of-thomas&view=reader&page=1/);
+  assert.doesNotMatch(browserTest, /[?&]view=home\b/, "browser test must use the real library view instead of a nonexistent home route");
   assert.match(browserTest, /page\.on\("pageerror"/);
   assert.match(browserTest, /#currentPageLabel/);
   assert.doesNotMatch(browserTest, /["']#currentPage["']/);
@@ -327,6 +341,11 @@ test("final browser gate exercises reader settings and the mobile layout", () =>
     assert.ok(browserTest.includes(marker), `browser gate does not cover ${marker}`);
   }
   assert.match(browserTest, /width:\s*390,\s*height:\s*844/);
+  assert.match(
+    browserTest,
+    /localStorage\.removeItem\("ps\.view"\)/,
+    "independent mobile catalogue scenario must not inherit the persisted reader view"
+  );
 });
 
 test("extracted Polish translations are lazy-loaded with Pistis Sophia and preserve the complete layer", () => {
@@ -846,6 +865,20 @@ test("interlinear mode renders only the active page instead of the whole book", 
   assert.doesNotMatch(app, /function renderThomasInterlinearContinuousText/);
   assert.doesNotMatch(app, /renderPistisCopticContinuousText\(interlinear/);
   assert.doesNotMatch(read("styles.css"), /thomas-interlinear-continuous/);
+});
+
+test("dictionary occurrences keep their book identity and route interlinear links to the correct reader", () => {
+  const app = read("app.js");
+  assert.match(app, /bookId:\s*source\.bookId/);
+  assert.match(app, /data-occurrence-book="\$\{escapeHtml\(item\.bookId\)\}"/);
+  assert.match(app, /const bookId = occurrenceButton\.dataset\.occurrenceBook \|\| activeBookId/);
+  assert.match(app, /targetUrl\.searchParams\.set\("book", bookId\)/);
+  assert.match(app, /targetUrl\.searchParams\.set\("view", "reader"\)/);
+  assert.match(app, /targetUrl\.searchParams\.set\("page", String\(page\)\)/);
+  assert.match(app, /targetUrl\.searchParams\.set\("mode", targetMode\)/);
+  assert.match(app, /targetUrl\.searchParams\.set\("highlight", token\)/);
+  assert.match(app, /startupParams\.get\("mode"\) \|\| appStorage\.getItem\("ps\.readerMode"\)/);
+  assert.match(app, /startupParams\.get\("highlight"\)/);
 });
 
 test("reader render plan reserves interlinear mode for the active page", () => {

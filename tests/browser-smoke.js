@@ -108,7 +108,7 @@ async function main() {
     });
 
     await page.goto(`http://127.0.0.1:${port}/?book=gospel-of-thomas&view=reader&page=1`, {
-      waitUntil: "commit", timeout: 20000
+      waitUntil: "load", timeout: 20000
     });
     trace("thomas-committed");
     await page.waitForSelector('body[data-view="reader"]', { timeout: 60000 });
@@ -136,7 +136,7 @@ async function main() {
       );
     }
     await page.goto(`http://127.0.0.1:${port}/?book=gospel-of-thomas&view=reader&page=1`, {
-      waitUntil: "commit", timeout: 20000
+      waitUntil: "load", timeout: 20000
     });
     await page.waitForSelector('body[data-view="reader"]', { timeout: 60000 });
     for (const alignment of ["left", "center", "justify"]) {
@@ -257,6 +257,49 @@ async function main() {
       { timeout: 5000 }
     );
     assert.equal(await mobilePage.locator("#mobileCopyButton").isVisible(), true);
+
+    // Catalogue layout is an independent mobile scenario. Reset the persisted
+    // reader view before opening the library: navigating to "/" in the same
+    // context otherwise restores ps.view="reader" from localStorage.
+    await mobilePage.evaluate(() => localStorage.removeItem("ps.view"));
+    await mobilePage.goto(`http://127.0.0.1:${port}/`, {
+      waitUntil: "domcontentloaded", timeout: 20000
+    });
+    await mobilePage.evaluate(() => window.GNOSTYK_BOOK_LOAD_PROMISE);
+    await mobilePage.waitForSelector('body[data-view="library"]', { timeout: 10000 });
+    await mobilePage.waitForSelector("#browseBooksButton", { timeout: 60000 });
+    await mobilePage.locator("#browseBooksButton").click();
+    await mobilePage.waitForSelector("#libraryBooksPanel:not([hidden])", {
+      state: "visible",
+      timeout: 10000
+    });
+    await mobilePage.waitForSelector(".codex-grid > details", {
+      state: "visible",
+      timeout: 10000
+    });
+    const mobileCodices = await mobilePage.locator(".codex-grid > details > summary").evaluateAll(items =>
+      items.map(item => ({
+        label: (item.childNodes[0]?.textContent || "").trim(),
+        top: item.getBoundingClientRect().top,
+        column: getComputedStyle(item.parentElement).gridTemplateColumns
+      }))
+    );
+    assert.equal(mobileCodices.length, 13, "mobile catalogue does not contain all 13 codices");
+    assert.equal(
+      mobileCodices[0]?.column?.trim().split(/\s+/).length,
+      1,
+      `mobile codex grid is not one column: ${mobileCodices[0]?.column || "missing"}`
+    );
+    assert.deepEqual(
+      mobileCodices.map(item => item.label),
+      ["Codex I", "Codex II", "Codex III", "Codex IV", "Codex V", "Codex VI", "Codex VII", "Codex VIII", "Codex IX", "Codex X", "Codex XI", "Codex XII", "Codex XIII"],
+      "mobile codices are not in manuscript order"
+    );
+    assert.equal(
+      mobileCodices.every((item, index) => index === 0 || item.top > mobileCodices[index - 1].top),
+      true,
+      "mobile codices are not laid out as one sequential column"
+    );
     await mobilePage.close();
 
     console.log("[OK] Chromium: księgi, tryby, nawigacja, motywy, język, wyrównanie, cytowanie i widok mobilny");

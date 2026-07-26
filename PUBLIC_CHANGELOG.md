@@ -1,5 +1,49 @@
 # Publiczna historia zmian / Public change history
 
+## 1.7.89 - Interlinia połączona z właściwą księgą
+
+### PL
+- Naprawiono przejścia z wyników interlinearnych do właściwej księgi i strony lub logionu w Pistis Sophii oraz Ewangelii Tomasza.
+- Po przejściu zachowywany jest tryb interlinearny i podświetlane wybrane słowo koptyjskie.
+- Dodano test regresyjny pilnujący identyfikatora księgi oraz pełnego adresu przejścia interlinearnego.
+
+### EN
+- Fixed interlinear occurrence links so they open the correct book and page or saying in Pistis Sophia and the Gospel of Thomas.
+- Interlinear mode and the selected Coptic-word highlight are preserved across book navigation.
+- Added a regression test guarding the book identifier and complete interlinear navigation URL.
+
+## 1.7.82 - Pewny układ kodeksów na telefonie
+
+### PL
+- Wymuszono rzeczywisty jednokolumnowy układ kodeksów I–XIII na telefonie.
+- Test Chromium czeka teraz na załadowanie CSS i sprawdza obliczony układ wszystkich kodeksów.
+- Rozszerzono Strażnika kolejności o kontrolę przypisania każdego kodeksu do jednej kolumny mobilnej.
+
+### EN
+- Enforced a true single-column Codex I–XIII layout on mobile.
+- The Chromium test now waits for CSS and verifies the computed layout of every codex.
+- Extended the codex-order guardian to require every codex to occupy the single mobile column.
+
+## 1.7.81 - Prawidłowa kolejność kodeksów na telefonie
+
+### PL
+- Kodeksy Nag Hammadi są teraz wyświetlane na telefonie kolejno od Codex I do Codex XIII.
+- Dodano Strażnika kolejności kodeksów oraz test regresyjny układu mobilnego.
+
+### EN
+- The Nag Hammadi codices now appear sequentially from Codex I through Codex XIII on mobile.
+- Added a codex-order guardian and a mobile-layout regression test.
+
+## 1.7.80 - Poprawny aparat cytowania Tomasza i Filipa
+
+### PL
+- Naprawiono mobilny aparat cytowania Ewangelii Tomasza i Ewangelii Filipa: nie pokazuje już opcji Meada i Schwartzego-Petermanna przeznaczonych dla Pistis Sophii.
+- W desktopowym aparacie Ewangelii Filipa etykietę Logion zastąpiono właściwą etykietą Sekcja.
+
+### EN
+- Fixed the mobile citation controls for the Gospels of Thomas and Philip so they no longer show the Mead and Schwartze-Petermann options intended for Pistis Sophia.
+- In the desktop Gospel of Philip citation controls, the Logion label was replaced with the correct Section label.
+
 ## 1.7.79 - Artykuł o przekładzie Ewangelii Filipa
 
 ### PL

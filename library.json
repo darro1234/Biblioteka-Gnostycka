@@ -2,7 +2,7 @@
   "library": {
     "id": "gnostyk-biblioteka",
     "name": "Gnostic Library",
-    "version": "1.7.79",
+    "version": "1.7.89",
     "rightsNote": "Teksty źródłowe w domenie publicznej lub według wskazanych licencji; polski przekład, opracowanie, terminologia, układ czytelniczy i aparat biblioteki jako nowa warstwa twórcza.",
     "moduleIndex": "books/index.json",
     "updated": "2026-07-26"
@@ -114,6 +114,6 @@
       "unitCount": 18
     }
   ],
-  "version": "1.7.79",
+  "version": "1.7.89",
   "updated": "2026-07-14"
 }

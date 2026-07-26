@@ -39,6 +39,7 @@ REQUIRED = [
     "storage.js",
     "changelog-tools.js",
     "tools/check-book-data.js",
+    "tools/check-codex-order.js",
     "tools/check-pwa.js",
     "tools/check-performance.js",
     "performance-budgets.json",
@@ -220,6 +221,18 @@ def check() -> None:
         except OSError as exc:
             errors.append(f"Nie można uruchomić kontroli zasobów paczki: {exc}")
 
+    codex_checker = ROOT / "tools/check-codex-order.js"
+    if codex_checker.is_file():
+        try:
+            result = subprocess.run(
+                ["node", str(codex_checker)], cwd=ROOT,
+                capture_output=True, text=True, check=False,
+            )
+            if result.returncode != 0:
+                errors.append("Kolejność kodeksów:\n" + (result.stderr or result.stdout).strip())
+        except OSError as exc:
+            errors.append(f"Nie można uruchomić Strażnika kolejności kodeksów: {exc}")
+
     translation_checker = ROOT / "tools/check-pistis-translation.js"
     if translation_checker.is_file():
         try:
@@ -266,6 +279,7 @@ def check() -> None:
     print(f"[OK] manifest PWA i kompletność cache offline")
     print(f"[OK] budżety rozmiaru zasobów startowych")
     print(f"[OK] nieużywane zasoby źródłowe wyłączone z paczki")
+    print(f"[OK] Strażnik kolejności kodeksów I–XIII")
     test_file_label = "plik" if len(test_files) == 1 else "pliki"
     print(f"[OK] pełny zestaw testów JavaScript ({len(test_files)} {test_file_label})")
 

@@ -25,7 +25,7 @@ if (isLogionBook && activeBookModule?.coptic) {
 const libraryMeta = {
   id: "gnostyk-biblioteka",
   name: "Biblioteka Gnozy",
-  version: "1.7.79",
+  version: "1.7.89",
   updated: "2026-07-15",
   currentWork: {
     id: activeBook.id || "pistis-sophia",
@@ -155,7 +155,7 @@ const state = {
   mobilePanel: "toc",
   sidebarMode: "chapters",
   changelogText: "",
-  readerMode: normalizeReaderMode(appStorage.getItem("ps.readerMode") || "pl"),
+  readerMode: normalizeReaderMode(startupParams.get("mode") || appStorage.getItem("ps.readerMode") || "pl"),
   citationFormat: appStorage.getItem("ps.citationFormat") || "simple",
   aboutOpen: false,
   settingsOpen: false,
@@ -1835,6 +1835,7 @@ function copticOccurrencesInSourceForToken(source, token) {
       seen.add(key);
       occurrences.push({
         sourceId: source.id,
+        bookId: source.bookId,
         sourceTitle: dictionaryOccurrenceSourceTitle(source),
         page: page.page,
         pageLabel: typeof source.pageLabel === "function" ? source.pageLabel(page) : `${t("page")} ${page.page}`,
@@ -1929,7 +1930,7 @@ function dictionaryOccurrencesHtml(token) {
             <ul>
               ${pageItems.map(item => `
                 <li>
-                  <button type="button" data-occurrence-source="${escapeHtml(item.sourceId)}" data-occurrence-page="${escapeHtml(String(item.page))}" data-occurrence-ref="${escapeHtml(item.ref || "")}" data-occurrence-token="${escapeHtml(token)}">
+                  <button type="button" data-occurrence-source="${escapeHtml(item.sourceId)}" data-occurrence-book="${escapeHtml(item.bookId)}" data-occurrence-page="${escapeHtml(String(item.page))}" data-occurrence-ref="${escapeHtml(item.ref || "")}" data-occurrence-token="${escapeHtml(token)}">
                     <strong>${escapeHtml(item.pageLabel)}</strong>
                     <span>${escapeHtml(item.ref)}${item.count > 1 ? ` · ×${item.count}` : ""}</span>
                     <small><bdi>${escapeHtml(compactText(item.text, 110))}</bdi></small>
@@ -2807,14 +2808,20 @@ function localizeModeControls() {
   setText(document.querySelector('[data-focus-mode="coptic"]'), t("coptic"));
   setText(document.querySelector('[data-focus-mode="interlinear"]'), t("interlinear"));
   const isLogionReader = activeBook?.type === "logion-reader";
+  const citationUnitLabel = isPhilipBook
+    ? (currentLanguage() === "pl" ? "Sekcja" : "Section")
+    : "Logion";
+  const citationSourceLabel = currentLanguage() === "pl" ? "Źródła" : "Sources";
   setSelectLabels(els.citationFormat, {
     simple: t("simpleCitation"),
     scholarly: t("scholarlyCitation"),
-    mead: isLogionReader ? (currentLanguage() === "pl" ? "Logion" : "Logion") : "Mead",
-    schwpet: isLogionReader ? (currentLanguage() === "pl" ? "Źródła" : "Sources") : "Schw.-Pet."
+    mead: isLogionReader ? citationUnitLabel : "Mead",
+    schwpet: isLogionReader ? citationSourceLabel : "Schw.-Pet."
   });
   setText(document.querySelector('[data-mobile-citation="simple"]'), t("simpleCitation"));
   setText(document.querySelector('[data-mobile-citation="scholarly"]'), t("scholarlyCitation"));
+  setText(document.querySelector('[data-mobile-citation="mead"]'), isLogionReader ? citationUnitLabel : "Mead");
+  setText(document.querySelector('[data-mobile-citation="schwpet"]'), isLogionReader ? citationSourceLabel : "Schw.-Pet.");
 }
 
 function localizeSettingsControls() {
@@ -4107,9 +4114,28 @@ listen(document, "click", event => {
   const occurrenceButton = target?.closest("[data-occurrence-page]");
   if (occurrenceButton) {
     const page = Number(occurrenceButton.dataset.occurrencePage);
+    const bookId = occurrenceButton.dataset.occurrenceBook || activeBookId;
     const token = occurrenceButton.dataset.occurrenceToken || "";
     if (Number.isFinite(page)) {
-      state.readerMode = interlinearExperimentalEnabled() ? "interlinear" : "coptic";
+      const targetMode = interlinearExperimentalEnabled() ? "interlinear" : "coptic";
+      if (bookId !== activeBookId) {
+        appStorage.setItem("gnostyk.activeBook", bookId);
+        appStorage.setItem("gnostyk.lastWork", bookId);
+        appStorage.setItem(`gnostyk.lastPage.${bookId}`, String(page));
+        appStorage.setItem("ps.lastPage", String(page));
+        appStorage.setItem("ps.view", "reader");
+        appStorage.setItem("ps.readerMode", targetMode);
+        const targetUrl = new URL(window.location.href);
+        targetUrl.searchParams.set("book", bookId);
+        targetUrl.searchParams.set("view", "reader");
+        targetUrl.searchParams.set("page", String(page));
+        targetUrl.searchParams.set("mode", targetMode);
+        targetUrl.searchParams.set("highlight", token);
+        window.location.href = targetUrl.toString();
+        return;
+      }
+      state.readerMode = targetMode;
+      saveReadingState();
       goToPage(page, { scrollToText: true });
       requestAnimationFrame(() => requestAnimationFrame(() => highlightCopticOccurrenceToken(token, page)));
     }
@@ -4274,6 +4300,12 @@ window.addEventListener("offline", updateOfflineNotice);
 renderReader();
 renderLists();
 setTab(state.tab);
+const startupHighlightToken = startupParams.get("highlight") || "";
+if (startupHighlightToken && state.readerMode === "interlinear") {
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    highlightCopticOccurrenceToken(startupHighlightToken, state.page);
+  }));
+}
 if (startupParams.get("article") === "translation-comparison" && isPistisBook()) {
   navigateToTranslationComparisonArticle();
 }
