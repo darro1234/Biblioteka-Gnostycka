@@ -76,25 +76,79 @@ window.GNOSTYK_BOOK_MODULES = window.GNOSTYK_BOOK_MODULES || {};
       .trim();
   }
 
-  function sectionEntries(section, n) {
+  function numericMarker(value) {
+    const match = String(value || "").match(/(\d+)(?!.*\d)/);
+    return match ? Number(match[1]) : null;
+  }
+
+  function manuscriptWordRefs(doc) {
+    const refs = new WeakMap();
+    let manuscriptPage = null;
+    let line = null;
+
+    function visit(node) {
+      if (!node || node.nodeType !== 1) return;
+      const name = String(node.localName || node.nodeName || "").replace(/^.*:/, "").toLowerCase();
+      if (name === "pb") {
+        manuscriptPage = numericMarker(
+          node.getAttribute("n") ||
+          node.getAttribute("xml:id") ||
+          node.getAttribute("id")
+        );
+        line = null;
+      } else if (name === "lb") {
+        line = numericMarker(node.getAttribute("n"));
+      } else if (name === "w") {
+        refs.set(node, { manuscriptPage, line });
+      }
+      Array.from(node.children || []).forEach(visit);
+    }
+
+    visit(doc.documentElement);
+    return refs;
+  }
+
+  function sectionEntries(section, n, wordRefs) {
     const paragraphs = byLocalName(section, "p");
     const entries = [];
     paragraphs.forEach((paragraph, index) => {
-      const tokens = paragraphTokens(paragraph);
-      const text = tokens
-        .map(token => token.surface)
-        .join(" ")
-        .replace(/\s+([·.,;:?!])/g, " $1")
-        .trim();
-      if (!text) return;
       const paragraphNo = paragraph.getAttribute("n") || String(index + 1);
       const isPrologue = n === "0";
-      entries.push({
-        page: isPrologue ? "1" : String(n),
-        ref: isPrologue ? `Prolog ${paragraphNo}` : `Logion ${n}.${paragraphNo}`,
-        text,
-        tokens,
-        bookTitle: "Ewangelia Tomasza · Nag Hammadi Codex II"
+      const groups = [];
+      byLocalName(paragraph, "w").forEach((word, wordIndex) => {
+        const token = tokenFromWord(word, wordIndex);
+        if (!token) return;
+        const location = wordRefs.get(word) || {};
+        const key = Number.isFinite(location.manuscriptPage) && Number.isFinite(location.line)
+          ? `${location.manuscriptPage},${location.line}`
+          : `paragraph-${paragraphNo}`;
+        let group = groups[groups.length - 1];
+        if (!group || group.key !== key) {
+          group = { key, tokens: [], manuscriptPage: location.manuscriptPage, line: location.line };
+          groups.push(group);
+        }
+        group.tokens.push(token);
+      });
+
+      groups.forEach(group => {
+        const text = group.tokens
+          .map(token => token.surface)
+          .join(" ")
+          .replace(/\s+([·.,;:?!])/g, " $1")
+          .trim();
+        if (!text) return;
+        const hasManuscriptRef = Number.isFinite(group.manuscriptPage) && Number.isFinite(group.line);
+        entries.push({
+          page: isPrologue ? "1" : String(n),
+          ref: hasManuscriptRef
+            ? `NHC II,2 ${group.manuscriptPage},${group.line}`
+            : (isPrologue ? `Prolog ${paragraphNo}` : `Logion ${n}.${paragraphNo}`),
+          text,
+          tokens: group.tokens,
+          manuscriptPage: hasManuscriptRef ? group.manuscriptPage : undefined,
+          line: hasManuscriptRef ? group.line : undefined,
+          bookTitle: "Ewangelia Tomasza · Nag Hammadi Codex II,2"
+        });
       });
     });
     return entries;
@@ -128,10 +182,11 @@ window.GNOSTYK_BOOK_MODULES = window.GNOSTYK_BOOK_MODULES || {};
     const parserError = byLocalName(doc, "parsererror")[0];
     if (parserError) throw new Error("Nie udało się odczytać XML Coptic SCRIPTORIUM.");
     const pages = {};
+    const wordRefs = manuscriptWordRefs(doc);
     byLocalName(doc, "div1").forEach(section => {
       const n = section.getAttribute("n");
       if (!n || (n !== "0" && !/^\d+$/.test(n))) return;
-      const entries = sectionEntries(section, n);
+      const entries = sectionEntries(section, n, wordRefs);
       entries.forEach(entry => {
         pages[entry.page] = pages[entry.page] || [];
         pages[entry.page].push(entry);

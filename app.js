@@ -14,6 +14,7 @@ if (startupWantsReader && document.body) {
   document.body.dataset.view = "reader";
 }
 const isThomasBook = activeBook?.id === "gospel-of-thomas" || activeBookId === "gospel-of-thomas";
+const isPhilipBook = activeBook?.id === "gospel-of-philip" || activeBookId === "gospel-of-philip";
 const isLogionBook = activeBook?.type === "logion-reader";
 const activeBookModule = window.GNOSTYK_BOOK_MODULES?.[activeBookId] || activeBook;
 const data = activeBook.data || window.PISTIS_SOPHIA_DATA;
@@ -24,7 +25,7 @@ if (isLogionBook && activeBookModule?.coptic) {
 const libraryMeta = {
   id: "gnostyk-biblioteka",
   name: "Biblioteka Gnozy",
-  version: "1.7.69",
+  version: "1.7.79",
   updated: "2026-07-15",
   currentWork: {
     id: activeBook.id || "pistis-sophia",
@@ -111,8 +112,9 @@ const bookUiInfo = window.GNOSTYK_APP_CONTENT?.bookUiInfo || {};
 
 function bookInfo(key) {
   const language = currentLanguage ? currentLanguage() : "pl";
-  const bookId = activeBook?.id || "pistis-sophia";
-  const pack = bookUiInfo[bookId] || bookUiInfo["pistis-sophia"];
+  const bookId = activeBook?.id || activeBookId;
+  const pack = bookUiInfo[bookId];
+  if (!pack) return "";
   return (pack[language] && pack[language][key]) || (pack.pl && pack.pl[key]) || "";
 }
 
@@ -134,6 +136,7 @@ function normalizeReaderMode(mode) {
 
 function readerRenderPlan() {
   if (isThomasBook && state.sidebarMode === "addenda") return "thomas-addenda";
+  if (isPhilipBook && state.sidebarMode === "addenda") return "philip-addenda";
   return window.GNOSTYK_READER_ENGINE.renderPlan({
     mode: state.readerMode,
     isPistis: isPistisBook(),
@@ -909,6 +912,14 @@ function renderThomasAddenda() {
   return `
     <section class="addenda-text-section translation-comparison-article" id="addenda-thomas-translation">
       ${editorialArticleContent("thomasTranslationArticle")}
+    </section>
+  `;
+}
+
+function renderPhilipAddenda() {
+  return `
+    <section class="addenda-text-section translation-comparison-article" id="addenda-philip-translation">
+      ${editorialArticleContent("philipTranslationArticle")}
     </section>
   `;
 }
@@ -2312,8 +2323,8 @@ function renderReferenceStrip(page, chapter) {
     ].join("");
     const note = activeBook?.id === "gospel-of-philip"
       ? (currentLanguage() === "pl"
-        ? "Ewangelia Filipa jest cytowana według sekcji 1–18. Dostępne są warstwy PL/EN; koptyjska zostanie dodana po imporcie pewnego źródła."
-        : "The Gospel of Philip is cited by sections 1–18. PL/EN layers are available; the Coptic layer will be added after a reliable source import.")
+        ? "Ewangelia Filipa jest cytowana według sekcji 1–18. Warstwa koptyjska obejmuje NHC II,3, 51,29–86,20 i zachowuje numery wierszy rękopisu."
+        : "The Gospel of Philip is cited by sections 1–18. The Coptic layer covers NHC II,3, 51.29–86.20 and preserves manuscript line numbers.")
       : (currentLanguage() === "pl"
         ? "Ewangelia Tomasza jest cytowana według numerów logionów 1–114. Warstwa koptyjska pochodzi z edycji Coptic SCRIPTORIUM CC-BY 4.0."
         : "The Gospel of Thomas is cited by logion numbers 1–114. The Coptic layer comes from the Coptic SCRIPTORIUM CC-BY 4.0 edition.");
@@ -2596,6 +2607,12 @@ function localizeBookInfo() {
     ["aboutApparatusLabel", "aboutApparatusValue"],
     ["aboutRightsLabel", "aboutRightsValue"]
   ];
+  const philipAboutFields = [
+    ["aboutSourceLabel", "aboutSourceValue"],
+    ["aboutCopticLabel", "aboutCopticValue"],
+    ["aboutMethodLabel", "aboutMethodValue"],
+    ["aboutTerminologyLabel", "aboutTerminologyValue"]
+  ];
   const pistisAboutFields = [
     ["aboutSourceLabel", "aboutSourceValue"],
     ["aboutComparisonLabel", "aboutComparisonValue"],
@@ -2606,11 +2623,17 @@ function localizeBookInfo() {
     ["aboutApparatusLabel", "aboutApparatusValue"],
     ["aboutRightsLabel", "aboutRightsValue"]
   ];
-  const aboutFields = activeBook?.id === "pistis-sophia" ? pistisAboutFields : standardAboutFields;
+  const aboutFields = activeBook?.id === "pistis-sophia"
+    ? pistisAboutFields
+    : (activeBook?.id === "gospel-of-philip" ? philipAboutFields : standardAboutFields);
   document.querySelectorAll("#aboutPanel dl div").forEach((item, index) => {
     const field = aboutFields[index];
     item.hidden = !field;
-    if (!field) return;
+    if (!field) {
+      setText(item.querySelector("dt"), "");
+      setText(item.querySelector("dd"), "");
+      return;
+    }
     setText(item.querySelector("dt"), bookInfo(field[0]));
     item.querySelector("dd").innerHTML = bookInfo(field[1]);
   });
@@ -3007,7 +3030,7 @@ function renderPolishGuide(page, chapter) {
   if (activeBook?.type === "logion-reader") {
     const isPhilip = activeBook?.id === "gospel-of-philip";
     const guideMeta = isPhilip
-      ? (currentLanguage() === "pl" ? "Ewangelia Filipa · pełny tekst PL/EN" : "Gospel of Philip · full PL/EN text")
+      ? (currentLanguage() === "pl" ? "Ewangelia Filipa · pełny tekst PL/EN/COPT" : "Gospel of Philip · full PL/EN/COPT text")
       : (currentLanguage() === "pl" ? "Ewangelia Tomasza · pełny tekst PL/EN/COPT" : "Gospel of Thomas · full PL/EN/COPT text");
     const guideNote = isPhilip
       ? (currentLanguage() === "pl" ? "Czytnik sekcji w module Ewangelii Filipa." : "Section reader in the Gospel of Philip module.")
@@ -3198,6 +3221,19 @@ function navigateToThomasTranslationArticle() {
   });
 }
 
+function navigateToPhilipTranslationArticle() {
+  state.sidebarMode = "addenda";
+  state.tab = "chapters";
+  state.page = 1;
+  saveReadingState();
+  renderReader();
+  renderLists();
+  setTab(state.tab);
+  requestAnimationFrame(() => {
+    document.querySelector("#addenda-philip-translation")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+}
+
 function openTranslationComparisonArticle() {
   if (!isPistisBook()) {
     const targetUrl = new URL(window.location.href);
@@ -3228,6 +3264,22 @@ function openThomasTranslationArticle() {
   closeReaderPanels();
   closeMobileSheet();
   navigateToThomasTranslationArticle();
+}
+
+function openPhilipTranslationArticle() {
+  if (!isPhilipBook) {
+    const targetUrl = new URL(window.location.href);
+    targetUrl.searchParams.set("book", "gospel-of-philip");
+    targetUrl.searchParams.set("view", "reader");
+    targetUrl.searchParams.set("page", "1");
+    targetUrl.searchParams.set("article", "philip-translation");
+    window.location.href = targetUrl.toString();
+    return;
+  }
+  setAppView("reader");
+  closeReaderPanels();
+  closeMobileSheet();
+  navigateToPhilipTranslationArticle();
 }
 
 function navigateFromPistisChapterSidebar(chapterNumber, pageNumber) {
@@ -3296,6 +3348,9 @@ function renderReader() {
       els.pageText.innerHTML = body;
     } else if (plan === "thomas-addenda") {
       body = renderThomasAddenda();
+      els.pageText.innerHTML = body;
+    } else if (plan === "philip-addenda") {
+      body = renderPhilipAddenda();
       els.pageText.innerHTML = body;
     } else if (plan === "pistis-text-continuous") {
       body = renderPistisContinuousText();
@@ -3386,6 +3441,16 @@ function renderChapters() {
     return;
   }
 
+  if (isPhilipBook && state.sidebarMode === "addenda") {
+    const article = window.GNOSTYK_APP_CONTENT?.philipTranslationArticle?.[currentLanguage() === "pl" ? "pl" : "en"];
+    const normalizedQuery = state.query.trim().toLowerCase();
+    const articleMatches = !normalizedQuery || `${article?.title || ""} ${article?.lead || ""}`.toLowerCase().includes(normalizedQuery);
+    els.chapters.innerHTML = articleMatches
+      ? `<div class="addenda-sidebar-heading"><strong>${escapeHtml(t("addendaMaterials"))}</strong><span>${escapeHtml(currentLanguage() === "pl" ? "Artykuły i opracowania Ewangelii Filipa" : "Articles and studies on the Gospel of Philip")}</span></div>${editorialArticleButtonHtml("philipTranslationArticle", "philip-translation")}`
+      : `<div class="empty">${t("noResults")}</div>`;
+    return;
+  }
+
   if (isPistisBook() && state.sidebarMode === "addenda") {
     const normalizedQuery = state.query.trim().toLowerCase();
     const pages = pistisAddendaPages().filter(page => {
@@ -3439,14 +3504,16 @@ function renderAddenda() {
 
 function updatePistisSectionUi() {
   if (state.tab === "addenda") state.tab = "chapters";
-  const available = isPistisBook() || isThomasBook;
+  const available = isPistisBook() || isThomasBook || isPhilipBook;
   if (!available) state.sidebarMode = "chapters";
   if (els.addendaSidebarToggle) {
     els.addendaSidebarToggle.hidden = !available;
     const showingAddenda = available && state.sidebarMode === "addenda";
     const bookReturnLabel = isThomasBook
       ? (currentLanguage() === "pl" ? "EwTm" : "Gos. Thom.")
-      : t("showPistis");
+      : isPhilipBook
+        ? (currentLanguage() === "pl" ? "EwFlp" : "Gos. Phil.")
+        : t("showPistis");
     setText(els.addendaSidebarToggle, showingAddenda ? bookReturnLabel : t("showAddenda"));
     els.addendaSidebarToggle.classList.toggle("is-active", showingAddenda);
     els.addendaSidebarToggle.setAttribute("aria-pressed", String(showingAddenda));
@@ -3627,9 +3694,13 @@ document.addEventListener("click", event => {
   const pageButton = target.closest("[data-page]");
   if (pageButton) {
     if (pageButton.matches("[data-addenda-article]")) {
-      pageButton.dataset.addendaArticle === "thomas-translation"
-        ? navigateToThomasTranslationArticle()
-        : navigateToTranslationComparisonArticle();
+      if (pageButton.dataset.addendaArticle === "thomas-translation") {
+        navigateToThomasTranslationArticle();
+      } else if (pageButton.dataset.addendaArticle === "philip-translation") {
+        navigateToPhilipTranslationArticle();
+      } else {
+        navigateToTranslationComparisonArticle();
+      }
     } else if (pageButton.matches("[data-addenda-page]")) {
       navigateFromAddendaSidebar(pageButton.dataset.addendaPage);
     } else if (pageButton.matches("[data-pistis-chapter]") && isPistisBook()) {
@@ -3832,7 +3903,9 @@ document.addEventListener("click", event => {
   event.preventDefault();
   articleLink.dataset.openArticle === "thomas-translation"
     ? openThomasTranslationArticle()
-    : openTranslationComparisonArticle();
+    : articleLink.dataset.openArticle === "philip-translation"
+      ? openPhilipTranslationArticle()
+      : openTranslationComparisonArticle();
 });
 
 document.addEventListener("keydown", event => {
@@ -4064,7 +4137,7 @@ listen(els.copy, "click", async () => {
 });
 
 listen(els.addendaSidebarToggle, "click", () => {
-  if (!isPistisBook() && !isThomasBook) return;
+  if (!isPistisBook() && !isThomasBook && !isPhilipBook) return;
   state.sidebarMode = state.sidebarMode === "addenda" ? "chapters" : "addenda";
   state.tab = "chapters";
   state.query = "";
@@ -4206,6 +4279,9 @@ if (startupParams.get("article") === "translation-comparison" && isPistisBook())
 }
 if (startupParams.get("article") === "thomas-translation" && isThomasBook) {
   navigateToThomasTranslationArticle();
+}
+if (startupParams.get("article") === "philip-translation" && isPhilipBook) {
+  navigateToPhilipTranslationArticle();
 }
 restoreNotesFromStoredBackup();
 

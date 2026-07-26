@@ -144,65 +144,69 @@ const bookUiInfo = {
   "gospel-of-philip": {
     pl: {
       eyebrow: "Ewangelia Filipa · księga biblioteki",
-      subtitle: "Pełny tekst polski i angielski; warstwa koptyjska przygotowana do osobnego importu.",
-      mobileMeta: "Pełny tekst PL/EN · Nag Hammadi Codex II,3",
-      sidebarDescription: "Ewangelia Filipa z Nag Hammadi Codex II,3: pełny tekst polski i angielski w 18 sekcjach, na podstawie public-domain przekładu Marka M. Mattisona oraz polskiej wersji z gnostyk.pl.",
-      status: "Pełny tekst PL/EN",
-      sourceShort: "Mattison / gnostyk.pl",
+      subtitle: "Pełne warstwy PL, EN i COPT z osobno opisanymi źródłami i prawami.",
+      mobileMeta: "Pełny tekst PL/EN/COPT · NHC II,3",
+      sidebarDescription: "Ewangelia Filipa z Nag Hammadi Codex II,3: kompletny polski przekład bezpośrednio z koptyjskiego, angielski przekład Marka M. Mattisona i skolacjonowana warstwa koptyjska.",
+      status: "Pełny tekst PL/EN/COPT",
+      sourceShort: "NHC II,3 · PL / EN / COPT",
       pagination: "Sekcje 1–18",
-      rightsShort: "EN public domain + polskie opracowanie",
+      rightsShort: "PL i COPT: CC BY-SA 4.0 · EN: domena publiczna",
       statUnitSingular: "sekcja",
       statUnitPlural: "sekcji",
       structureLabel: "sekcji",
       aboutTitle: "O opracowaniu",
-      aboutLead: "<strong>Ewangelia Filipa</strong> jest traktatem z Kodeksu II z Nag Hammadi, tradycyjnie łączonym z imieniem apostoła Filipa. W tej bibliotece tekst jest dostępny w warstwie polskiej i angielskiej, podzielony na 18 naturalnych sekcji czytelniczych.",
+      aboutLead: "<strong>Ewangelia Filipa</strong> jest traktatem z Kodeksu II z Nag Hammadi, tradycyjnie łączonym z imieniem apostoła Filipa. W tej bibliotece pełne warstwy polska, angielska i koptyjska są podzielone na 18 sekcji czytelniczych.",
       aboutSourceLabel: "Podstawa",
-      aboutSourceValue: "Nag Hammadi Codex II,3. Angielska warstwa: Mark M. Mattison, Gospels.net / The Other Gospels, public domain. Polska warstwa: przekład z gnostyk.pl oparty na tej wersji.",
+      aboutSourceValue: "NHC II,3, 51,29–86,20. Polska warstwa została przełożona bezpośrednio ze skolacjonowanego tekstu koptyjskiego; Layton, Linssen i Mattison służyli jako kontrola. Angielska warstwa Marka M. Mattisona jest w domenie publicznej.",
       aboutCopticLabel: "Koptyjski",
-      aboutCopticValue: "Warstwa koptyjska nie jest jeszcze podłączona. Przełącznik koptyjski pozostaje ukryty, dopóki nie zostanie wskazana pewna transkrypcja Unicode/TEI.",
-      aboutMethodLabel: "Charakter opracowania",
-      aboutMethodValue: "Moduł używa osiemnastu sekcji zgodnych z przebiegiem przekładu Mattisona. Sidebar i nawigacja mobilna prowadzą bezpośrednio do odpowiedniej sekcji tekstu.",
+      aboutCopticValue: "Warstwa koptyjska obejmuje tekst <em>Ewangelii Filipa</em> z NHC II,3, 51,29–86,20. Została opracowana porównawczo na podstawie transkrypcji Martijna Linssena/TheoDoor, z zachowaniem numeracji stron i wierszy rękopisu. Warstwa jest udostępniana na licencji CC BY-SA 4.0.",
+      aboutMethodLabel: "Charakter przekładu",
+      aboutMethodValue: "Polski przekład został przygotowany bezpośrednio z tekstu koptyjskiego. Zachowuje obrazowość, wieloznaczność, powtórzenia i charakterystyczną terminologię sakramentalną Filipa, bez nadmiernego dopowiadania sensu miejsc niejasnych lub uszkodzonych.",
+      aboutTerminologyLabel: "Kontrola terminologii",
+      aboutTerminologyValue: "Najważniejsze decyzje translatorskie dokumentowane są wraz z formą koptyjską, uzasadnieniem i odniesieniem do numeracji NHC II,3. Inne przekłady i edycje służą do kontroli miejsc niejasnych, a automatyczne testy pilnują spójności zatwierdzonej terminologii.",
       aboutApparatusLabel: "Aparat cytowania",
-      aboutApparatusValue: "Tymczasową jednostką cytowania jest numer sekcji oraz Nag Hammadi Codex II,3. Po imporcie pewnej warstwy koptyjskiej można dodać dokładniejsze znaczniki rękopiśmienne.",
+      aboutApparatusValue: "Podstawową jednostką czytelniczą jest numer sekcji. Warstwa koptyjska podaje dokładne oznaczenia strony i wiersza NHC II,3.",
       aboutRightsLabel: "Prawa",
-      aboutRightsValue: "Angielski przekład Marka M. Mattisona jest oznaczony jako public domain. Polski przekład i opracowanie biblioteki stanowią osobną warstwę twórczą.",
+      aboutRightsValue: "PL: przekład Dariusza Kaniewskiego / Biblioteki Gnozy, CC BY-SA 4.0. EN: przekład Marka M. Mattisona, domena publiczna. COPT: warstwa pochodna od transkrypcji Martijna Linssena/TheoDoor, CC BY-SA 4.0.",
       citeSimple: "Najprostszy zapis: <strong>Ewangelia Filipa, sekcja 1, Nag Hammadi Codex II,3, Biblioteka Gnozy v<span class=\"inline-library-version\">{version}</span>.</strong>",
-      citeScholarly: "Przy cytowaniu naukowym dodaj informację o użytej warstwie tekstowej: PL gnostyk.pl albo EN Mark M. Mattison, public domain.",
+      citeScholarly: "Przy cytowaniu naukowym dodaj oznaczenie strony i wiersza NHC II,3 oraz informację o użytej warstwie: nowy przekład PL, koptyjski tekst skolacjonowany albo EN Mark M. Mattison.",
       legalTitle: "Prawa i podstawa tekstu",
-      legalP1: "Podstawą modułu jest Ewangelia Filipa z Nag Hammadi Codex II,3 oraz public-domain przekład angielski Marka M. Mattisona.",
-      legalP2: "Polski tekst i układ czytelniczy biblioteki są nową warstwę opracowania. Przy cytowaniu podawaj numer sekcji i wersję biblioteki.",
-      legalP3: "Warstwa koptyjska ma status przygotowany do importu i nie jest jeszcze pokazywana jako dostępny tekst."
+      legalP1: "PL — kompletny przekład Dariusza Kaniewskiego / Biblioteki Gnozy wykonany bezpośrednio z koptyjskiego, udostępniony na CC BY-SA 4.0.",
+      legalP2: "EN — przekład Marka M. Mattisona z Gospels.net / <em>The Other Gospels</em>, oznaczony jako domena publiczna.",
+      legalP3: "COPT — skolacjonowana warstwa NHC II,3 51,29–86,20, pochodna od transkrypcji Martijna Linssena publikowanej przez TheoDoor, udostępniona na CC BY-SA 4.0. Kolacja Biblioteki Gnozy uwzględnia zapis Marciona i edycję Bentleya Laytona."
     },
     en: {
       eyebrow: "Gospel of Philip · library book",
-      subtitle: "Full Polish and English text; the Coptic layer is prepared for a separate import.",
-      mobileMeta: "PL / EN layers · Nag Hammadi Codex II,3",
-      sidebarDescription: "The Gospel of Philip from Nag Hammadi Codex II,3: full Polish and English text in 18 sections, based on Mark M. Mattison's public-domain translation and the Polish gnostyk.pl version.",
-      status: "PL / EN layers",
-      sourceShort: "Mattison / gnostyk.pl",
+      subtitle: "Complete PL, EN, and COPT layers with separate source and rights statements.",
+      mobileMeta: "PL / EN / COPT layers · NHC II,3",
+      sidebarDescription: "The Gospel of Philip from Nag Hammadi Codex II,3: a complete direct Polish translation, Mark M. Mattison's English translation, and a collated Coptic layer.",
+      status: "PL / EN / COPT layers",
+      sourceShort: "NHC II,3 · PL / EN / COPT",
       pagination: "Sections 1–18",
-      rightsShort: "EN public domain + Polish editorial layer",
+      rightsShort: "PL and COPT: CC BY-SA 4.0 · EN: public domain",
       statUnitSingular: "section",
       statUnitPlural: "sections",
       structureLabel: "sections",
       aboutTitle: "About",
-      aboutLead: "<strong>The Gospel of Philip</strong> is a treatise from Nag Hammadi Codex II traditionally associated with the apostle Philip. In this library it is available in Polish and English, divided into 18 natural reading sections.",
+      aboutLead: "<strong>The Gospel of Philip</strong> is a treatise from Nag Hammadi Codex II traditionally associated with the apostle Philip. Its complete Polish, English, and Coptic layers are divided into 18 reading sections.",
       aboutSourceLabel: "Source base",
-      aboutSourceValue: "Nag Hammadi Codex II,3. English layer: Mark M. Mattison, Gospels.net / The Other Gospels, public domain. Polish layer: gnostyk.pl translation based on that version.",
+      aboutSourceValue: "NHC II,3, 51.29–86.20. The Polish layer was translated directly from the collated Coptic text; Layton, Linssen, and Mattison served as controls. Mark M. Mattison's English layer is public domain.",
       aboutCopticLabel: "Coptic",
-      aboutCopticValue: "The Coptic layer is not connected yet. The Coptic switch remains hidden until a reliable Unicode/TEI transcription is selected.",
-      aboutMethodLabel: "Editorial approach",
-      aboutMethodValue: "The module uses eighteen sections following Mattison's translation flow. The sidebar and mobile navigation jump directly to the selected section.",
+      aboutCopticValue: "The Coptic layer contains the text of the <em>Gospel of Philip</em>, NHC II,3, 51.29–86.20. It was prepared comparatively from the Martijn Linssen/TheoDoor transcription while preserving manuscript page and line numbering. The layer is licensed under CC BY-SA 4.0.",
+      aboutMethodLabel: "Translation character",
+      aboutMethodValue: "The Polish translation was prepared directly from the Coptic text. It preserves Philip's imagery, ambiguity, repetitions, and distinctive sacramental terminology without overexplaining unclear or damaged passages.",
+      aboutTerminologyLabel: "Terminology control",
+      aboutTerminologyValue: "Key translation decisions are documented with the Coptic form, rationale, and NHC II,3 reference. Other translations and editions serve as controls for unclear passages, while automated tests protect approved terminology.",
       aboutApparatusLabel: "Citation apparatus",
-      aboutApparatusValue: "The current citation unit is the section number plus Nag Hammadi Codex II,3. More precise manuscript markers can be added after a reliable Coptic layer is imported.",
+      aboutApparatusValue: "The reading unit is the section number. The Coptic layer supplies exact NHC II,3 manuscript page and line references.",
       aboutRightsLabel: "Rights",
-      aboutRightsValue: "Mark M. Mattison's English translation is marked as public domain. The Polish translation and library apparatus form a separate editorial layer.",
+      aboutRightsValue: "PL: translation by Dariusz Kaniewski / Gnostic Library, CC BY-SA 4.0. EN: Mark M. Mattison translation, public domain. COPT: layer derived from the Martijn Linssen/TheoDoor transcription, CC BY-SA 4.0.",
       citeSimple: "Simple form: <strong>Gospel of Philip, section 1, Nag Hammadi Codex II,3, Gnostic Library v<span class=\"inline-library-version\">{version}</span>.</strong>",
-      citeScholarly: "For scholarly citation, add the textual layer used: PL gnostyk.pl or EN Mark M. Mattison, public domain.",
+      citeScholarly: "For scholarly citation, add the NHC II,3 page and line reference and identify the layer used: new Polish translation, collated Coptic text, or Mark M. Mattison's English version.",
       legalTitle: "Rights and text base",
-      legalP1: "This module is based on the Gospel of Philip from Nag Hammadi Codex II,3 and Mark M. Mattison's public-domain English translation.",
-      legalP2: "The Polish text and the library reading layout form a new editorial layer. Cite the section number and library version.",
-      legalP3: "The Coptic layer is prepared for import and is not yet shown as an available text."
+      legalP1: "PL — complete translation by Dariusz Kaniewski / Gnostic Library, made directly from Coptic and licensed under CC BY-SA 4.0.",
+      legalP2: "EN — Mark M. Mattison's translation from Gospels.net / <em>The Other Gospels</em>, marked as public domain.",
+      legalP3: "COPT — collated NHC II,3 51.29–86.20 layer derived from Martijn Linssen's transcription published by TheoDoor, licensed under CC BY-SA 4.0. The Gnostic Library collation also consulted Marcion and Bentley Layton's edition."
     }
   }
 };
@@ -1100,10 +1104,113 @@ const thomasTranslationArticle = {
   }
 };
 
+const philipTranslationArticle = {
+  pl: {
+    kicker: "Artykuł redakcyjny",
+    title: "Obraz, misterium i zjednoczenie. Jak tłumaczymy Ewangelię Filipa",
+    lead: "Ewangelia Filipa nie jest ciągłą opowieścią, lecz zbiorem refleksji, obrazów i formuł sakramentalnych. Jej słowa tworzą gęstą sieć znaczeń: obraz łączy się z prawdą, poznanie z wolnością, a chrzest, krzyzma i komnata zaślubin nie są jedynie nazwami obrzędów. Polski przekład Biblioteki Gnozy powstał bezpośrednio z koptyjskiego tekstu NHC II,3, 51,29–86,20.",
+    sections: [
+      {
+        title: "Podstawa tekstowa i sposób pracy",
+        paragraphs: [
+          "Podstawą przekładu jest skolacjonowana warstwa koptyjska NHC II,3. Cyfrowe zapisy porównano, a rzeczywiste rozbieżności literowe sprawdzono z edycją krytyczną. Numeracja stron i wierszy rękopisu pozostaje widoczna, dzięki czemu każdą decyzję można odnieść do konkretnego miejsca.",
+          "Istniejące przekłady służą do kontroli miejsc niejasnych, ale polski tekst nie został przełożony z angielskiego. Gdy rękopis jest uszkodzony, przekład zachowuje lukę lub ostrożność zamiast ukrywać problem pod płynną parafrazą."
+        ]
+      },
+      {
+        title: "Słowa, które tworzą język Filipa",
+        paragraphs: [
+          "Filip często wykorzystuje terminy pochodzenia greckiego zapisane koptyjskim alfabetem. Nie oznacza to jednak, że każde z nich należy mechanicznie spolszczyć. O wyborze decyduje funkcja słowa w zdaniu i sposób, w jaki powraca ono w całym dziele.",
+          "Dlatego ⲛⲩⲙⲫⲱⲛ oddajemy konsekwentnie jako „komnatę zaślubin”, ⲡⲗⲏⲣⲱⲙⲁ jako „Pełnię”, a ⲅⲛⲱⲥⲓⲥ jako „poznanie”. Są to elementy wewnętrznej mapy tekstu, nie swobodne ozdobniki."
+        ]
+      },
+      {
+        title: "Przekład nie powinien wyprzedzać źródła",
+        paragraphs: [
+          "W pierwszych wierszach czasownik ⲧⲁⲙⲓⲉ oznacza „czyni” lub „tworzy”. Zawężenie go do „rodzi” wprowadzałoby biologiczny sens, którego paralelna konstrukcja nie wymaga. Podobnie koptyjskie ⲛⲉⲛⲟ ⲛ̅ⲟⲣⲫⲁⲛⲟⲥ znaczy po prostu „byliśmy sierotami”; „bez ojca” jest już objaśnieniem wynikającym z dalszego kontekstu.",
+          "Takie drobne wybory zmieniają sposób czytania całego dzieła. Celem nie jest uczynienie Filipa łatwiejszym za wszelką cenę, lecz rozdzielenie tego, co mówi tekst, od tego, co może znaczyć w komentarzu."
+        ]
+      },
+      {
+        title: "Sakrament, obraz i rzeczywistość",
+        paragraphs: [
+          "Największą trudność stanowią formuły, w których obraz nie jest przeciwieństwem rzeczywistości. Termin ϩⲓⲕⲱⲛ pozostaje „obrazem”, ponieważ zastąpienie go „symbolem” lub „odbiciem” narzucałoby jedną interpretację. Podobnie ⲭⲣⲉⲓⲥⲙⲁ może oznaczać „krzyzmę” jako misterium albo „namaszczenie” jako czynność.",
+          "Przekład zachowuje te rozróżnienia, a powtarzające się słowa oddaje możliwie konsekwentnie. Dzięki temu czytelnik może sam zobaczyć związki między chrztem, namaszczeniem, zmartwychwstaniem, obrazem, prawdą i komnatą zaślubin."
+        ]
+      }
+    ],
+    tableTitle: "Przykłady decyzji translatorskich",
+    tableHeaders: ["Miejsce i słowo", "Przekład Biblioteki Gnozy", "Dlaczego"],
+    rows: [
+      ["NHC II,3 51,29–32 — ⲧⲁⲙⲓⲉ", "czyni", "czasownik oznacza czynienie lub tworzenie; „rodzi” niepotrzebnie zawęża sens"],
+      ["NHC II,3 52,9–15 — ⲡⲉⲧⲟⲛϩ", "Żyjący", "forma pojedyncza kontrastuje z liczbą mnogą „umarli”"],
+      ["NHC II,3 52,21–24 — ⲛⲉⲛⲟ ⲛ̅ⲟⲣⲫⲁⲛⲟⲥ", "byliśmy sierotami", "„bez ojca” byłoby interpretacyjnym rozwinięciem"],
+      ["NHC II,3 58,10 i dalej — ⲕⲟⲓⲛⲱⲛⲟⲥ / ϩⲱⲧⲣ̅", "towarzyszka / zjednoczenie", "osobowa relacja zostaje odróżniona od czynności lub stanu"],
+      ["NHC II,3 65,12 i dalej — ⲛⲩⲙⲫⲱⲛ", "komnata zaślubin", "stały termin misteryjny, którego nie sprowadzamy do zwykłej sypialni"],
+      ["NHC II,3 67,2 i dalej — ⲭⲣⲉⲓⲥⲙⲁ", "krzyzma / namaszczenie", "kontekst rozróżnia misterium od czynności"],
+      ["NHC II,3 67,12 i dalej — ϩⲓⲕⲱⲛ", "obraz", "nie zastępujemy źródłowego słowa interpretacją „symbol” lub „odbicie”"],
+      ["NHC II,3 73,18 i dalej — ⲅⲛⲱⲥⲓⲥ", "poznanie", "zachowuje zarówno czynność poznawania, jak i wynikający z niej stan"]
+    ],
+    conclusionTitle: "Wierność relacjom między słowami",
+    conclusion: "Wierność Filipowi polega nie tylko na poprawnym przełożeniu pojedynczych zdań, lecz także na zachowaniu relacji między powracającymi pojęciami. Polska wersja pozostawia widoczną obcość i wieloznaczność tekstu, rozdziela przekład od komentarza oraz dokumentuje najważniejsze decyzje według numeracji NHC II,3.",
+    note: "Nota metodologiczna: polski tekst przełożono bezpośrednio ze skolacjonowanej warstwy koptyjskiej Ewangelii Filipa, NHC II,3, 51,29–86,20. Inne edycje i przekłady wykorzystano kontrolnie. Warstwa koptyjska i polski przekład są udostępniane na licencji CC BY-SA 4.0."
+  },
+  en: {
+    kicker: "Editorial article",
+    title: "Image, mystery, and union: How we translate the Gospel of Philip",
+    lead: "The Gospel of Philip is not a continuous narrative but a collection of reflections, images, and sacramental formulas. Its words form a dense network: image is related to truth, knowledge to freedom, while baptism, chrism, and the bridal chamber are more than names of rites. The Gnostic Library's Polish translation was made directly from the Coptic text of NHC II,3, 51.29–86.20.",
+    sections: [
+      {
+        title: "Textual basis and method",
+        paragraphs: [
+          "The translation is based on the collated Coptic layer of NHC II,3. Digital transcriptions were compared and genuine letter-level differences checked against a critical edition. Manuscript page and line references remain visible so that each decision can be traced.",
+          "Existing translations serve as controls for obscure passages, but the Polish text was not translated from English. Where the manuscript is damaged, the translation preserves a gap or uncertainty instead of concealing it beneath a fluent paraphrase."
+        ]
+      },
+      {
+        title: "Words that shape Philip's language",
+        paragraphs: [
+          "Philip often uses words of Greek origin written in the Coptic alphabet. This does not mean that each should be transferred mechanically. The choice depends on its function in the sentence and on the way it recurs throughout the work.",
+          "Thus ⲛⲩⲙⲫⲱⲛ is consistently rendered in Polish as “komnata zaślubin” (bridal chamber), ⲡⲗⲏⲣⲱⲙⲁ as “Pełnia” (Fullness), and ⲅⲛⲱⲥⲓⲥ as “poznanie” (knowledge or knowing). They belong to the text's inner map rather than serving as loose ornament."
+        ]
+      },
+      {
+        title: "Translation should not outrun the source",
+        paragraphs: [
+          "In the opening lines ⲧⲁⲙⲓⲉ means “make” or “create.” Narrowing it to “beget” would add a biological sense not required by the parallel construction. Likewise, ⲛⲉⲛⲟ ⲛ̅ⲟⲣⲫⲁⲛⲟⲥ simply means “we were orphans”; “without a father” is already an explanation drawn from the following context.",
+          "Small choices like these change the reading of the whole work. The aim is not to make Philip easy at any cost, but to distinguish what the text says from what a commentary may infer."
+        ]
+      },
+      {
+        title: "Sacrament, image, and reality",
+        paragraphs: [
+          "The hardest formulas are those in which image is not merely the opposite of reality. The term ϩⲓⲕⲱⲛ remains “image,” because replacing it with “symbol” or “reflection” would impose a single interpretation. Likewise, ⲭⲣⲉⲓⲥⲙⲁ may designate chrism as a mystery or anointing as an act.",
+          "The translation preserves these distinctions and renders recurrent terms as consistently as context permits. Readers can therefore see the links between baptism, anointing, resurrection, image, truth, and the bridal chamber."
+        ]
+      }
+    ],
+    tableTitle: "Examples of translation decisions",
+    tableHeaders: ["Passage and word", "Gnostic Library rendering", "Reason"],
+    rows: [
+      ["NHC II,3 51.29–32 — ⲧⲁⲙⲓⲉ", "czyni (makes)", "the verb means making or creating; “begets” narrows it unnecessarily"],
+      ["NHC II,3 52.9–15 — ⲡⲉⲧⲟⲛϩ", "Żyjący (the Living One)", "the singular form contrasts with the plural “dead”"],
+      ["NHC II,3 52.21–24 — ⲛⲉⲛⲟ ⲛ̅ⲟⲣⲫⲁⲛⲟⲥ", "byliśmy sierotami (we were orphans)", "“without a father” would be an interpretive expansion"],
+      ["NHC II,3 58.10 onward — ⲕⲟⲓⲛⲱⲛⲟⲥ / ϩⲱⲧⲣ̅", "companion / union", "a personal relation is distinguished from an act or state"],
+      ["NHC II,3 65.12 onward — ⲛⲩⲙⲫⲱⲛ", "bridal chamber", "a stable mystery term, not merely a bedroom"],
+      ["NHC II,3 67.2 onward — ⲭⲣⲉⲓⲥⲙⲁ", "chrism / anointing", "context distinguishes the mystery from the act"],
+      ["NHC II,3 67.12 onward — ϩⲓⲕⲱⲛ", "image", "the source word is not replaced by the interpretation “symbol” or “reflection”"],
+      ["NHC II,3 73.18 onward — ⲅⲛⲱⲥⲓⲥ", "knowing / knowledge", "the Polish term preserves both the act and the resulting state"]
+    ],
+    conclusionTitle: "Fidelity to relationships between words",
+    conclusion: "Fidelity to Philip involves more than translating isolated sentences correctly. It also requires preserving relationships among recurring concepts. The Polish version keeps the text's otherness and ambiguity visible, distinguishes translation from commentary, and documents key decisions by NHC II,3 references.",
+    note: "Methodological note: the Polish text was translated directly from the collated Coptic layer of the Gospel of Philip, NHC II,3, 51.29–86.20. Other editions and translations were used as controls. The Coptic layer and Polish translation are available under CC BY-SA 4.0."
+  }
+};
+
 const translationReview = {
   misalignedIntroPages: new Set([19, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 44, 45, 46, 47]),
   compressedPages: new Set([19, 35, 36, 37, 38, 40, 42, 44, 45, 46, 47])
 };
 
-return { bookUiInfo, uiText, bookThemes, chapterRanges, translationPrinciples, translationComparisonArticle, thomasTranslationArticle, translationReview };
+return { bookUiInfo, uiText, bookThemes, chapterRanges, translationPrinciples, translationComparisonArticle, thomasTranslationArticle, philipTranslationArticle, translationReview };
 })();

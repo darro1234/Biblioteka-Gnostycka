@@ -1,5 +1,127 @@
 # Changelog
 
+## 1.7.79 - Artykuł o przekładzie Ewangelii Filipa
+
+### PL
+- Dodano dwujęzyczny artykuł o bezpośrednim przekładzie Ewangelii Filipa z koptyjskiego, dostępny w Dodatkach i Czytelni.
+- Artykuł dokumentuje metodę oraz osiem przykładowych decyzji translatorskich z formami koptyjskimi i numeracją NHC II,3.
+- Rozszerzono zabezpieczenia rozdzielające treści ksiąg: testy pilnują właściwego panelu, artykułu, adresu i braku awaryjnego przejścia do danych Pistis Sophii.
+
+### EN
+- Added a bilingual article on the direct Coptic-to-Polish translation of the Gospel of Philip in Addenda and the Reading Room.
+- The article documents the method and eight translation decisions with Coptic forms and NHC II,3 references.
+- Expanded book-isolation safeguards so tests enforce the correct panel, article, URL, and absence of a silent fallback to Pistis Sophia data.
+
+## 1.7.78 - Rozdzielenie opisów wszystkich ksiąg
+
+### PL
+- Naprawiono wyświetlanie panelu O przekładzie dla Ewangelii Filipa i Ewangelii Tomasza: niewykorzystane wiersze Pistis Sophii nie są już widoczne.
+- Nieużywane pola są teraz czyszczone i bezwarunkowo ukrywane, a dane księgi nie mogą cicho przełączyć się na domyślny opis Pistis Sophii.
+- Dodano test regresji obejmujący oba teksty oraz mechanizm ukrywania nadmiarowych wierszy.
+
+### EN
+- Fixed the About panel for the Gospel of Philip and Gospel of Thomas so unused Pistis Sophia rows can no longer remain visible.
+- Unused fields are now cleared and unconditionally hidden, and book metadata can no longer silently fall back to the Pistis Sophia description.
+- Added regression coverage for both books and surplus-row hiding.
+
+## 1.7.77 - Poprawny opis opracowania Ewangelii Filipa
+
+### PL
+- Zastąpiono błędnie podpięte informacje z Pistis Sophii własnym opisem warstwy koptyjskiej, przekładu i terminologii Ewangelii Filipa.
+- Panel Filipa wskazuje teraz NHC II,3, transkrypcję Linssen/TheoDoor i licencję CC BY-SA 4.0; nie odwołuje się do Meada, MacDermot ani numeracji Schwartzego-Petermanna.
+- Dodano test regresji pilnujący właściwego zestawu informacji dla Ewangelii Filipa.
+
+### EN
+- Replaced the incorrectly attached Pistis Sophia information with Gospel of Philip-specific descriptions of the Coptic layer, translation, and terminology.
+- The Philip panel now identifies NHC II,3, the Linssen/TheoDoor transcription, and CC BY-SA 4.0; it no longer refers to Mead, MacDermot, or Schwartze-Petermann numbering.
+- Added a regression test protecting the correct Gospel of Philip information set.
+
+## 1.7.76 - Spójny opis warstw Ewangelii Filipa
+
+### PL
+- Ujednolicono oznaczenie Ewangelii Filipa jako pełnej księgi PL/EN/COPT w katalogu, karcie głównej, nagłówku mobilnym i przewodniku czytnika.
+- Usunięto nieaktualną informację o koptyjskim oczekującym na import oraz skrócono oznaczenie kodeksu do NHC II,3.
+- Usunięto powtórzenia aparatu cytowania i praw z opisu opracowania; pozostają one w osobnych właściwych sekcjach.
+
+### EN
+- Standardized the Gospel of Philip as a complete PL/EN/COPT book in the catalogue, home card, mobile heading, and reader guide.
+- Removed the obsolete pending Coptic import statement and shortened the codex label to NHC II,3.
+- Removed duplicated citation and rights entries from the editorial description; they remain in their dedicated sections.
+
+## 1.7.75 - Prawa i źródła warstw Ewangelii Filipa
+
+### PL
+- Rozdzielono i ujednolicono źródła oraz status prawny warstw PL, EN i COPT Ewangelii Filipa.
+- Pełny polski przekład i skolacjonowaną warstwę koptyjską oznaczono jako CC BY-SA 4.0; przekład Marka M. Mattisona jako domenę publiczną.
+- Usunięto nieaktualne informacje o przekładzie w toku, gnostyk.pl jako podstawie polskiej oraz oczekującym imporcie koptyjskiego.
+
+### EN
+- Separated and standardized the sources and rights status of the PL, EN, and COPT Gospel of Philip layers.
+- The complete Polish translation and collated Coptic layer are marked CC BY-SA 4.0; Mark M. Mattison's translation is marked public domain.
+- Removed obsolete statements about a translation in progress, gnostyk.pl as the Polish base, and a pending Coptic import.
+
+## 1.7.74 - Pełny przekład Filipa z koptyjskiego
+
+### PL
+- Ukończono bezpośredni przekład wszystkich 18 sekcji Ewangelii Filipa z koptyjskiego NHC II,3 51,29–86,20.
+- Ujednolicono kluczową terminologię oraz rozbudowano rejestr decyzji translatorskich.
+- Usunięto powtórzony fragment sekcji 16 i poprawiono formułę końcową tekstu.
+
+### EN
+- Completed the direct Polish translation of all 18 Gospel of Philip sections from Coptic NHC II,3 51.29–86.20.
+- Standardized key terminology and expanded the translation decision register.
+- Removed a duplicated passage in section 16 and corrected the closing formula.
+
+## 1.7.73 - Początek przekładu Filipa bezpośrednio z koptyjskiego
+
+### PL
+- Przełożono ponownie sekcję 1 bezpośrednio z koptyjskiego tekstu NHC II,3 51,29–52,24.
+- Przywrócono źródłowe formy „czyni”, „Żyjący” oraz „byliśmy sierotami”, bez zapośredniczenia przez przekład angielski.
+- Dodano metodę przekładu i rejestr decyzji terminologicznych dla Ewangelii Filipa.
+- Zaktualizowano opis kompletnej warstwy koptyjskiej, jej licencji CC BY-SA 4.0 i dokładnej numeracji rękopisu.
+
+### EN
+- Retranslated section 1 directly from the Coptic text of NHC II,3 51.29–52.24.
+- Restored the source forms “makes,” singular “the Living One,” and “we were orphans,” without translating through English.
+- Added a translation method and terminology decision register for the Gospel of Philip.
+- Updated the description of the complete Coptic layer, its CC BY-SA 4.0 licence, and exact manuscript numbering.
+
+## 1.7.72 - Finalna kolacja koptyjskiego Filipa
+
+### PL
+- Zakończono kolację warstwy koptyjskiej Ewangelii Filipa z transkrypcją Martijna Linssena/TheoDoor oraz edycją krytyczną Bentleya Laytona.
+- Skontrolowano 57 bloków rozbieżności; dziewięć miejsc z możliwą różnicą literową rozstrzygnięto na podstawie edycji krytycznej.
+- W dziewięciu miejscach poprawiono aparat tekstowy, odróżniając uzupełnienia redakcyjne od fizycznych luk rękopisu.
+- Opis źródła i licencji warstwy zmieniono na CC BY-SA 4.0 z pełną atrybucją; zapis Marciona pozostaje materiałem porównawczym.
+
+### EN
+- Completed the collation of the Coptic Gospel of Philip layer against the Martijn Linssen/TheoDoor transcription and Bentley Layton's critical edition.
+- Reviewed all 57 difference blocks and resolved the nine possible letter-level variants using the critical edition.
+- Corrected the textual apparatus in nine locations so editorial supplements are distinguished from physical manuscript lacunae.
+- Updated the source and layer licence to CC BY-SA 4.0 with full attribution; Marcion remains a comparative witness.
+
+## 1.7.71 - Numeracja rękopisu w koptyjskim Tomaszu
+
+### PL
+- Dodano do koptyjskiej warstwy Ewangelii Tomasza numerację stron i wierszy kodeksu NHC II,2, analogiczną do numeracji zastosowanej w Ewangelii Filipa.
+- Zachowano podział na logiony 1–114, a importer odczytuje oznaczenia stron i linii bezpośrednio z danych Coptic SCRIPTORIUM.
+
+### EN
+- Added NHC II,2 manuscript page and line numbering to the Coptic Gospel of Thomas layer, matching the numbering style used for the Gospel of Philip.
+- The division into logia 1–114 remains intact, while the importer reads page and line markers directly from Coptic SCRIPTORIUM data.
+
+## 1.7.70 - Koptyjska warstwa Ewangelii Filipa
+
+### PL
+- Dodano kompletną roboczą warstwę koptyjską Ewangelii Filipa: 1236 wierszy NHC II,3 od 51,29 do 86,20.
+- Przekonwertowano zapis Marciona do koptyjskiego Unicode, zachowując numery stron i wierszy, luki, rekonstrukcje oraz oryginalną transliterację źródłową.
+- Przypisano tekst do sekcji 1–18 i włączono dla Filipa tryby Koptyjski oraz Interlinia; przed wydaniem publicznym warstwa wymaga kolacji ze skanami i potwierdzenia praw do redystrybucji transkrypcji.
+
+### EN
+- Added the complete working Coptic layer of the Gospel of Philip: 1,236 lines of NHC II,3 from 51.29 to 86.20.
+- Converted Marcion notation to Coptic Unicode while preserving manuscript page and line numbers, gaps, reconstructions, and the original source transliteration.
+- Mapped the text to sections 1–18 and enabled Coptic and Interlinear modes for Philip; scan collation and confirmation of transcription redistribution rights remain required before a public release.
+
 ## 1.7.69 - Ikona książki przy każdym artykule
 
 ### PL

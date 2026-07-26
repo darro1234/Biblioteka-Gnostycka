@@ -4011,7 +4011,7 @@ body[data-theme="sepia"] .codex-grid details {
   transform: translateY(-0.04em);
 }
 .status-badge.available {
-  color: #d8a052;
+  color: #e2ad61;
   border-color: transparent;
   background: transparent;
 }
@@ -6409,4 +6409,7 @@ body[data-theme="sepia"] .home-recent-updates > header .text-button.is-active {
   border-color: rgba(111, 77, 34, 0.56);
   background: #3a2a17;
   color: #fff8e8;
+}
+#aboutPanel dl > div[hidden] {
+  display: none !important;
 }

@@ -220,6 +220,49 @@ test("release ZIP uses deterministic ordering, timestamps, and permissions", () 
   assert.match(read("RELEASE_WORKFLOW.md"), /Archiwum jest deterministyczne/);
 });
 
+test("Philip is consistently presented as a complete PL/EN/COPT book", () => {
+  const html = read("index.html");
+  const app = read("app.js");
+  const content = read("app-content.js");
+
+  assert.doesNotMatch(html, /Ewangelia Filipa[^<]*<span class="status-badge inline available"[^>]*data-i18n-en="PL\/EN"/);
+  assert.doesNotMatch(html, /Coptic prepared for import|koptyjski przygotowany do importu/i);
+  assert.match(html, /Ewangelia Filipa <span class="status-badge inline available"[^>]*data-i18n-en="PL\/EN\/COPT"/);
+  assert.match(app, /Ewangelia Filipa · pełny tekst PL\/EN\/COPT/);
+  assert.match(content, /mobileMeta: "Pełny tekst PL\/EN\/COPT · NHC II,3"/);
+  assert.match(app, /activeBook\?\.id === "gospel-of-philip" \? philipAboutFields/);
+});
+
+test("Gospel of Philip about panel uses Philip-specific source and terminology", () => {
+  const appContent = read("app-content.js");
+  const app = read("app.js");
+  const philipStart = appContent.indexOf('"gospel-of-philip":');
+  assert.notEqual(philipStart, -1);
+  const philipBlock = appContent.slice(philipStart, appContent.indexOf("\n    en: {", philipStart));
+
+  assert.match(philipBlock, /NHC II,3, 51,29–86,20/);
+  assert.match(philipBlock, /Martijna Linssena\/TheoDoor/);
+  assert.match(philipBlock, /terminologię sakramentalną Filipa/);
+  assert.match(philipBlock, /odniesieniem do numeracji NHC II,3/);
+  assert.doesNotMatch(philipBlock, /Schwartze-Petermann|MacDermot|Meada/);
+  assert.match(app, /const philipAboutFields = \[[\s\S]*?\["aboutTerminologyLabel", "aboutTerminologyValue"\]/);
+});
+
+test("unused about-panel rows cannot leak Pistis Sophia content into Thomas or Philip", () => {
+  const app = read("app.js");
+  const styles = read("styles.css");
+
+  assert.match(app, /const bookId = activeBook\?\.id \|\| activeBookId;/);
+  assert.match(app, /const pack = bookUiInfo\[bookId\];\s+if \(!pack\) return "";/);
+  assert.match(
+    app,
+    /if \(!field\) \{\s+setText\(item\.querySelector\("dt"\), ""\);\s+setText\(item\.querySelector\("dd"\), ""\);\s+return;/,
+  );
+  assert.match(styles, /#aboutPanel dl > div\[hidden\]\s*\{\s*display:\s*none !important;/);
+  assert.match(app, /const aboutFields = activeBook\?\.id === "pistis-sophia"\s+\? pistisAboutFields\s+: \(activeBook\?\.id === "gospel-of-philip" \? philipAboutFields : standardAboutFields\);/);
+  assert.doesNotMatch(app, /bookUiInfo\[bookId\]\s*\|\|\s*bookUiInfo\["pistis-sophia"\]/);
+});
+
 test("release packaging writes a machine-readable manifest beside the ZIP", () => {
   const release = read("tools/release.py");
   assert.match(release, /manifest = archive\.with_suffix\(archive\.suffix \+ "\.release\.json"\)/);
@@ -1053,15 +1096,18 @@ test("Reading Room has its own navigation panel and Home shows only the newest a
   assert.match(html, /id="libraryReadingRoomPanel"/);
   assert.match(html, /data-nav-section="reading-room"/);
   const homePanel = html.match(/id="libraryHomePanel"[\s\S]*?<\/section>\s*<section[^>]+id="libraryReadingRoomPanel"/)?.[0] || "";
-  assert.match(homePanel, /data-open-article="thomas-translation"/);
+  assert.match(homePanel, /data-open-article="philip-translation"/);
+  assert.doesNotMatch(homePanel, /data-open-article="thomas-translation"/);
   assert.doesNotMatch(homePanel, /data-open-article="translation-comparison"/);
   const readingRoomPanel = html.match(/<section[^>]+id="libraryReadingRoomPanel"[\s\S]*?<\/section>/)?.[0] || "";
+  assert.match(readingRoomPanel, /data-open-article="philip-translation"/);
   assert.match(readingRoomPanel, /data-open-article="thomas-translation"/);
   assert.match(readingRoomPanel, /data-open-article="translation-comparison"/);
-  assert.equal((readingRoomPanel.match(/<span class="material-symbols-rounded">menu_book<\/span>/g) || []).length, 2);
+  assert.equal((readingRoomPanel.match(/<span class="material-symbols-rounded">menu_book<\/span>/g) || []).length, 3);
   assert.doesNotMatch(readingRoomPanel, /<span class="material-symbols-rounded">history_edu<\/span>/);
   assert.ok(
-    readingRoomPanel.indexOf('data-open-article="thomas-translation"') < readingRoomPanel.indexOf('data-open-article="translation-comparison"'),
+    readingRoomPanel.indexOf('data-open-article="philip-translation"') < readingRoomPanel.indexOf('data-open-article="thomas-translation"')
+      && readingRoomPanel.indexOf('data-open-article="thomas-translation"') < readingRoomPanel.indexOf('data-open-article="translation-comparison"'),
     "newest article must appear first in the Reading Room"
   );
   assert.match(app, /const isReadingRoom = section === "reading-room"/);
@@ -1111,6 +1157,36 @@ test("Gospel of Thomas has a bilingual translation article in Addenda and the Re
   assert.match(app, /return "thomas-addenda"/);
 });
 
+test("Gospel of Philip has a bilingual translation article with guarded book-specific routing", () => {
+  const content = read("app-content.js");
+  const app = read("app.js");
+  const html = read("index.html");
+
+  for (const required of [
+    "Obraz, misterium i zjednoczenie. Jak tłumaczymy Ewangelię Filipa",
+    "Image, mystery, and union: How we translate the Gospel of Philip",
+    "NHC II,3, 51,29–86,20",
+    "ⲧⲁⲙⲓⲉ",
+    "ⲡⲉⲧⲟⲛϩ",
+    "ⲛⲩⲙⲫⲱⲛ",
+    "ⲭⲣⲉⲓⲥⲙⲁ",
+    "ϩⲓⲕⲱⲛ",
+    "ⲅⲛⲱⲥⲓⲥ",
+    "Warstwa koptyjska i polski przekład są udostępniane na licencji CC BY-SA 4.0."
+  ]) {
+    assert.match(content, new RegExp(required.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+  }
+
+  assert.match(html, /data-open-article="philip-translation"/);
+  assert.match(app, /id="addenda-philip-translation"/);
+  assert.match(app, /editorialArticleContent\("philipTranslationArticle"\)/);
+  assert.match(app, /function openPhilipTranslationArticle\(\)/);
+  assert.match(app, /searchParams\.set\("book", "gospel-of-philip"\)/);
+  assert.match(app, /startupParams\.get\("article"\) === "philip-translation"/);
+  assert.match(app, /return "philip-addenda"/);
+  assert.match(app, /activeBook\?\.id === "gospel-of-philip" \|\| activeBookId === "gospel-of-philip"/);
+});
+
 test("release guard runs the complete Pistis Sophia translation checker", () => {
   const guard = read("tools/check-pistis-translation.js");
   const release = read("tools/release.py");
@@ -1119,4 +1195,82 @@ test("release guard runs the complete Pistis Sophia translation checker", () => 
   assert.match(guard, /data-pistis-text-page/);
   assert.match(release, /check-pistis-translation\.js/);
   assert.match(read("package.json"), /test:translation/);
+});
+
+test("Gospel of Thomas importer preserves NHC II,2 manuscript page and line numbering", () => {
+  const importer = read("books/gospel-of-thomas/coptic-data.js");
+  assert.match(importer, /function manuscriptWordRefs\(doc\)/);
+  assert.match(importer, /name === "pb"/);
+  assert.match(importer, /name === "lb"/);
+  assert.match(importer, /`NHC II,2 \$\{group\.manuscriptPage\},\$\{group\.line\}`/);
+  assert.match(importer, /bookTitle: "Ewangelia Tomasza · Nag Hammadi Codex II,2"/);
+  assert.match(importer, /const wordRefs = manuscriptWordRefs\(doc\)/);
+  assert.match(importer, /sectionEntries\(section, n, wordRefs\)/);
+});
+
+test("Gospel of Philip has the complete Coptic NHC II,3 layer in all 18 sections", () => {
+  const vm = require("node:vm");
+  const context = { window: { GNOSTYK_BOOK_MODULES: {} } };
+  vm.runInNewContext(read("books/gospel-of-philip/coptic-data.js"), context);
+  const coptic = context.window.GNOSTYK_BOOK_MODULES["gospel-of-philip"].coptic;
+  const entries = Object.values(coptic.pages).flat();
+  const book = JSON.parse(read("books/gospel-of-philip/book.json"));
+
+  assert.equal(Object.keys(coptic.pages).length, 18);
+  assert.equal(entries.length, 1236);
+  assert.equal(entries[0].ref, "NHC II,3 51,29");
+  assert.equal(entries.at(-1).ref, "NHC II,3 86,20");
+  assert.match(entries[0].text, /ⲟⲩϩⲉⲃⲣⲁⲓⲟⲥ/);
+  assert.match(entries.at(-1).text, /ⲡⲕⲁⲧⲁ ⲫⲓⲗⲓⲡⲡⲟⲥ/);
+  assert.deepEqual(Array.from(book.readerModes), ["pl", "source", "coptic", "interlinear"]);
+  assert.match(coptic.meta.note, /Wszystkie 57 bloków różnic/);
+  assert.match(coptic.meta.note, /9 miejsc literowych zweryfikowano/);
+  assert.match(coptic.meta.license, /CC BY-SA 4\.0/);
+  const verifiedReadings = new Map(entries.map((entry) => [entry.ref, entry.text]));
+  assert.match(verifiedReadings.get("NHC II,3 56,2"), /ⲙ̅\?ⲡⲣ̅ϫⲓⲟⲩ<ⲉ>/);
+  assert.match(verifiedReadings.get("NHC II,3 58,15"), /ⲉⲡ<ⲣ̅>ⲣⲟ/);
+  assert.match(verifiedReadings.get("NHC II,3 62,3"), /ⲇ<ⲉ>/);
+  assert.match(verifiedReadings.get("NHC II,3 62,21"), /<ⲁⲛ>/);
+  assert.match(verifiedReadings.get("NHC II,3 66,6"), /ⲥⲛⲁⲟⲙ<ⲕ>ⲕ/);
+  assert.match(verifiedReadings.get("NHC II,3 67,7"), /<ⲧⲉ>ϥ/);
+  assert.match(verifiedReadings.get("NHC II,3 67,21"), /ⲁ<ⲛⲉⲛⲧⲁ>ⲩ/);
+  assert.match(verifiedReadings.get("NHC II,3 72,34"), /ⲇⲓⲕ\(ⲁⲓ\)-/);
+  assert.match(verifiedReadings.get("NHC II,3 80,5"), /ϩⲱⲥ <ⲥ>ⲙⲟⲕϩ/);
+});
+
+test("Gospel of Philip has a complete direct Polish translation from Coptic", () => {
+  const context = { window: {} };
+  vm.runInNewContext(read("books/gospel-of-philip/data.js"), context);
+  const philip = context.window.GNOSTYK_BOOK_MODULES["gospel-of-philip"].data;
+  const decisions = JSON.parse(read("books/gospel-of-philip/translation-decisions.json"));
+  assert.equal(philip.pages.length, 18);
+  assert.equal(decisions.status, "complete");
+  for (const page of philip.pages) {
+    assert.ok(page.polish.length > 100, `section ${page.page} has Polish text`);
+    assert.match(page.source, /Przekład bezpośrednio z koptyjskiego NHC II,3/);
+    assert.doesNotMatch(page.source, /oparty na wersji Mattisona/);
+  }
+  assert.doesNotMatch(philip.pages[15].polish, /\n\nPrzede wszystkim[\s\S]*\n\nPrzede wszystkim/);
+  assert.match(philip.pages[17].polish, /Tu kończy się Ewangelia Filipa\./);
+});
+
+test("Gospel of Philip exposes separate PL, EN and COPT rights statements", () => {
+  const context = { window: {} };
+  vm.runInNewContext(read("books/gospel-of-philip/data.js"), context);
+  const philip = context.window.GNOSTYK_BOOK_MODULES["gospel-of-philip"].data;
+  const book = JSON.parse(read("books/gospel-of-philip/book.json"));
+  const library = JSON.parse(read("library.json"));
+  const catalogPhilip = library.works.find((item) => item.id === "gospel-of-philip");
+  const appContent = read("app-content.js");
+
+  assert.match(philip.metadata.polishSource, /Dariusz Kaniewski.*CC BY-SA 4\.0/);
+  assert.match(philip.metadata.englishSource, /Mark M\. Mattison.*public-domain/);
+  assert.match(philip.metadata.copticSource, /Martijn Linssen.*TheoDoor/);
+  assert.equal(philip.metadata.copticLicense, "CC BY-SA 4.0");
+  assert.equal(philip.metadata.status, "full-pl-en-coptic");
+  assert.match(book.sourceRights, /PL:.*CC BY-SA 4\.0.*EN:.*domena publiczna.*COPT:.*CC BY-SA 4\.0/);
+  assert.match(catalogPhilip.sourceRights, /PL: CC BY-SA 4\.0; EN.*domena publiczna; COPT.*CC BY-SA 4\.0/);
+  assert.match(appContent, /PL i COPT: CC BY-SA 4\.0 · EN: domena publiczna/);
+  assert.match(appContent, /PL and COPT: CC BY-SA 4\.0 · EN: public domain/);
+  assert.match(read("PHILIP_RIGHTS_AND_ATTRIBUTION.md"), /Zalecana atrybucja/);
 });

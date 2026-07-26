@@ -1,20 +1,23 @@
 {
   "id": "gospel-of-philip",
   "title": "Ewangelia Filipa",
-  "status": "Warstwy PL / EN",
+  "status": "Warstwy PL / EN / COPT",
   "type": "logion-reader",
   "language": "pl/en/cop",
   "sourceLanguageLayers": [
-    "en"
+    "en",
+    "cop"
   ],
   "entry": "books/gospel-of-philip/data.js",
   "readerModes": [
     "pl",
-    "source"
+    "source",
+    "coptic",
+    "interlinear"
   ],
   "defaultReaderMode": "pl",
-  "source": "Nag Hammadi Codex II,3; Mark M. Mattison, Gospels.net / The Other Gospels, public domain; polski przekład z gnostyk.pl oparty na wersji Mattisona.",
-  "sourceRights": "Tekst starożytny i angielski przekład Mark M. Mattison w domenie publicznej; polski przekład i opracowanie biblioteki jako nowa warstwa twórcza.",
+  "source": "Nag Hammadi Codex II,3; kolacjonowana warstwa koptyjska 51,29–86,20 na podstawie transkrypcji Martijna Linssena (2024, CC BY-SA 4.0), z porównaniem Marciona i edycji krytycznej Bentleya Laytona; kompletny polski przekład bezpośrednio z koptyjskiego; Mark M. Mattison, Gospels.net / The Other Gospels, public domain, jako warstwa angielska i materiał kontrolny.",
+  "sourceRights": "PL: przekład Dariusza Kaniewskiego / Biblioteki Gnozy, CC BY-SA 4.0; EN: przekład Marka M. Mattisona, domena publiczna; COPT: warstwa pochodna od transkrypcji Martijna Linssena/TheoDoor i kolacja Biblioteki Gnozy, CC BY-SA 4.0.",
   "structure": {
     "unitName": "section",
     "unitCount": 18,

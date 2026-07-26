@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "book": "gospel-of-philip",
+  "baseText": "Nag Hammadi Codex II,3",
+  "status": "complete",
+  "decisions": [
+    {
+      "id": "philip-001-tamie",
+      "scope": "NHC II,3 51,29-32",
+      "coptic": "ⲧⲁⲙⲓⲉ",
+      "polish": "czyni",
+      "reason": "Czasownik oznacza czynienie lub tworzenie. W tym paralelnym zdaniu nie należy zawężać go do biologicznego „rodzi”."
+    },
+    {
+      "id": "philip-002-living-singular",
+      "scope": "NHC II,3 52,9-15",
+      "coptic": "ⲡⲉⲧⲟⲛϩ",
+      "polish": "Żyjący",
+      "reason": "Forma jest pojedyncza i kontrastuje z liczbą mnogą „umarli”; przekład zachowuje tę asymetrię zamiast angielskiego uogólnienia „the living”."
+    },
+    {
+      "id": "philip-003-orphans",
+      "scope": "NHC II,3 52,21-24",
+      "coptic": "ⲛⲉⲛⲟ ⲛ̅ⲟⲣⲫⲁⲛⲟⲥ",
+      "polish": "byliśmy sierotami",
+      "reason": "Koptyjski rzeczownik oznacza sieroty. Rozwinięcie „bez ojca” jest interpretacją wynikającą z dalszej wzmianki o matce."
+    },
+    {
+      "id": "philip-004-aion",
+      "scope": "NHC II,3 52,27 i dalej",
+      "coptic": "ⲁⲓⲱⲛ",
+      "polish": "wiek",
+      "reason": "Termin oznacza wiek lub eon. W tekście głównym pozostaje „wiek”, gdy zdanie przeciwstawia go światu."
+    },
+    {
+      "id": "philip-005-archons",
+      "scope": "NHC II,3 54,18 i dalej",
+      "coptic": "ⲁⲣⲭⲱⲛ",
+      "polish": "Władcy",
+      "reason": "Zachowano techniczny sens gnostycki i wielką literę, gdy mowa o określonych mocach kosmicznych."
+    },
+    {
+      "id": "philip-006-syzygy",
+      "scope": "NHC II,3 58,10 i dalej",
+      "coptic": "ⲕⲟⲓⲛⲱⲛⲟⲥ / ϩⲱⲧⲣ̅",
+      "polish": "towarzyszka / zjednoczenie",
+      "reason": "Rozróżniono osobową relację od czynności lub stanu zjednoczenia."
+    },
+    {
+      "id": "philip-007-bridal-chamber",
+      "scope": "NHC II,3 65,12 i dalej",
+      "coptic": "ⲛⲩⲙⲫⲱⲛ",
+      "polish": "komnata zaślubin",
+      "reason": "Stały termin misteryjny; nie sprowadzono go do zwykłej sypialni ani małżeństwa."
+    },
+    {
+      "id": "philip-008-chrism",
+      "scope": "NHC II,3 67,2 i dalej",
+      "coptic": "ⲭⲣⲉⲓⲥⲙⲁ",
+      "polish": "krzyzma / namaszczenie",
+      "reason": "„Krzyzma” oznacza misterium, a „namaszczenie” czynność; kontekst rozstrzyga formę."
+    },
+    {
+      "id": "philip-009-pleroma",
+      "scope": "NHC II,3 67,27 i dalej",
+      "coptic": "ⲡⲗⲏⲣⲱⲙⲁ",
+      "polish": "Pełnia",
+      "reason": "Wielka litera zachowuje funkcję pojęcia gnostyckiego, gdy termin oznacza rzeczywistość transcendentną."
+    },
+    {
+      "id": "philip-010-image",
+      "scope": "NHC II,3 67,12 i dalej",
+      "coptic": "ϩⲓⲕⲱⲛ",
+      "polish": "obraz",
+      "reason": "Nie zastępowano źródłowego „obrazu” interpretacyjnymi odpowiednikami takimi jak symbol lub odbicie."
+    },
+    {
+      "id": "philip-011-rest",
+      "scope": "NHC II,3 77,15 i dalej",
+      "coptic": "ⲁⲛⲁⲡⲁⲩⲥⲓⲥ",
+      "polish": "spoczynek",
+      "reason": "Zachowano rzeczownik o znaczeniu soteriologicznym; formy czasownikowe oddano zależnie od składni."
+    },
+    {
+      "id": "philip-012-gnosis",
+      "scope": "NHC II,3 73,18 i dalej",
+      "coptic": "ⲅⲛⲱⲥⲓⲥ",
+      "polish": "poznanie",
+      "reason": "Polskie „poznanie” zachowuje zarówno czynność, jak i stan; „wiedza” byłaby zbyt statyczna."
+    },
+    {
+      "id": "philip-013-perfect",
+      "scope": "NHC II,3 61,1 i dalej",
+      "coptic": "ⲧⲉⲗⲉⲓⲟⲥ",
+      "polish": "doskonały",
+      "reason": "Termin zachowano konsekwentnie przy człowieku, świetle i misterium, bez łagodzenia do „dojrzały”."
+    }
+  ]
+}

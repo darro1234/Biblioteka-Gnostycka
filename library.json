@@ -2,10 +2,10 @@
   "library": {
     "id": "gnostyk-biblioteka",
     "name": "Gnostic Library",
-    "version": "1.7.69",
+    "version": "1.7.79",
     "rightsNote": "Teksty źródłowe w domenie publicznej lub według wskazanych licencji; polski przekład, opracowanie, terminologia, układ czytelniczy i aparat biblioteki jako nowa warstwa twórcza.",
     "moduleIndex": "books/index.json",
-    "updated": "2026-07-25"
+    "updated": "2026-07-26"
   },
   "works": [
     {
@@ -78,13 +78,14 @@
     {
       "id": "gospel-of-philip",
       "title": "Ewangelia Filipa",
-      "status": "Warstwy PL / EN",
+      "status": "Warstwy PL / EN / COPT",
       "language": "pl",
       "sourceLanguageLayers": [
-        "en"
+        "en",
+        "cop"
       ],
-      "source": "Nag Hammadi Codex II,3; Mark M. Mattison, Gospels.net / The Other Gospels, public domain; polski przekład z gnostyk.pl oparty na wersji Mattisona.",
-      "sourceRights": "Tekst starożytny i angielski przekład Mark M. Mattison w domenie publicznej; polski przekład i opracowanie biblioteki jako nowa warstwa twórcza.",
+      "source": "Nag Hammadi Codex II,3, 51,29–86,20; kompletny polski przekład Dariusza Kaniewskiego / Biblioteki Gnozy bezpośrednio z koptyjskiego; skolacjonowana warstwa koptyjska na podstawie transkrypcji Martijna Linssena (2024) publikowanej przez TheoDoor, z porównaniem Marciona i edycji Bentleya Laytona; Mark M. Mattison, Gospels.net / The Other Gospels, jako warstwa angielska.",
+      "sourceRights": "PL: CC BY-SA 4.0; EN Mark M. Mattison: domena publiczna; COPT Linssen/TheoDoor i kolacja Biblioteki Gnozy: CC BY-SA 4.0.",
       "citation": [
         "sekcje",
         "Nag Hammadi Codex II,3"
@@ -104,14 +105,15 @@
         "unitCount": 18,
         "labelPattern": "Sekcja {number}"
       },
-      "description": "Ewangelia Filipa: pełny tekst polski i angielski w 18 sekcjach; warstwa koptyjska pozostaje przygotowana do osobnego importu.",
+      "description": "Ewangelia Filipa: kompletne warstwy PL, EN i COPT NHC II,3 w 18 sekcjach, z osobno opisanymi źródłami i prawami.",
       "languages": [
         "pl",
-        "en"
+        "en",
+        "copt"
       ],
       "unitCount": 18
     }
   ],
-  "version": "1.7.69",
+  "version": "1.7.79",
   "updated": "2026-07-14"
 }
