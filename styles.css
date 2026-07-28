@@ -5774,8 +5774,14 @@ body[data-text-align="left"] .page-text .addenda-text-section .page-prose,
 body[data-text-align="left"] .page-text .source-prose,
 body[data-text-align="left"] .page-text .source-paragraph,
 body[data-text-align="left"] .page-text .polish-paragraph,
-body[data-text-align="left"] .page-text .pistis-page-content {
+body[data-text-align="left"] .page-text .pistis-page-content,
+body[data-text-align="left"] .translation-comparison-article .translation-article-lead,
+body[data-text-align="left"] .translation-comparison-article .translation-article-part > p,
+body[data-text-align="left"] .translation-comparison-article .translation-term-choice,
+body[data-text-align="left"] .translation-comparison-article .translation-term-reason p,
+body[data-text-align="left"] .translation-comparison-article .translation-article-note {
   text-align: left !important;
+  text-align-last: auto !important;
   text-justify: auto !important;
   hyphens: none !important;
   -webkit-hyphens: none !important;
@@ -5788,11 +5794,33 @@ body[data-text-align="center"] .page-text .addenda-text-section .page-prose,
 body[data-text-align="center"] .page-text .source-prose,
 body[data-text-align="center"] .page-text .source-paragraph,
 body[data-text-align="center"] .page-text .polish-paragraph,
-body[data-text-align="center"] .page-text .pistis-page-content {
+body[data-text-align="center"] .page-text .pistis-page-content,
+body[data-text-align="center"] .translation-comparison-article .translation-article-lead,
+body[data-text-align="center"] .translation-comparison-article .translation-article-part > p,
+body[data-text-align="center"] .translation-comparison-article .translation-term-choice,
+body[data-text-align="center"] .translation-comparison-article .translation-term-reason p,
+body[data-text-align="center"] .translation-comparison-article .translation-article-note {
   text-align: center !important;
+  text-align-last: auto !important;
   text-justify: auto !important;
   hyphens: none !important;
   -webkit-hyphens: none !important;
+}
+
+body[data-text-align="justify"] .translation-comparison-article .translation-article-lead,
+body[data-text-align="justify"] .translation-comparison-article .translation-article-part > p,
+body[data-text-align="justify"] .translation-comparison-article .translation-term-choice,
+body[data-text-align="justify"] .translation-comparison-article .translation-term-reason p,
+body[data-text-align="justify"] .translation-comparison-article .translation-article-note {
+  text-align: justify !important;
+  text-align-last: left !important;
+  text-justify: auto !important;
+  hyphens: auto !important;
+  -webkit-hyphens: auto !important;
+  hyphenate-character: "-";
+  hyphenate-limit-chars: 6 3 3;
+  overflow-wrap: normal;
+  word-break: normal;
 }
 
 

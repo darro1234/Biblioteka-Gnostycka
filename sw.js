@@ -1,4 +1,4 @@
-const CACHE_NAME = "gnostyk-biblioteka-v1.7.89";
+const CACHE_NAME = "gnostyk-biblioteka-v1.7.112";
 
 const APP_SHELL = [
   "./",
@@ -15,7 +15,21 @@ const APP_SHELL = [
   "./reader-engine.js",
   "./changelog-fallback.js",
   "./storage.js",
+  "./state-store.js",
+  "./settings-controller.js",
+  "./library-controller.js",
+  "./notes-controller.js",
+  "./reader-controller.js",
+  "./articles-controller.js",
+  "./glossary-controller.js",
+  "./citation-controller.js",
+  "./dictionary-controller.js",
+  "./reader-mode-controller.js",
+  "./focus-controller.js",
+  "./localization-controller.js",
+  "./navigation-engine.js",
   "./changelog-tools.js",
+  "./changelog-controller.js",
   "./app.js",
   "./books/index.json",
   "./books/pistis-sophia/book.json",
@@ -83,6 +97,19 @@ self.addEventListener("fetch", event => {
     "reader-engine.js",
     "changelog-fallback.js",
     "storage.js",
+    "state-store.js",
+    "settings-controller.js",
+    "library-controller.js",
+    "notes-controller.js",
+    "reader-controller.js",
+    "articles-controller.js",
+    "glossary-controller.js",
+    "citation-controller.js",
+    "dictionary-controller.js",
+    "reader-mode-controller.js",
+    "focus-controller.js",
+    "localization-controller.js",
+    "navigation-engine.js",
     "changelog-tools.js",
     "app.js",
     "sw.js",
@@ -126,12 +153,3 @@ self.addEventListener("fetch", event => {
     })
   );
 });
-
-
-
-
-
-
-
-
-

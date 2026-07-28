@@ -1,5 +1,25 @@
 # Publiczna historia zmian / Public change history
 
+## 1.7.111 - Przewijanie panelu O przekładzie
+
+### PL
+- Po otwarciu panelu „O przekładzie” czytnik przewija stronę do początku jego treści.
+- Poprawka działa w widoku komputerowym i mobilnym, bez skoku podczas zamykania panelu.
+
+### EN
+- Opening the About translation panel now scrolls the reader to the start of its content.
+- The fix works in desktop and mobile views without scrolling when the panel is closed.
+
+## 1.7.104 - Wyrównanie tekstu artykułów
+
+### PL
+- Naprawiono wyrównanie do lewej, justowanie i wyśrodkowanie tekstu artykułów w Dodatkach.
+- Ustawienie obejmuje teraz lead, akapity, uzasadnienia decyzji translatorskich i notę końcową, bez zmiany nagłówków i etykiet.
+
+### EN
+- Fixed left alignment, justification, and centering for article text in Addenda.
+- The setting now covers the lead, body paragraphs, translation-decision explanations, and final note without changing headings or labels.
+
 ## 1.7.89 - Interlinia połączona z właściwą księgą
 
 ### PL

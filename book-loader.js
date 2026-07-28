@@ -19,6 +19,8 @@
   const loaderScript = document.currentScript;
   const version = new URL(loaderScript.src, window.location.href).searchParams.get("v") || "";
   const withVersion = source => `${source}${version ? `?v=${encodeURIComponent(version)}` : ""}`;
+  const navigation = window.GNOSTYK_NAVIGATION;
+  navigation?.configureBooks(Object.keys(BOOK_ASSETS));
 
   function selectedBookId() {
     let requested = "";
@@ -27,9 +29,9 @@
       requested = new URLSearchParams(window.location.search || "").get("book") || "";
       stored = window.localStorage?.getItem("gnostyk.activeBook") || "";
     } catch (error) {}
-    if (BOOK_ASSETS[requested]) return requested;
-    if (BOOK_ASSETS[stored]) return stored;
-    return "pistis-sophia";
+    if (BOOK_ASSETS[requested]) return navigation?.normalizeBookId(requested) || requested;
+    if (BOOK_ASSETS[stored]) return navigation?.normalizeBookId(stored) || stored;
+    return navigation?.DEFAULT_BOOK || "pistis-sophia";
   }
 
   function loadScript(source) {

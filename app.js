@@ -1,15 +1,30 @@
 const bookModules = window.GNOSTYK_BOOK_MODULES || {};
-const startupParams = new URLSearchParams(window.location.search || "");
+const navigation = window.GNOSTYK_NAVIGATION;
+const settingsController = window.GNOSTYK_SETTINGS_CONTROLLER;
+const libraryControllerFactory = window.GNOSTYK_LIBRARY_CONTROLLER;
+const notesControllerFactory = window.GNOSTYK_NOTES_CONTROLLER;
+const readerControllerFactory = window.GNOSTYK_READER_CONTROLLER;
+const readerModeControllerFactory = window.GNOSTYK_READER_MODE_CONTROLLER;
+const focusControllerFactory = window.GNOSTYK_FOCUS_CONTROLLER;
+const localizationControllerFactory = window.GNOSTYK_LOCALIZATION_CONTROLLER;
+const changelogControllerFactory = window.GNOSTYK_CHANGELOG_CONTROLLER;
+const glossaryControllerFactory = window.GNOSTYK_GLOSSARY_CONTROLLER;
+const dictionaryControllerFactory = window.GNOSTYK_DICTIONARY_CONTROLLER;
+const citationControllerFactory = window.GNOSTYK_CITATION_CONTROLLER;
+const startupRoute = navigation.parseReaderRoute(window.location.href);
 const appStorage = window.GNOSTYK_STORAGE;
-const startupBookId = startupParams.get("book");
+const stateStore = window.GNOSTYK_STATE_STORE;
+const startupBookId = startupRoute.bookId;
 const storedBookId = appStorage.getItem("gnostyk.activeBook");
-const startupWantsReader = startupParams.get("view") === "reader" || startupParams.has("book");
+const startupWantsReader = startupRoute.view === "reader";
 const activeBookId = bookModules[startupBookId]
   ? startupBookId
   : bookModules[storedBookId]
     ? storedBookId
     : "pistis-sophia";
 const activeBook = bookModules[activeBookId] || bookModules["pistis-sophia"] || {};
+const persistedState = stateStore.load(activeBookId);
+const persistedBookState = stateStore.bookState(activeBookId);
 if (startupWantsReader && document.body) {
   document.body.dataset.view = "reader";
 }
@@ -25,7 +40,7 @@ if (isLogionBook && activeBookModule?.coptic) {
 const libraryMeta = {
   id: "gnostyk-biblioteka",
   name: "Biblioteka Gnozy",
-  version: "1.7.89",
+  version: "1.7.112",
   updated: "2026-07-15",
   currentWork: {
     id: activeBook.id || "pistis-sophia",
@@ -88,26 +103,6 @@ function clampReaderPage(page, pageCount = data?.pageCount) {
   return window.GNOSTYK_READER_ENGINE.clampPage(page, pageCount);
 }
 
-function resolveReaderPage(page) {
-  return window.GNOSTYK_READER_ENGINE.resolvePageNumber(data, page);
-}
-
-function adjacentReaderPage(direction) {
-  return window.GNOSTYK_READER_ENGINE.adjacentAvailablePage(data, state.page, direction);
-}
-
-function updateReaderNavigationControls() {
-  const navigation = window.GNOSTYK_READER_ENGINE.navigationState(data, state.page);
-  [els.prev, els.focusPrev, els.mobilePrev].filter(Boolean).forEach(button => {
-    button.disabled = !navigation.canPrevious;
-    button.setAttribute("aria-disabled", String(!navigation.canPrevious));
-  });
-  [els.next, els.focusNext, els.mobileNext].filter(Boolean).forEach(button => {
-    button.disabled = !navigation.canNext;
-    button.setAttribute("aria-disabled", String(!navigation.canNext));
-  });
-}
-
 const bookUiInfo = window.GNOSTYK_APP_CONTENT?.bookUiInfo || {};
 
 function bookInfo(key) {
@@ -119,7 +114,6 @@ function bookInfo(key) {
 }
 
 
-const VALID_READER_MODES = window.GNOSTYK_READER_ENGINE.validReaderModes();
 function interlinearExperimentalEnabled() {
   try {
     return state.settings.interlinearExperimental === true;
@@ -127,13 +121,6 @@ function interlinearExperimentalEnabled() {
     return savedSettings?.interlinearExperimental === true;
   }
 }
-function supportedReaderModes() {
-  return window.GNOSTYK_READER_ENGINE.supportedReaderModes(activeBook, interlinearExperimentalEnabled());
-}
-function normalizeReaderMode(mode) {
-  return window.GNOSTYK_READER_ENGINE.normalizeReaderMode(mode, activeBook, interlinearExperimentalEnabled());
-}
-
 function readerRenderPlan() {
   if (isThomasBook && state.sidebarMode === "addenda") return "thomas-addenda";
   if (isPhilipBook && state.sidebarMode === "addenda") return "philip-addenda";
@@ -145,23 +132,27 @@ function readerRenderPlan() {
   });
 }
 
-const savedSettings = JSON.parse(appStorage.getItem("ps.settings") || "{}");
+const savedSettings = persistedState.interface.settings;
+if (!readerModeControllerFactory) throw new Error("Reader mode controller unavailable");
+let readerModeController;
 const state = {
-  view: startupWantsReader ? "reader" : (appStorage.getItem("ps.view") || "library"),
-  page: Number(startupParams.get("page") || appStorage.getItem(`gnostyk.lastPage.${activeBookId}`) || appStorage.getItem("ps.lastPage") || 1),
+  view: startupWantsReader ? "reader" : persistedState.interface.view,
+  page: Number(startupRoute.page || persistedBookState.page || 1),
   query: "",
   mobileChapterQuery: "",
   tab: "chapters",
   mobilePanel: "toc",
   sidebarMode: "chapters",
   changelogText: "",
-  readerMode: normalizeReaderMode(startupParams.get("mode") || appStorage.getItem("ps.readerMode") || "pl"),
-  citationFormat: appStorage.getItem("ps.citationFormat") || "simple",
+  readerMode: window.GNOSTYK_READER_ENGINE.normalizeReaderMode(
+    startupRoute.mode || persistedBookState.mode || "pl",
+    activeBook,
+    savedSettings.interlinearExperimental === true
+  ),
+  citationFormat: persistedState.interface.citationFormat,
   aboutOpen: false,
   settingsOpen: false,
-  sessionLanguage: ["pl", "en"].includes(appStorage.getItem("ps.interfaceLanguage"))
-    ? appStorage.getItem("ps.interfaceLanguage")
-    : null,
+  sessionLanguage: persistedState.interface.language,
   settings: {
     language: savedSettings.language || "auto",
     theme: savedSettings.theme || "dark",
@@ -178,14 +169,14 @@ const state = {
     interlinearShowType: savedSettings.interlinearShowType === true,
     dictionaryScope: savedSettings.dictionaryScope || "current"
   },
-  marks: JSON.parse(appStorage.getItem("ps.marks") || "[]"),
-  notes: JSON.parse(appStorage.getItem("ps.notes") || "{}"),
-  customGlosses: JSON.parse(appStorage.getItem("ps.copticGlosses") || "{}"),
+  marks: persistedBookState.bookmarks,
+  notes: persistedBookState.notes,
+  customGlosses: persistedState.userData.customGlosses,
   dictionaryOccurrenceOffsets: {},
   activeDictionaryToken: null
 };
 
-if (isPistisBook() && !startupParams.has("page") && state.page < PISTIS_TEXT_START_PAGE) {
+if (isPistisBook() && !startupRoute.page && state.page < PISTIS_TEXT_START_PAGE) {
   state.page = PISTIS_TEXT_START_PAGE;
 }
 
@@ -368,6 +359,19 @@ const els = {
   libraryUpdates: document.querySelector("#libraryUpdates"),
   offlineNotice: document.querySelector("#offlineNotice")
 };
+readerModeController = readerModeControllerFactory.create({
+  elements: els,
+  readerEngine: window.GNOSTYK_READER_ENGINE,
+  activeBook,
+  getState: () => state,
+  interlinearEnabled: interlinearExperimentalEnabled,
+  saveReadingState,
+  renderReader,
+  translate: t,
+  setText,
+  setHidden,
+  documentRef: document
+});
 
 function listen(element, eventName, handler) {
   if (element) element.addEventListener(eventName, handler);
@@ -387,117 +391,6 @@ function setChecked(element, checked) {
 
 function setHidden(element, hidden) {
   if (element) element.hidden = Boolean(hidden);
-}
-
-const NOTES_BACKUP_FILE = "gnostyk-notes-backup.json";
-const GLOSSARY_BACKUP_FILE = "gnostyk-interlinear-glossary.json";
-const BACKUP_DB_NAME = "gnostyk-notes-backup";
-const BACKUP_STORE_NAME = "handles";
-const BACKUP_HANDLE_KEY = "notesDirectory";
-let notesBackupTimer = null;
-let backupStatusKey = "backupStatusLocal";
-let glossaryStatusKey = "glossaryStatusEmpty";
-
-function saveCustomGlosses() {
-  appStorage.setItem("ps.copticGlosses", JSON.stringify(state.customGlosses));
-}
-
-function setGlossaryStatus(key) {
-  glossaryStatusKey = key;
-  const count = Object.keys(state.customGlosses || {}).length;
-  setText(els.glossaryStatus, t(key).replace("{count}", count));
-}
-
-function glossaryPayload() {
-  return {
-    type: "gnostyk-interlinear-glossary",
-    version: libraryMeta.version,
-    savedAt: new Date().toISOString(),
-    glosses: state.customGlosses
-  };
-}
-
-function applyGlossaryPayload(payload) {
-  if (!payload || payload.type !== "gnostyk-interlinear-glossary" || typeof payload.glosses !== "object") {
-    throw new Error("Invalid glossary");
-  }
-  state.customGlosses = Object.fromEntries(
-    Object.entries(payload.glosses)
-      .map(([token, gloss]) => [cleanCopticToken(token).toLowerCase(), String(gloss || "").trim()])
-      .filter(([token, gloss]) => token && gloss)
-  );
-  saveCustomGlosses();
-  renderGlossaryPanel();
-  renderReader();
-}
-
-function renderGlossaryPanel() {
-  const entries = Object.entries(state.customGlosses || {}).sort(([a], [b]) => a.localeCompare(b));
-  const statusKey = entries.length && glossaryStatusKey === "glossaryStatusEmpty" ? "customGlossCount" : glossaryStatusKey;
-  setGlossaryStatus(statusKey);
-  if (!els.customGlossaryList) return;
-  els.customGlossaryList.innerHTML = entries.length
-    ? entries.map(([token, gloss]) => `
-        <button class="custom-gloss-item" data-gloss-token="${escapeHtml(token)}" type="button">
-          <bdi>${escapeHtml(token)}</bdi>
-          <span>${escapeHtml(gloss)}</span>
-        </button>
-      `).join("")
-    : `<p>${escapeHtml(t("noCustomGlosses"))}</p>`;
-}
-
-function saveGlossFromForm() {
-  const token = cleanCopticToken(els.glossaryTokenInput?.value || "").toLowerCase();
-  const gloss = (els.glossaryGlossInput?.value || "").trim();
-  if (!token || !gloss) {
-    setGlossaryStatus("glossaryStatusError");
-    return;
-  }
-  state.customGlosses[token] = gloss;
-  saveCustomGlosses();
-  setValue(els.glossaryTokenInput, "");
-  setValue(els.glossaryGlossInput, "");
-  glossaryStatusKey = "glossaryStatusSaved";
-  renderGlossaryPanel();
-  renderReader();
-}
-
-function clearCustomGlossary() {
-  state.customGlosses = {};
-  saveCustomGlosses();
-  glossaryStatusKey = "glossaryStatusCleared";
-  renderGlossaryPanel();
-  renderReader();
-}
-
-function exportGlossary() {
-  const blob = new Blob([JSON.stringify(glossaryPayload(), null, 2)], { type: "application/json" });
-  const link = document.createElement("a");
-  const url = URL.createObjectURL(blob);
-  link.href = url;
-  link.download = GLOSSARY_BACKUP_FILE;
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-  URL.revokeObjectURL(url);
-  glossaryStatusKey = "glossaryStatusExported";
-  renderGlossaryPanel();
-}
-
-function importGlossaryFile(file) {
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = () => {
-    try {
-      applyGlossaryPayload(JSON.parse(reader.result));
-      glossaryStatusKey = "glossaryStatusImported";
-      renderGlossaryPanel();
-    } catch {
-      setGlossaryStatus("glossaryStatusError");
-    }
-  };
-  reader.onerror = () => setGlossaryStatus("glossaryStatusError");
-  reader.readAsText(file);
 }
 
 const { copticTransliterationMap = {}, copticGlosses = {}, copticPrefixGlosses = [], copticLookupPrefixes = [], copticLookupSuffixes = [] } = window.GNOSTYK_COPTIC_CONFIG || {};
@@ -528,167 +421,6 @@ function affixLabelForLookup(lookup) {
 function localizedPrefixGloss(gloss) {
   if (!gloss || typeof gloss !== "object") return gloss || "";
   return currentLanguage() === "en" ? (gloss.en || gloss.pl || "") : (gloss.pl || gloss.en || "");
-}
-
-function supportsFolderBackup() {
-  return Boolean(window.showDirectoryPicker && window.isSecureContext && window.indexedDB);
-}
-
-function openBackupDb() {
-  return new Promise((resolve, reject) => {
-    const request = indexedDB.open(BACKUP_DB_NAME, 1);
-    request.onupgradeneeded = () => request.result.createObjectStore(BACKUP_STORE_NAME);
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error);
-  });
-}
-
-async function getStoredDirectoryHandle() {
-  if (!supportsFolderBackup()) return null;
-  const db = await openBackupDb();
-  return new Promise((resolve, reject) => {
-    const request = db.transaction(BACKUP_STORE_NAME, "readonly").objectStore(BACKUP_STORE_NAME).get(BACKUP_HANDLE_KEY);
-    request.onsuccess = () => resolve(request.result || null);
-    request.onerror = () => reject(request.error);
-  });
-}
-
-async function storeDirectoryHandle(handle) {
-  const db = await openBackupDb();
-  return new Promise((resolve, reject) => {
-    const request = db.transaction(BACKUP_STORE_NAME, "readwrite").objectStore(BACKUP_STORE_NAME).put(handle, BACKUP_HANDLE_KEY);
-    request.onsuccess = () => resolve();
-    request.onerror = () => reject(request.error);
-  });
-}
-
-async function verifyDirectoryPermission(handle, mode = "readwrite") {
-  if (!handle) return false;
-  const options = { mode };
-  if ((await handle.queryPermission(options)) === "granted") return true;
-  return (await handle.requestPermission(options)) === "granted";
-}
-
-function notesBackupPayload() {
-  return {
-    type: "gnostyk-notes-backup",
-    version: libraryMeta.version,
-    savedAt: new Date().toISOString(),
-    notes: state.notes,
-    marks: state.marks,
-    lastPage: state.page,
-    settings: state.settings
-  };
-}
-
-function setBackupStatus(key) {
-  backupStatusKey = key;
-  setText(els.backupStatus, t(key));
-}
-
-function applyNotesBackup(payload) {
-  if (!payload || payload.type !== "gnostyk-notes-backup") throw new Error("Invalid backup");
-  state.notes = payload.notes && typeof payload.notes === "object" ? payload.notes : {};
-  state.marks = Array.isArray(payload.marks) ? payload.marks : state.marks;
-  if (payload.settings && typeof payload.settings === "object") {
-    state.settings = { ...state.settings, ...payload.settings };
-    if (event.target.id === "languageSetting") state.sessionLanguage = null;
-    saveSettings();
-    applySettings();
-    applyLanguage();
-  }
-  saveMarks();
-  appStorage.setItem("ps.notes", JSON.stringify(state.notes));
-  renderReader();
-  renderLists();
-}
-
-async function writeNotesBackupToDirectory(handle) {
-  if (!handle || !(await verifyDirectoryPermission(handle))) return false;
-  const fileHandle = await handle.getFileHandle(NOTES_BACKUP_FILE, { create: true });
-  const writable = await fileHandle.createWritable();
-  await writable.write(JSON.stringify(notesBackupPayload(), null, 2));
-  await writable.close();
-  setBackupStatus("backupStatusSaved");
-  setTimeout(() => setBackupStatus("backupStatusReady"), 1400);
-  return true;
-}
-
-function scheduleNotesBackup() {
-  window.clearTimeout(notesBackupTimer);
-  notesBackupTimer = window.setTimeout(async () => {
-    try {
-      const handle = await getStoredDirectoryHandle();
-      if (handle) await writeNotesBackupToDirectory(handle);
-    } catch {
-      setBackupStatus("backupStatusError");
-    }
-  }, 700);
-}
-
-async function chooseBackupFolder() {
-  if (!supportsFolderBackup()) {
-    setBackupStatus("backupStatusUnsupported");
-    return;
-  }
-  try {
-    const handle = await window.showDirectoryPicker({ mode: "readwrite" });
-    if (!(await verifyDirectoryPermission(handle))) return;
-    await storeDirectoryHandle(handle);
-    await writeNotesBackupToDirectory(handle);
-    setBackupStatus("backupStatusReady");
-  } catch (error) {
-    if (error?.name !== "AbortError") setBackupStatus("backupStatusError");
-  }
-}
-
-function exportNotesBackup() {
-  const blob = new Blob([JSON.stringify(notesBackupPayload(), null, 2)], { type: "application/json" });
-  const link = document.createElement("a");
-  const url = URL.createObjectURL(blob);
-  link.href = url;
-  link.download = NOTES_BACKUP_FILE;
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-  URL.revokeObjectURL(url);
-  setBackupStatus("backupStatusSaved");
-}
-
-function importNotesBackupFile(file) {
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = () => {
-    try {
-      applyNotesBackup(JSON.parse(reader.result));
-      setBackupStatus("backupStatusRestored");
-      scheduleNotesBackup();
-    } catch {
-      setBackupStatus("backupStatusError");
-    }
-  };
-  reader.onerror = () => setBackupStatus("backupStatusError");
-  reader.readAsText(file);
-}
-
-async function restoreNotesFromStoredBackup() {
-  if (Object.keys(state.notes || {}).length) {
-    setBackupStatus(supportsFolderBackup() ? "backupStatusLocal" : "backupStatusUnsupported");
-    return;
-  }
-  try {
-    const handle = await getStoredDirectoryHandle();
-    if (!handle || !(await verifyDirectoryPermission(handle, "read"))) {
-      setBackupStatus(supportsFolderBackup() ? "backupStatusLocal" : "backupStatusUnsupported");
-      return;
-    }
-    const fileHandle = await handle.getFileHandle(NOTES_BACKUP_FILE);
-    const file = await fileHandle.getFile();
-    applyNotesBackup(JSON.parse(await file.text()));
-    setBackupStatus("backupStatusRestored");
-  } catch {
-    setBackupStatus(supportsFolderBackup() ? "backupStatusLocal" : "backupStatusUnsupported");
-  }
 }
 
 function pageByNumber(page) {
@@ -1992,32 +1724,12 @@ function dictionaryResultHtml(item) {
   `;
 }
 
-function updateDictionarySearchClear() {
-  if (!els.dictionarySearchClear || !els.dictionarySearchInput) return;
-  els.dictionarySearchClear.hidden = !String(els.dictionarySearchInput.value || "").trim();
-}
-
 function clearDictionarySearch() {
-  if (!els.dictionarySearchInput) return;
-  els.dictionarySearchInput.value = "";
-  renderDictionarySearch();
-  els.dictionarySearchInput.focus();
+  dictionaryController.clearSearch();
 }
 
 function renderDictionarySearch() {
-  if (!els.dictionarySearchResults || !els.dictionarySearchInput) return;
-  const query = els.dictionarySearchInput.value || "";
-  updateDictionarySearchClear();
-  const rows = dictionarySearchRows(query);
-  if (String(query).trim().length < 2) {
-    setText(els.dictionarySearchMeta, t("dictionarySearchEmpty"));
-    els.dictionarySearchResults.innerHTML = "";
-    return;
-  }
-  setText(els.dictionarySearchMeta, t("dictionarySearchCount").replace("{count}", rows.length));
-  els.dictionarySearchResults.innerHTML = rows.length
-    ? rows.slice(0, 30).map(dictionaryResultHtml).join("")
-    : `<p class="dictionary-search-empty">${escapeHtml(t("dictionarySearchNoResults"))}</p>`;
+  dictionaryController.renderSearch();
 }
 
 function dictionaryFieldHtml(label, value, className = "") {
@@ -2030,17 +1742,7 @@ function dictionaryFieldHtml(label, value, className = "") {
   `;
 }
 
-function showInterlinearDictionaryCard(token) {
-  state.activeDictionaryToken = token;
-  const details = dictionaryDetailsForToken(token);
-  let popup = document.querySelector("#interlinearDictionaryPopup");
-  if (!popup) {
-    popup = document.createElement("div");
-    popup.id = "interlinearDictionaryPopup";
-    popup.className = "dictionary-popup";
-    popup.hidden = true;
-    document.body.appendChild(popup);
-  }
+function dictionaryCardHtml(details, token) {
   const fullPolish = details.polish && details.polish !== details.shortPolish ? details.polish : "";
   const fullEnglish = details.english && details.english !== details.shortEnglish ? details.english : "";
   const isEnglishMode = currentLanguage() === "en";
@@ -2053,7 +1755,7 @@ function showInterlinearDictionaryCard(token) {
     ? dictionaryMeaningsHtml(fullEnglish, details.shortEnglish)
     : dictionaryMeaningsHtml(fullPolish, details.shortPolish);
   const localizedFullEntry = isEnglishMode ? fullEnglish : fullPolish;
-  popup.innerHTML = `
+  return `
     <div class="dictionary-card" role="dialog" aria-modal="false" aria-label="${escapeHtml(t("dictionaryCardTitle"))}">
       <header>
         <div>
@@ -2077,19 +1779,18 @@ function showInterlinearDictionaryCard(token) {
       </div>
     </div>
   `;
-  popup.hidden = false;
+}
+
+function showInterlinearDictionaryCard(token) {
+  dictionaryController.showCard(token);
 }
 
 function hideInterlinearDictionaryCard() {
-  state.activeDictionaryToken = null;
-  const popup = document.querySelector("#interlinearDictionaryPopup");
-  if (popup) popup.hidden = true;
+  dictionaryController.hideCard();
 }
 
 function rerenderOpenDictionaryCard() {
-  const popup = document.querySelector("#interlinearDictionaryPopup");
-  if (!popup || popup.hidden || !state.activeDictionaryToken) return;
-  showInterlinearDictionaryCard(state.activeDictionaryToken);
+  dictionaryController.rerenderOpenCard();
 }
 
 function clearCopticOccurrenceHighlights() {
@@ -2283,33 +1984,6 @@ function citationForPage(page, chapter) {
   });
 }
 
-function formattedCitation(page, chapter) {
-  const library = `${localizedLibraryName()} v${libraryMeta.version}`;
-  if (activeBook?.type === "logion-reader") {
-    return window.GNOSTYK_CITATION_ENGINE.format({
-      kind: "logion",
-      locale: currentLanguage(),
-      format: state.citationFormat,
-      library,
-      title: logionBookTitle(),
-      unit: logionUnitLabel().toLowerCase(),
-      number: page?.page || chapter?.number || state.page,
-      bookId: activeBook?.id,
-      readerMode: state.readerMode
-    });
-  }
-  const refs = manuscriptRefsForPage(page);
-  return window.GNOSTYK_CITATION_ENGINE.format({
-    kind: "pistis",
-    locale: currentLanguage(),
-    format: state.citationFormat,
-    library,
-    pageNumber: page.page,
-    chapterPart: chapter ? `${t("chapter")} ${chapter.number}` : t("introMaterial"),
-    refs
-  });
-}
-
 function renderReferenceStrip(page, chapter) {
   if (activeBook?.type === "logion-reader") {
     const number = page?.page || chapter?.number || state.page;
@@ -2361,15 +2035,17 @@ function renderReferenceStrip(page, chapter) {
 
 function saveReadingState() {
   const bookId = activeBook?.id || "pistis-sophia";
-  appStorage.setItem("gnostyk.lastWork", bookId);
-  appStorage.setItem(`gnostyk.lastPage.${bookId}`, String(state.page));
-  appStorage.setItem("ps.lastPage", String(state.page));
-  appStorage.setItem("ps.readerMode", state.readerMode);
-  appStorage.setItem("ps.citationFormat", state.citationFormat);
+  stateStore.updateReader(bookId, {
+    page: state.page,
+    mode: state.readerMode,
+    activeBook: bookId,
+    lastWork: bookId
+  });
+  stateStore.updateInterface({ citationFormat: state.citationFormat });
 }
 
 function saveSettings() {
-  appStorage.setItem("ps.settings", JSON.stringify(state.settings));
+  stateStore.updateInterface({ settings: state.settings });
 }
 
 let settingsToastTimer = null;
@@ -2398,82 +2074,10 @@ function commitSettingsChange(options = {}) {
 }
 
 function applySettings() {
-  document.documentElement.lang = currentLanguage();
-  document.documentElement.dataset.theme = state.settings.theme;
-  document.documentElement.style.backgroundColor = state.settings.theme === "light" ? "#f8f5ee" : (state.settings.theme === "sepia" ? "#e8dcc5" : "#090806");
-  document.documentElement.style.colorScheme = state.settings.theme === "dark" ? "dark" : "light";
-  document.body.dataset.theme = state.settings.theme;
-  document.body.dataset.fontSize = state.settings.fontSize;
-  document.body.dataset.lineHeight = state.settings.lineHeight;
-  document.body.dataset.width = state.settings.width;
-  const textAlignment = ["left", "justify", "center"].includes(state.settings.textAlignment)
-    ? state.settings.textAlignment
-    : (state.settings.bookJustify === false ? "left" : "justify");
-  state.settings.textAlignment = textAlignment;
-  state.settings.bookJustify = textAlignment === "justify";
-  document.body.dataset.textAlign = textAlignment;
-  document.body.dataset.bookJustify = textAlignment === "justify" ? "true" : "false";
-  document.body.dataset.interlinearLayout = state.settings.interlinearLayout || "classic";
-  setValue(els.languageSetting, state.settings.language);
-  setValue(els.themeSetting, state.settings.theme);
-  setValue(els.fontSizeSetting, state.settings.fontSize);
-  setValue(els.lineHeightSetting, state.settings.lineHeight);
-  setValue(els.widthSetting, state.settings.width);
-  if (els.bookJustifySetting) els.bookJustifySetting.checked = textAlignment === "justify";
-  els.textAlignButtons?.forEach(button => {
-    const active = button.dataset.textAlign === textAlignment;
-    button.classList.toggle("is-active", active);
-    button.setAttribute("aria-pressed", active ? "true" : "false");
+  settingsController.apply(state.settings, els, {
+    document,
+    language: currentLanguage()
   });
-  const alignmentLabels = currentLanguage() === "pl"
-    ? { left: "Wyrównaj do lewej", justify: "Wyjustuj", center: "Wyśrodkuj" }
-    : { left: "Align left", justify: "Justify", center: "Center" };
-  els.textAlignControls?.setAttribute("aria-label", currentLanguage() === "pl" ? "Wyrównanie tekstu" : "Text alignment");
-  els.textAlignButtons?.forEach(button => {
-    const label = alignmentLabels[button.dataset.textAlign] || "";
-    button.setAttribute("aria-label", label);
-    button.setAttribute("title", label);
-  });
-  if (els.interlinearExperimentalSetting) els.interlinearExperimentalSetting.checked = state.settings.interlinearExperimental === true;
-  setValue(els.interlinearLayoutSetting, state.settings.interlinearLayout || "classic");
-  const interlinearEnabled = interlinearExperimentalEnabled();
-  [els.interlinearLayoutSetting, els.interlinearLemmaSetting, els.interlinearTypeSetting].filter(Boolean).forEach(control => {
-    control.disabled = !interlinearEnabled;
-  });
-  if (els.interlinearLemmaSetting) els.interlinearLemmaSetting.checked = state.settings.interlinearShowLemma !== false;
-  if (els.interlinearTypeSetting) els.interlinearTypeSetting.checked = state.settings.interlinearShowType === true;
-  setValue(els.dictionaryScopeSetting, state.settings.dictionaryScope || "current");
-}
-
-function setSelectLabels(select, labels) {
-  if (!select) return;
-  Object.entries(labels).forEach(([value, label]) => {
-    const option = select.querySelector(`option[value="${value}"]`);
-    if (option) option.textContent = label;
-  });
-}
-
-function setFieldLabel(select, label) {
-  const field = select?.closest("label");
-  if (field?.firstChild) field.firstChild.textContent = `${label}\n              `;
-}
-
-function localizedPlaceholder(key) {
-  const placeholders = {
-    search: {
-      pl: "światło, Sophia, mystery",
-      en: "light, Sophia, mystery"
-    },
-    chapterSearch: {
-      pl: "Sophia, światłość, misterium",
-      en: "Sophia, light, mystery"
-    },
-    fullSearch: {
-      pl: "Wpisz motyw lub słowo",
-      en: "Enter a theme or word"
-    }
-  };
-  return placeholders[key]?.[currentLanguage()] || "";
 }
 
 function setTextForAll(selector, key, value = null) {
@@ -2488,380 +2092,28 @@ function setHtmlForAll(selector, key, value = null) {
   });
 }
 
-function rawDetectedLanguage() {
-  const languages = navigator.languages?.length ? navigator.languages : [navigator.language || "pl"];
-  return languages.filter(Boolean).map(lang => String(lang)).join(", ") || "pl";
-}
-
-
-function localizeDataText() {
-  const lang = currentLanguage() === "en" ? "en" : "pl";
-  document.querySelectorAll("[data-i18n-pl][data-i18n-en]").forEach((item) => {
-    const value = lang === "en" ? item.dataset.i18nEn : item.dataset.i18nPl;
-    if (typeof value === "string") setText(item, value);
-  });
-  const thomasAbbreviation = document.querySelector("#thomasReadingRoomAbbreviation");
-  if (thomasAbbreviation) {
-    setText(thomasAbbreviation, lang === "en" ? "Gos. Thom." : "EwTm");
-    thomasAbbreviation.title = lang === "en" ? "Gospel of Thomas" : "Ewangelia Tomasza";
-  }
-}
-
-function localizeLibraryInfo() {
-  setTextForAll("#libraryInfoPanel .library-info-head span", "infoKicker");
-  setTextForAll("#libraryInfoPanel .library-info-head h3", "infoTitle");
-  setTextForAll("#libraryInfoPanel .library-info-head p", "infoLead");
-  setTextForAll("#libraryInfoPanel .library-prose h4", "infoHeading");
-  setHtmlForAll("#libraryInfoPanel .library-prose > p:nth-of-type(1)", "infoP1");
-  setHtmlForAll("#libraryInfoPanel .library-prose > p:nth-of-type(2)", "infoP2");
-  setHtmlForAll("#libraryInfoPanel .library-prose > p:nth-of-type(3)", "infoP3");
-  const labels = ["infoScopeLabel", "infoFormLabel", "infoApparatusLabel", "infoDataLabel", "infoModeLabel"];
-  const values = ["infoScopeValue", "infoFormValue", "infoApparatusValue", "infoDataValue", "infoModeValue"];
-  document.querySelectorAll("#libraryInfoPanel .library-info-strip span").forEach((item, index) => {
-    item.innerHTML = `<strong>${t(labels[index])}</strong>${t(values[index])}`;
-  });
-}
-
-function localizeContactInfo() {
-  setTextForAll("#libraryContactPanel .library-info-head span", "contactKicker");
-  setTextForAll("#libraryContactPanel .library-info-head h3", "contactTitle");
-  setTextForAll("#libraryContactPanel .library-info-head p", "contactLead");
-  setTextForAll("#libraryContactPanel .library-prose > p:nth-of-type(1)", "contactP1");
-  const emailParagraph = document.querySelector("#libraryContactPanel .library-prose > p:nth-of-type(2)");
-  if (emailParagraph) {
-    const link = emailParagraph.querySelector("a");
-    emailParagraph.replaceChildren();
-    const strong = document.createElement("strong");
-    strong.textContent = t("contactEmailLabel");
-    emailParagraph.append(strong, " ");
-    if (link) emailParagraph.append(link);
-  }
-  setTextForAll("#libraryContactPanel .library-prose > p:nth-of-type(3)", "contactP3");
-  els.libraryContactPanel?.setAttribute("aria-label", t("contact"));
-}
-
-function localizePrivacyInfo() {
-  setTextForAll("#libraryPrivacyPanel .library-info-head span", "privacyKicker");
-  setTextForAll("#libraryPrivacyPanel .library-info-head h3", "privacyTitle");
-  setTextForAll("#libraryPrivacyPanel .library-info-head p", "privacyLead");
-  ["privacyP1", "privacyP2", "privacyP3", "privacyP4", "privacyP5"].forEach((key, index) => {
-    setHtmlForAll(`#libraryPrivacyPanel .library-prose > p:nth-of-type(${index + 1})`, key);
-  });
-}
-
-function localizeChangesInfo() {
-  setTextForAll("#libraryChangesPanel .library-info-head span", "changesKicker");
-  setTextForAll("#libraryChangesPanel .library-info-head h3", "changesTitle");
-  setTextForAll("#libraryChangesPanel .library-info-head p", "changesLead");
-}
-
-function localizeDictionaryInfo() {
-  setText(document.querySelector("#dictionaryKicker"), t("dictionaryKicker"));
-  setText(document.querySelector("#dictionaryPanelTitle"), t("dictionaryPanelTitle"));
-  setText(document.querySelector("#dictionaryPanelLead"), t("dictionaryPanelLead"));
-  setText(document.querySelector("#dictionaryBrowserTitle"), t("dictionaryBrowserTitle"));
-  setText(document.querySelector("#dictionaryBrowserLead"), t("dictionaryBrowserLead"));
-  const dictionarySearchLabel = document.querySelector("#dictionarySearchLabel");
-  if (dictionarySearchLabel) {
-    const control = dictionarySearchLabel.querySelector(".dictionary-search-control");
-    dictionarySearchLabel.replaceChildren(document.createTextNode(t("dictionarySearchLabel")), control);
-  }
-  if (els.dictionarySearchInput) {
-    els.dictionarySearchInput.placeholder = t("dictionarySearchPlaceholder");
-  }
-  if (els.dictionarySearchClear) {
-    const clearLabel = t("dictionarySearchClear");
-    els.dictionarySearchClear.setAttribute("aria-label", clearLabel);
-    els.dictionarySearchClear.title = clearLabel;
-  }
-}
-
-function localizeToolsInfo() {
-  setTextForAll("#libraryToolsPanel .library-info-head span", "toolsKicker");
-  setTextForAll("#libraryToolsPanel .library-info-head h3", "toolsTitle");
-  setTextForAll("#libraryToolsPanel .library-info-head p", "toolsLead");
-}
-
-function bookLayersLabel() {
-  const modes = window.GNOSTYK_READER_ENGINE.supportedReaderModes(activeBook, true);
-  const labels = ["PL"];
-  if (modes.includes("source")) labels.push("EN");
-  if (modes.includes("coptic")) labels.push("COPT");
-  return labels.join("/");
-}
-
-function localizeBookInfo() {
-  setTextForAll(".reader-hero .eyebrow", null, bookInfo("eyebrow"));
-  setTextForAll(".reader-hero h2", null, activeBook?.title || data.title || "Pistis Sophia");
-  setTextForAll(".reader-hero .book-layer-label", null, bookLayersLabel());
-  setTextForAll(".reader-hero .hero-subtitle", null, bookInfo("subtitle"));
-  setTextForAll(".mobile-book-head div > span", null, activeBook?.title || data.title || "Pistis Sophia");
-  setTextForAll(".mobile-book-head strong", null, bookInfo("mobileMeta"));
-  setTextForAll(".library-card h2", null, activeBook?.title || data.title || "Pistis Sophia");
-  setTextForAll(".library-card p", null, bookInfo("sidebarDescription"));
-  setTextForAll("#aboutPanel h3:first-of-type", null, bookInfo("aboutTitle"));
-  setHtmlForAll("#aboutPanel > p:first-of-type", null, bookInfo("aboutLead"));
-  const standardAboutFields = [
-    ["aboutSourceLabel", "aboutSourceValue"],
-    ["aboutCopticLabel", "aboutCopticValue"],
-    ["aboutMethodLabel", "aboutMethodValue"],
-    ["aboutApparatusLabel", "aboutApparatusValue"],
-    ["aboutRightsLabel", "aboutRightsValue"]
-  ];
-  const philipAboutFields = [
-    ["aboutSourceLabel", "aboutSourceValue"],
-    ["aboutCopticLabel", "aboutCopticValue"],
-    ["aboutMethodLabel", "aboutMethodValue"],
-    ["aboutTerminologyLabel", "aboutTerminologyValue"]
-  ];
-  const pistisAboutFields = [
-    ["aboutSourceLabel", "aboutSourceValue"],
-    ["aboutComparisonLabel", "aboutComparisonValue"],
-    ["aboutProcessLabel", "aboutProcessValue"],
-    ["aboutCopticLabel", "aboutCopticValue"],
-    ["aboutMethodLabel", "aboutMethodValue"],
-    ["aboutTerminologyLabel", "aboutTerminologyValue"],
-    ["aboutApparatusLabel", "aboutApparatusValue"],
-    ["aboutRightsLabel", "aboutRightsValue"]
-  ];
-  const aboutFields = activeBook?.id === "pistis-sophia"
-    ? pistisAboutFields
-    : (activeBook?.id === "gospel-of-philip" ? philipAboutFields : standardAboutFields);
-  document.querySelectorAll("#aboutPanel dl div").forEach((item, index) => {
-    const field = aboutFields[index];
-    item.hidden = !field;
-    if (!field) {
-      setText(item.querySelector("dt"), "");
-      setText(item.querySelector("dd"), "");
-      return;
-    }
-    setText(item.querySelector("dt"), bookInfo(field[0]));
-    item.querySelector("dd").innerHTML = bookInfo(field[1]);
-  });
-  setTextForAll("#aboutPanel h3:nth-of-type(2)", "citeTitle");
-  setHtmlForAll("#aboutPanel > p:nth-of-type(2)", null, bookInfo("citeSimple").replace("{version}", libraryMeta.version));
-  setHtmlForAll("#aboutPanel > p:nth-of-type(3)", null, bookInfo("citeScholarly"));
-  setTextForAll(".legal-footer strong", null, bookInfo("legalTitle"));
-  setHtmlForAll(".legal-footer p:nth-of-type(1)", null, bookInfo("legalP1"));
-  setHtmlForAll(".legal-footer p:nth-of-type(2)", null, bookInfo("legalP2"));
-  setHtmlForAll(".legal-footer p:nth-of-type(3)", null, bookInfo("legalP3"));
-}
-
-
-function localizeSupportInfo() {
-  setTextForAll("#librarySupportPanel .library-info-head span", "supportKicker");
-  setTextForAll("#librarySupportPanel .library-info-head h3", "supportTitle");
-  setTextForAll("#librarySupportPanel .library-info-head p", "supportLead");
-  setTextForAll("#librarySupportPanel .support-prose > p:nth-of-type(1)", "supportP1");
-  setTextForAll("#librarySupportPanel .support-prose > p:nth-of-type(2)", "supportP2");
-  setTextForAll("#librarySupportPanel .support-help-box strong", "supportHelpTitle");
-  const items = t("supportHelpItems") || [];
-  document.querySelectorAll("#librarySupportPanel .support-help-box li").forEach((item, index) => {
-    setText(item, items[index] || "");
-  });
-  setTextForAll("#supportPaypalButton span:last-child", "supportPaypal");
-  const supportLabel = t("support");
-  els.librarySupportPanel?.setAttribute("aria-label", supportLabel);
-  els.supportPaypalButton?.setAttribute("aria-label", t("supportPaypal"));
-}
-
 function localizeStaticText() {
-  localizeDataText();
-  [
-    [".brand p", "librarySubtitle"],
-    ["#backToLibraryButton", "backLibrary"],
-    [".search span", "search"],
-    ['[data-tab="chapters"]', "chapters"],
-    ['[data-tab="themes"]', "themes"],
-    ['[data-tab="marks"]', "bookmarks"],
-    ['[data-tab="addenda"]', "addendaSection"],
-    [".library-home-copy h2", "libraryTitle"],
-    [".library-home-copy > p:not(.eyebrow)", "libraryLead"],
-    ["#libraryHomeToggle", "home"],
-    ["#libraryBooksToggle", "books"],
-    ["#libraryInfoToggle", "info"],
-    ["#libraryContactToggle", "contact"],
-    ["#libraryPrivacyToggle", "privacy"],
-    ["#libraryChangesToggle", "changes"],
-    ["#libraryHelpToggle", "help"],
-    ["#libraryDictionaryToggle", "dictionary"],
-    ["#libraryToolsToggle", "tools"],
-    ["#librarySettingsToggle", "settings"],
-    ["#librarySupportToggle span:last-child", "support"],
-    [".library-card .eyebrow", "currentWorkKicker"],
-    [".library-card p", "workSidebarDescription"],
-    ["#openWorkButton", "read"],
-    [".work-tile.is-available span", "workStatus"],
-    [".work-tile.is-available p", "workDescription"],
-    [".work-tile.is-planned span", "planned"],
-    [".work-tile.is-planned h3", "nextTexts"],
-    [".work-tile.is-planned p", "nextTextsNote"],
-    ["#thomasDetailsToggle", "details"],
-    ["#thomasDetailsPanel header span", "planned"],
-    ["#thomasDetailsPanel header h3", "nextTexts"],
-    ["#thomasDetailsPanel header p", "thomasDetailsLead"],
-    ["#thomasDetailsPanel .planned-work-grid div:nth-child(1) strong", "thomasStatusLabel"],
-    ["#thomasDetailsPanel .planned-work-grid div:nth-child(1) span", "thomasStatusValue"],
-    ["#thomasDetailsPanel .planned-work-grid div:nth-child(2) strong", "thomasSourceLabel"],
-    ["#thomasDetailsPanel .planned-work-grid div:nth-child(2) span", "thomasSourceValue"],
-    ["#thomasDetailsPanel .planned-work-grid div:nth-child(3) strong", "thomasFormLabel"],
-    ["#thomasDetailsPanel .planned-work-grid div:nth-child(3) span", "thomasFormValue"],
-    ["#thomasDetailsPanel .planned-work-grid div:nth-child(4) strong", "thomasNextLabel"],
-    ["#thomasDetailsPanel .planned-work-grid div:nth-child(4) span", "thomasNextValue"],
-    ["#settingsPanel .library-info-head span", "settingsKicker"],
-    ["#settingsPanel .library-info-head h3", "settingsTitle"],
-    ["#settingsPanel .library-info-head p", "settingsLead"],
-    [".backup-settings strong", "backupTitle"],
-    [".glossary-settings strong", "glossaryTitle"],
-    ["#chooseBackupFolder", "chooseBackupFolder"],
-    ["#exportNotesButton", "exportNotes"],
-    ["#importNotesButton", "importNotes"],
-    ["#saveGlossButton", "saveGloss"],
-    ["#clearGlossButton", "clearGlossary"],
-    ["#exportGlossaryButton", "exportGlossary"],
-    ["#importGlossaryButton", "importGlossary"],
-    ["#continueButton", "continue"],
-    [".page-jump span", "page"],
-    ["#polishMode", "polishText"],
-    ["#sourceMode", "source"],
-    ["#copticMode", "coptic"],
-    ["#interlinearMode", "interlinear"],
-    ["#copyButton", "copyFragment"],
-    ["#addendaSidebarToggle", "showAddenda"],
-    ["#aboutToggle", "aboutTranslation"],
-    ["#bookmarkButton", "bookmarks"],
-    [".reader-focus-toggle span", "focusMode"],
-    [".notes h3", "notes"],
-    ["#clearNote", "clear"],
-    ["#saveStatus", "localSave"],
-    ["#offlineNotice", "offline"],
-    ["#mobileBackToLibraryButton", "backLibrary"],
-    ["#mobileCopyButton", "copyQuote"],
-    ["#mobileAboutButton", "aboutTranslation"],
-    ["#mobileSettingsButton", "settings"],
-    ["#mobileFocusButton", "focusMode"],
-    ["#mobileClose", "close"],
-    ["#mobilePolishMode", "polishText"],
-    ["#mobileSourceMode", "source"],
-    ["#mobileCopticMode", "coptic"],
-    ["#mobileInterlinearMode", "interlinear"],
-    ['[data-mobile-panel="toc"]', "mobileToc"],
-    ['[data-mobile-panel="search"]', "mobileSearch"],
-    ['[data-mobile-panel="marks"]', "bookmarks"],
-    ['[data-mobile-panel="more"]', "mobileMore"],
-    ["#focusExit", "exitFocus"],
-    [".focus-page-field span", "page"],
-    ["#footerInfoButton", "info"],
-    ["#footerContactButton", "contact"],
-    ["#footerPrivacyButton", "privacy"],
-    ["#footerChangesButton", "changes"],
-    ["#footerSupportButton span:last-child", "support"],
-    [".site-footer.library-only > div:first-child > strong", "libraryTitle"]
-  ].forEach(([selector, key]) => setTextForAll(selector, key));
-  setTextForAll(".site-footer.library-only > div:first-child p:not(.site-copyright)", "footerLead");
-  localizeLibraryInfo();
-  localizeContactInfo();
-  localizePrivacyInfo();
-  localizeChangesInfo();
-  localizeDictionaryInfo();
-  localizeToolsInfo();
-  localizeSupportInfo();
-  localizeBookInfo();
-  els.thomasDetailsPanel?.setAttribute("aria-label", t("thomasDetailsAria"));
+  localizationController.localizeGlobalChrome();
+  localizationController.localizeReaderChrome();
+  localizationController.localizeInfoPanels();
+  localizationController.localizeBookInfo();
 }
-
-function localizeMobileLabels() {
-  document.querySelectorAll(".mobile-panel label.mobile-search span").forEach((item, index) => {
-    setText(item, index === 0 ? t("searchChapters") : t("searchAll"));
-  });
-  document.querySelectorAll(".mobile-field > span").forEach((item, index) => {
-    setText(item, index === 0 ? t("textMode") : t("citationFormat"));
-  });
-}
-
-function localizeMetaBlocks() {
-  document.querySelectorAll(".work-meta article").forEach((item, index) => {
-    const labels = ["status", "sourceBase", "pagination", "rights"];
-    const values = [bookInfo("status"), bookInfo("sourceShort"), bookInfo("pagination"), bookInfo("rightsShort")];
-    setText(item.querySelector("span"), t(labels[index]));
-    setText(item.querySelector("strong"), values[index]);
-  });
-  document.querySelectorAll(".hero-stats span").forEach((item, index) => {
-    const strong = item.querySelector("strong")?.outerHTML || "";
-    if (index === 0) item.innerHTML = `${strong} ${Number(data.pageCount) === 1 ? bookInfo("statUnitSingular") : bookInfo("statUnitPlural")}`;
-    if (index === 1) item.innerHTML = `${strong} ${bookInfo("structureLabel")}`;
-    if (index === 2) item.innerHTML = `${strong} ${t("libraryVersionLabel")}`;
-  });
-}
-
 
 function localizePlaceholders() {
-  if (els.search) els.search.placeholder = localizedPlaceholder("search");
-  if (els.mobileChapterSearch) els.mobileChapterSearch.placeholder = localizedPlaceholder("chapterSearch");
-  if (els.mobileSearch) els.mobileSearch.placeholder = localizedPlaceholder("fullSearch");
-  if (els.notes) els.notes.placeholder = t("notesPlaceholder");
-}
-
-function localizeModeControls() {
-  setText(document.querySelector('[data-focus-mode="pl"]'), t("polishText"));
-  setText(document.querySelector('[data-focus-mode="source"]'), t("source"));
-  setText(document.querySelector('[data-focus-mode="coptic"]'), t("coptic"));
-  setText(document.querySelector('[data-focus-mode="interlinear"]'), t("interlinear"));
-  const isLogionReader = activeBook?.type === "logion-reader";
-  const citationUnitLabel = isPhilipBook
-    ? (currentLanguage() === "pl" ? "Sekcja" : "Section")
-    : "Logion";
-  const citationSourceLabel = currentLanguage() === "pl" ? "Źródła" : "Sources";
-  setSelectLabels(els.citationFormat, {
-    simple: t("simpleCitation"),
-    scholarly: t("scholarlyCitation"),
-    mead: isLogionReader ? citationUnitLabel : "Mead",
-    schwpet: isLogionReader ? citationSourceLabel : "Schw.-Pet."
-  });
-  setText(document.querySelector('[data-mobile-citation="simple"]'), t("simpleCitation"));
-  setText(document.querySelector('[data-mobile-citation="scholarly"]'), t("scholarlyCitation"));
-  setText(document.querySelector('[data-mobile-citation="mead"]'), isLogionReader ? citationUnitLabel : "Mead");
-  setText(document.querySelector('[data-mobile-citation="schwpet"]'), isLogionReader ? citationSourceLabel : "Schw.-Pet.");
+  localizationController.localizePlaceholders();
 }
 
 function localizeSettingsControls() {
-  setFieldLabel(els.languageSetting, t("language"));
-  setFieldLabel(els.themeSetting, t("theme"));
-  setFieldLabel(els.fontSizeSetting, t("fontSize"));
-  setFieldLabel(els.lineHeightSetting, t("lineHeight"));
-  setFieldLabel(els.widthSetting, t("columnWidth"));
-  setFieldLabel(els.interlinearLayoutSetting, currentLanguage() === "pl" ? "Tryb interlinii" : "Interlinear mode");
-  setFieldLabel(els.dictionaryScopeSetting, currentLanguage() === "pl" ? "Wystąpienia w słowniku" : "Dictionary occurrences");
-  const lemmaLabel = els.interlinearLemmaSetting?.closest("label")?.querySelector("span");
-  const typeLabel = els.interlinearTypeSetting?.closest("label")?.querySelector("span");
-  setText(lemmaLabel, currentLanguage() === "pl" ? "Pokazuj lemat" : "Show lemma");
-  setText(typeLabel, currentLanguage() === "pl" ? "Pokazuj typ gramatyczny" : "Show grammatical type");
-  setFieldLabel(els.glossaryTokenInput, t("glossaryToken"));
-  setFieldLabel(els.glossaryGlossInput, t("glossaryGloss"));
-  setSelectLabels(els.languageSetting, { auto: t("auto"), pl: t("polish"), en: t("english") });
-  setSelectLabels(els.themeSetting, { sepia: t("sepia"), light: t("light"), dark: t("dark") });
-  setSelectLabels(els.fontSizeSetting, { small: t("small"), medium: t("medium"), large: t("large") });
-  setSelectLabels(els.lineHeightSetting, { compact: t("compact"), normal: t("normal"), wide: t("wide") });
-  setSelectLabels(els.widthSetting, { standard: t("standard"), narrow: t("narrow"), wide: t("wide") });
-  setSelectLabels(els.interlinearLayoutSetting, { compact: currentLanguage() === "pl" ? "Kompaktowa" : "Compact", classic: currentLanguage() === "pl" ? "Klasyczna" : "Classic", grammatical: currentLanguage() === "pl" ? "Gramatyczna" : "Grammatical", expanded: currentLanguage() === "pl" ? "Rozszerzona" : "Expanded" });
-  setSelectLabels(els.dictionaryScopeSetting, { current: currentLanguage() === "pl" ? "Tylko aktywna księga" : "Active book only", library: currentLanguage() === "pl" ? "Cała biblioteka" : "Whole library" });
-  setText(els.languageAutoHint, t("autoLanguageHint").replace("{language}", rawDetectedLanguage()));
-  setBackupStatus(backupStatusKey);
-  renderGlossaryPanel();
-  renderDictionarySearch();
+  localizationController.localizeSettings();
 }
 
 function applyLanguage() {
   document.documentElement.lang = currentLanguage();
   localizeStaticText();
-  localizeMobileLabels();
-  localizeMetaBlocks();
+  localizationController.localizeDynamicReader();
   localizePlaceholders();
-  localizeModeControls();
   localizeSettingsControls();
-  syncLanguageSwitches();
-  if (state.changelogText) renderLibraryUpdatesFromChangelog(state.changelogText);
-  else localizeRenderedLibraryUpdates();
+  changelogController.refreshLanguage();
   renderPanelState();
   rerenderOpenDictionaryCard();
 }
@@ -2878,7 +2130,7 @@ function syncLanguageSwitches() {
 function setInterfaceLanguage(language) {
   if (!["pl", "en"].includes(language)) return;
   state.sessionLanguage = language;
-  appStorage.setItem("ps.interfaceLanguage", language);
+  stateStore.updateInterface({ language });
   applySettings();
   applyLanguage();
   renderReader();
@@ -2891,105 +2143,20 @@ function updateOfflineNotice() {
   if (els.offlineNotice) els.offlineNotice.hidden = !offline;
 }
 
-function setLibraryVersion(version) {
-  libraryMeta.version = version;
-  setText(els.libraryVersion, version);
-  setText(els.libraryVersionFooter, version);
-  setText(els.libraryVersionFooterHome, version);
-  document.querySelectorAll(".inline-library-version").forEach(item => setText(item, version));
-}
-
-const FALLBACK_CHANGELOG = window.GNOSTYK_FALLBACK_CHANGELOG || "# Changelog\n";
-
-const { compareVersionsDesc, parseChangelogGroups } = window.GNOSTYK_CHANGELOG_TOOLS;
-
-function localizedChangelogPoint(point) {
-  return String(point || "");
-}
-
-function changelogPointsForGroup(group, wantedLocale) {
-  const directPoints = group.points[wantedLocale] || [];
-  const allPoints = group.points.all || [];
-  const fallbackLocale = wantedLocale === "en" ? "pl" : "en";
-  const fallbackPoints = group.points[fallbackLocale] || [];
-  const points = directPoints.length ? directPoints : (allPoints.length ? allPoints : fallbackPoints);
-  if (!points.length && group.title) return [group.title];
-  return points;
-}
-
-function renderHomeRecentUpdates(groups) {
-  if (!els.homeRecentUpdates) return;
-  const wantedLocale = currentLanguage() === "en" ? "en" : "pl";
-  const items = [];
-  for (const group of groups) {
-    const points = changelogPointsForGroup(group, wantedLocale);
-    if (!points.length) continue;
-    items.push({ version: group.version, point: points[0] });
-    if (items.length >= 3) break;
-  }
-  if (!items.length) return;
-  els.homeRecentUpdates.innerHTML = items.map(item => `
-    <li>
-      <strong>${escapeHtml(item.version)}</strong>
-      <span>${escapeHtml(localizedChangelogPoint(item.point))}</span>
-    </li>
-  `).join("");
-}
-
-function localizeRenderedLibraryUpdates() {
-  if (!els.libraryUpdates) return;
-  els.libraryUpdates.querySelectorAll("[data-localize]").forEach(item => {
-    const key = item.dataset.localize;
-    if (key) setText(item, t(key));
-  });
-}
-
-function renderLibraryUpdatesFromChangelog(text) {
-  const wantedLocale = currentLanguage() === "en" ? "en" : "pl";
-  const groups = parseChangelogGroups(text);
-  renderHomeRecentUpdates(groups);
-  if (!els.libraryUpdates) {
-    localizeRenderedLibraryUpdates();
-    return;
-  }
-
-  const renderedGroups = [];
-  for (const group of groups) {
-    const points = changelogPointsForGroup(group, wantedLocale);
-    if (!points.length) continue;
-    renderedGroups.push({ version: group.version, points });
-    if (renderedGroups.length >= 25) break;
-  }
-
-  const rendered = renderedGroups.map(group => `
-      <li class="library-update-group">
-        <strong>${escapeHtml(group.version)}</strong>
-        <ul>
-          ${group.points.map(point => `<li>${escapeHtml(localizedChangelogPoint(point))}</li>`).join("")}
-        </ul>
-      </li>
-    `);
-  if (rendered.length) els.libraryUpdates.innerHTML = rendered.join("");
-  localizeRenderedLibraryUpdates();
-}
-
-async function loadLibraryVersion() {
-  setLibraryVersion(libraryMeta.version);
-  if (location.protocol === "file:") {
-    state.changelogText = FALLBACK_CHANGELOG;
-    renderLibraryUpdatesFromChangelog(FALLBACK_CHANGELOG);
-    return;
-  }
-  try {
-    const response = await fetch("./PUBLIC_CHANGELOG.md", { cache: "no-store" });
-    if (!response.ok) return;
-    const changelogText = await response.text();
-    state.changelogText = changelogText;
-    renderLibraryUpdatesFromChangelog(changelogText);
-  } catch {
-    setLibraryVersion(libraryMeta.version);
-  }
-}
+const changelogController = changelogControllerFactory.create({
+  elements: els,
+  libraryMeta,
+  state,
+  currentLanguage,
+  translate: t,
+  setText,
+  escapeHtml,
+  parseChangelogGroups: window.GNOSTYK_CHANGELOG_TOOLS.parseChangelogGroups,
+  fallbackChangelog: window.GNOSTYK_FALLBACK_CHANGELOG || "# Changelog\n",
+  documentRef: document,
+  locationRef: location,
+  fetchRef: (...args) => fetch(...args)
+});
 
 function setPanelVisibility(panel, open) {
   if (!panel) return;
@@ -3062,12 +2229,11 @@ function renderPolishGuide(page, chapter) {
 }
 
 function saveMarks() {
-  appStorage.setItem("ps.marks", JSON.stringify(state.marks));
+  notesController.saveMarks();
 }
 
 function saveNotes() {
-  appStorage.setItem("ps.notes", JSON.stringify(state.notes));
-  scheduleNotesBackup();
+  notesController.saveNotes();
 }
 
 function isMobileLayout() {
@@ -3077,63 +2243,48 @@ function isMobileLayout() {
 function setAppView(view) {
   state.view = view;
   document.body.dataset.view = view;
-  appStorage.setItem("ps.view", view);
+  stateStore.updateInterface({ view });
 }
 
+const libraryController = libraryControllerFactory.create({
+  elements: els,
+  state,
+  stateStore,
+  navigation,
+  activeBookId,
+  defaultStartPageForBook,
+  setAppView,
+  closeReaderPanels,
+  closeMobileSheet,
+  goToPage,
+  updateVisitCounter,
+  documentRef: document,
+  windowRef: window
+});
+
+const readerController = readerControllerFactory.create({
+  elements: els,
+  state,
+  data,
+  readerEngine: window.GNOSTYK_READER_ENGINE,
+  activeBookId: activeBook?.id || activeBookId,
+  pistisTextStartPage: PISTIS_TEXT_START_PAGE,
+  isPistisBook,
+  isMobileLayout,
+  setAppView,
+  closeReaderPanels,
+  saveReadingState,
+  renderReader,
+  renderLists,
+  setTab,
+  scrollToReaderText,
+  requestFrame: requestAnimationFrame,
+  listen,
+  continuedPage: () => stateStore.bookState(activeBookId).page
+});
+
 function setLibrarySection(section) {
-  const isHome = section === "home" || !section;
-  const isBooks = section === "books";
-  const isReadingRoom = section === "reading-room";
-  const isInfo = section === "info";
-  const isContact = section === "contact";
-  const isPrivacy = section === "privacy";
-  const isChanges = section === "changes";
-  const isHelp = section === "help";
-  const isDictionary = section === "dictionary";
-  const isTools = section === "tools";
-  const isSettings = section === "settings";
-  const isSupport = section === "support";
-  if (els.libraryHomePanel) els.libraryHomePanel.hidden = !isHome;
-  if (els.libraryReadingRoomPanel) els.libraryReadingRoomPanel.hidden = !isReadingRoom;
-  if (els.libraryBooksPanel) els.libraryBooksPanel.hidden = !isBooks;
-  if (els.libraryInfoPanel) els.libraryInfoPanel.hidden = !isInfo;
-  if (els.libraryContactPanel) els.libraryContactPanel.hidden = !isContact;
-  if (els.libraryPrivacyPanel) els.libraryPrivacyPanel.hidden = !isPrivacy;
-  if (els.libraryChangesPanel) els.libraryChangesPanel.hidden = !isChanges;
-  if (els.libraryHelpPanel) els.libraryHelpPanel.hidden = !isHelp;
-  if (els.libraryDictionaryPanel) els.libraryDictionaryPanel.hidden = !isDictionary;
-  if (els.libraryToolsPanel) els.libraryToolsPanel.hidden = !isTools;
-  if (els.settingsPanel) els.settingsPanel.hidden = !isSettings;
-  if (els.librarySupportPanel) els.librarySupportPanel.hidden = !isSupport;
-  state.settingsOpen = isSettings;
-  els.libraryHomeToggle?.classList.toggle("is-active", isHome);
-  els.libraryReadingRoomToggle?.classList.toggle("is-active", isReadingRoom);
-  els.libraryBooksToggle?.classList.toggle("is-active", isBooks);
-  els.libraryInfoToggle?.classList.toggle("is-active", isInfo);
-  els.libraryContactToggle?.classList.toggle("is-active", isContact);
-  els.libraryPrivacyToggle?.classList.toggle("is-active", isPrivacy);
-  els.libraryChangesToggle?.classList.toggle("is-active", isChanges);
-  els.libraryHelpToggle?.classList.toggle("is-active", isHelp);
-  els.libraryDictionaryToggle?.classList.toggle("is-active", isDictionary);
-  els.libraryToolsToggle?.classList.toggle("is-active", isTools);
-  els.librarySettingsToggle?.classList.toggle("is-active", isSettings);
-  els.librarySupportToggle?.classList.toggle("is-active", isSupport);
-  els.libraryHomeToggle?.setAttribute("aria-expanded", String(isHome));
-  els.libraryReadingRoomToggle?.setAttribute("aria-expanded", String(isReadingRoom));
-  els.libraryBooksToggle?.setAttribute("aria-expanded", String(isBooks));
-  els.libraryInfoToggle?.setAttribute("aria-expanded", String(isInfo));
-  els.libraryContactToggle?.setAttribute("aria-expanded", String(isContact));
-  els.libraryPrivacyToggle?.setAttribute("aria-expanded", String(isPrivacy));
-  els.libraryChangesToggle?.setAttribute("aria-expanded", String(isChanges));
-  els.libraryHelpToggle?.setAttribute("aria-expanded", String(isHelp));
-  els.libraryDictionaryToggle?.setAttribute("aria-expanded", String(isDictionary));
-  els.libraryToolsToggle?.setAttribute("aria-expanded", String(isTools));
-  els.librarySettingsToggle?.setAttribute("aria-expanded", String(isSettings));
-  els.librarySupportToggle?.setAttribute("aria-expanded", String(isSupport));
-  const target = isHome ? els.libraryHomePanel : isReadingRoom ? els.libraryReadingRoomPanel : isInfo ? els.libraryInfoPanel : isContact ? els.libraryContactPanel : isPrivacy ? els.libraryPrivacyPanel : isChanges ? els.libraryChangesPanel : isHelp ? els.libraryHelpPanel : isDictionary ? els.libraryDictionaryPanel : isTools ? els.libraryToolsPanel : isSettings ? els.settingsPanel : isSupport ? els.librarySupportPanel : els.libraryBooksPanel;
-  if (state.view !== "reader") {
-    requestAnimationFrame(() => target?.scrollIntoView({ behavior: "smooth", block: "nearest" }));
-  }
+  return libraryController.setSection(section);
 }
 
 function toggleThomasDetails(forceOpen) {
@@ -3173,6 +2324,13 @@ function scrollToReaderText() {
   });
 }
 
+function scrollToAboutText() {
+  els.aboutPanel?.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
+
 function keepActiveSidebarItemVisible(pageNumber) {
   const selector = state.sidebarMode === "addenda"
     ? `[data-addenda-page="${pageNumber}"]`
@@ -3202,92 +2360,53 @@ function navigateFromAddendaSidebar(pageNumber) {
   });
 }
 
-function navigateToTranslationComparisonArticle() {
-  state.sidebarMode = "addenda";
-  state.tab = "chapters";
-  state.page = 1;
-  saveReadingState();
-  renderReader();
-  renderLists();
-  setTab(state.tab);
-  requestAnimationFrame(() => {
-    document.querySelector("#addenda-translation-comparison")?.scrollIntoView({ behavior: "smooth", block: "start" });
-  });
-}
+const articlesControllerFactory = window.GNOSTYK_ARTICLES_CONTROLLER;
+if (!articlesControllerFactory) throw new Error("Articles controller unavailable");
+const articlesController = articlesControllerFactory.create({
+  state,
+  navigation,
+  activeBookId,
+  setAppView,
+  closeReaderPanels,
+  closeMobileSheet,
+  saveReadingState,
+  renderReader,
+  renderLists,
+  setTab,
+  requestFrame: requestAnimationFrame,
+  documentRef: document,
+  windowRef: window
+});
 
-function navigateToThomasTranslationArticle() {
-  state.sidebarMode = "addenda";
-  state.tab = "chapters";
-  state.page = 1;
-  saveReadingState();
-  renderReader();
-  renderLists();
-  setTab(state.tab);
-  requestAnimationFrame(() => {
-    document.querySelector("#addenda-thomas-translation")?.scrollIntoView({ behavior: "smooth", block: "start" });
-  });
-}
+if (!glossaryControllerFactory) throw new Error("Glossary controller unavailable");
+const glossaryController = glossaryControllerFactory.create({
+  state,
+  elements: els,
+  stateStore,
+  libraryVersion: libraryMeta.version,
+  translate: t,
+  cleanToken: cleanCopticToken,
+  escapeHtml,
+  setText,
+  setValue,
+  renderReader,
+  windowRef: window,
+  documentRef: document
+});
 
-function navigateToPhilipTranslationArticle() {
-  state.sidebarMode = "addenda";
-  state.tab = "chapters";
-  state.page = 1;
-  saveReadingState();
-  renderReader();
-  renderLists();
-  setTab(state.tab);
-  requestAnimationFrame(() => {
-    document.querySelector("#addenda-philip-translation")?.scrollIntoView({ behavior: "smooth", block: "start" });
-  });
-}
-
-function openTranslationComparisonArticle() {
-  if (!isPistisBook()) {
-    const targetUrl = new URL(window.location.href);
-    targetUrl.searchParams.set("book", "pistis-sophia");
-    targetUrl.searchParams.set("view", "reader");
-    targetUrl.searchParams.set("page", "1");
-    targetUrl.searchParams.set("article", "translation-comparison");
-    window.location.href = targetUrl.toString();
-    return;
-  }
-  setAppView("reader");
-  closeReaderPanels();
-  closeMobileSheet();
-  navigateToTranslationComparisonArticle();
-}
-
-function openThomasTranslationArticle() {
-  if (!isThomasBook) {
-    const targetUrl = new URL(window.location.href);
-    targetUrl.searchParams.set("book", "gospel-of-thomas");
-    targetUrl.searchParams.set("view", "reader");
-    targetUrl.searchParams.set("page", "1");
-    targetUrl.searchParams.set("article", "thomas-translation");
-    window.location.href = targetUrl.toString();
-    return;
-  }
-  setAppView("reader");
-  closeReaderPanels();
-  closeMobileSheet();
-  navigateToThomasTranslationArticle();
-}
-
-function openPhilipTranslationArticle() {
-  if (!isPhilipBook) {
-    const targetUrl = new URL(window.location.href);
-    targetUrl.searchParams.set("book", "gospel-of-philip");
-    targetUrl.searchParams.set("view", "reader");
-    targetUrl.searchParams.set("page", "1");
-    targetUrl.searchParams.set("article", "philip-translation");
-    window.location.href = targetUrl.toString();
-    return;
-  }
-  setAppView("reader");
-  closeReaderPanels();
-  closeMobileSheet();
-  navigateToPhilipTranslationArticle();
-}
+if (!dictionaryControllerFactory) throw new Error("Dictionary controller unavailable");
+const dictionaryController = dictionaryControllerFactory.create({
+  state,
+  elements: els,
+  translate: t,
+  escapeHtml,
+  setText,
+  searchRows: dictionarySearchRows,
+  resultHtml: dictionaryResultHtml,
+  detailsForToken: dictionaryDetailsForToken,
+  cardHtml: dictionaryCardHtml,
+  documentRef: document
+});
 
 function navigateFromPistisChapterSidebar(chapterNumber, pageNumber) {
   const chapter = data.chapters.find(item => Number(item.number) === Number(chapterNumber));
@@ -3321,23 +2440,12 @@ function scrollToReaderControls() {
 }
 
 function goToPage(page, options = {}) {
-  setAppView("reader");
-  if (isMobileLayout()) closeReaderPanels();
-  state.page = resolveReaderPage(page);
-  if (isPistisBook() && !options.keepChapterSelection) state.pistisChapter = null;
-  state.tab = readerTabForPage();
-  saveReadingState();
-  renderReader();
-  renderLists();
-  setTab(state.tab);
-  if (options.scrollToText || isMobileLayout()) {
-    requestAnimationFrame(scrollToReaderText);
-  }
+  return readerController.goToPage(page, options);
 }
 
 function renderReader() {
   state.tab = readerTabForPage();
-  state.readerMode = normalizeReaderMode(state.readerMode);
+  state.readerMode = readerModeController.normalizeMode(state.readerMode);
   const page = pageByNumber(state.page);
   const chapter = chapterForPage(state.page);
   renderPolishGuide(page, chapter);
@@ -3383,43 +2491,14 @@ function renderReader() {
   }
   setValue(els.pageInput, state.page);
   setValue(els.focusPageInput, state.page);
-  updateReaderNavigationControls();
+  readerController.updateNavigationControls();
   setText(els.currentPage, (isThomasBook || activeBook?.type === "logion-reader") ? `${logionUnitLabel()} ${state.page}` : `${t("page")} ${state.page}`);
   setText(els.focusPageLabel, (isThomasBook || activeBook?.type === "logion-reader") ? `${logionUnitLabel()} ${state.page}` : `${t("pageShort")} ${state.page}`);
   setText(els.currentChapter, readableChapter(chapter));
-  const modes = supportedReaderModes();
-  [
-    [els.polishMode, "pl"],
-    [els.sourceMode, "source"],
-    [els.copticMode, "coptic"],
-    [els.interlinearMode, "interlinear"]
-  ].forEach(([button, mode]) => {
-    if (!button) return;
-    button.hidden = !modes.includes(mode);
-    button.classList.toggle("is-active", state.readerMode === mode);
-    button.setAttribute("aria-pressed", String(state.readerMode === mode));
-  });
-  setText(els.focusModeToggle, t("version"));
-  els.focusModeItems?.forEach(button => {
-    const mode = button.dataset.focusMode;
-    button.hidden = !modes.includes(mode);
-    button.classList.toggle("is-active", mode === state.readerMode);
-  });
-  els.bookmark?.classList.toggle("is-active", state.marks.includes(state.page));
-  setValue(els.notes, state.notes[state.page] || "");
+  readerModeController.syncControls();
+  notesController.renderPageState();
   setText(els.mobileCurrentPage, (isThomasBook || activeBook?.type === "logion-reader") ? `${logionUnitLabel()} ${state.page}` : `${t("pageShort")} ${state.page}`);
   setValue(els.citationFormat, state.citationFormat);
-  [
-    [els.mobilePolishMode, "pl"],
-    [els.mobileSourceMode, "source"],
-    [els.mobileCopticMode, "coptic"],
-    [els.mobileInterlinearMode, "interlinear"]
-  ].forEach(([button, mode]) => {
-    if (!button) return;
-    button.hidden = !modes.includes(mode);
-    button.classList.toggle("is-active", state.readerMode === mode);
-    button.setAttribute("aria-pressed", String(state.readerMode === mode));
-  });
   els.mobileCitationFormats?.forEach(button => {
     button.classList.toggle("is-active", button.dataset.mobileCitation === state.citationFormat);
   });
@@ -3496,9 +2575,7 @@ function renderThemes() {
 }
 
 function renderMarks() {
-  const marks = [...state.marks].sort((a, b) => a - b);
-  if (!els.marks) return;
-  els.marks.innerHTML = marks.map(markButtonHtml).join("") || `<div class="empty">${t("noBookmarks")}</div>`;
+  notesController.renderMarks();
 }
 
 function renderAddenda() {
@@ -3606,12 +2683,6 @@ function closeMobileSheet() {
   els.mobileSheet.setAttribute("aria-hidden", "true");
 }
 
-function setReaderMode(mode) {
-  state.readerMode = normalizeReaderMode(mode);
-  saveReadingState();
-  renderReader();
-}
-
 function currentPlainText(page, chapter) {
   if (state.readerMode === "pl") return polishPageText(page, chapter);
   if (state.readerMode === "coptic") {
@@ -3632,56 +2703,8 @@ function currentPlainText(page, chapter) {
   return page.text;
 }
 
-function selectedReaderText() {
-  const selection = window.getSelection?.();
-  if (!selection || selection.isCollapsed || !els.pageText) return "";
-  const textBody = els.pageText.querySelector(".page-prose, .coptic-text, .interlinear-text");
-  if (!textBody) return "";
-  const pieces = [];
-  for (let index = 0; index < selection.rangeCount; index += 1) {
-    const range = selection.getRangeAt(index);
-    if (!range.intersectsNode(textBody)) continue;
-    const fragment = range.cloneContents();
-    const wrapper = document.createElement("div");
-    wrapper.appendChild(fragment);
-    wrapper.querySelectorAll(".reference-strip, .coptic-source-note").forEach(item => item.remove());
-    const text = wrapper.textContent.replace(/\s+/g, " ").trim();
-    if (text) pieces.push(text);
-  }
-  return pieces.join("\n\n").trim();
-}
-
 function toggleBookmark() {
-  if (state.marks.includes(state.page)) {
-    state.marks = state.marks.filter(page => page !== state.page);
-  } else {
-    state.marks.push(state.page);
-  }
-  saveMarks();
-  renderReader();
-  renderMarks();
-  renderMobileNavigation();
-}
-
-async function copyCurrentFragment() {
-  const page = pageByNumber(state.page);
-  const chapter = chapterForPage(state.page);
-  const selectedText = selectedReaderText();
-  const text = selectedText || currentPlainText(page, chapter);
-  const textWithCitation = `[${formattedCitation(page, chapter)}]\n\n${text}`;
-  if (navigator.clipboard && window.isSecureContext) {
-    await navigator.clipboard.writeText(textWithCitation);
-  } else {
-    const helper = document.createElement("textarea");
-    helper.value = textWithCitation;
-    helper.setAttribute("readonly", "");
-    helper.style.position = "fixed";
-    helper.style.left = "-9999px";
-    document.body.appendChild(helper);
-    helper.select();
-    document.execCommand("copy");
-    helper.remove();
-  }
+  notesController.toggleBookmark();
 }
 
 function setTab(tab) {
@@ -3701,13 +2724,7 @@ document.addEventListener("click", event => {
   const pageButton = target.closest("[data-page]");
   if (pageButton) {
     if (pageButton.matches("[data-addenda-article]")) {
-      if (pageButton.dataset.addendaArticle === "thomas-translation") {
-        navigateToThomasTranslationArticle();
-      } else if (pageButton.dataset.addendaArticle === "philip-translation") {
-        navigateToPhilipTranslationArticle();
-      } else {
-        navigateToTranslationComparisonArticle();
-      }
+      articlesController.navigate(pageButton.dataset.addendaArticle);
     } else if (pageButton.matches("[data-addenda-page]")) {
       navigateFromAddendaSidebar(pageButton.dataset.addendaPage);
     } else if (pageButton.matches("[data-pistis-chapter]") && isPistisBook()) {
@@ -3766,16 +2783,7 @@ listen(els.mobileSearch, "input", event => {
   renderLists();
 });
 
-listen(els.pageInput, "change", event => goToPage(event.target.value));
-listen(els.focusPageInput, "change", event => goToPage(event.target.value));
-listen(els.prev, "click", () => goToPage(adjacentReaderPage("previous"), { scrollToText: true }));
-listen(els.next, "click", () => goToPage(adjacentReaderPage("next"), { scrollToText: true }));
-listen(els.focusPrev, "click", () => goToPage(adjacentReaderPage("previous"), { scrollToText: true }));
-listen(els.focusNext, "click", () => goToPage(adjacentReaderPage("next"), { scrollToText: true }));
-listen(els.continue, "click", () => goToPage(appStorage.getItem("ps.lastPage") || state.page, { scrollToText: true }));
-listen(els.mobilePrev, "click", () => goToPage(adjacentReaderPage("previous"), { scrollToText: true }));
-listen(els.mobileNext, "click", () => goToPage(adjacentReaderPage("next"), { scrollToText: true }));
-listen(els.mobileCurrentPage, "click", scrollToReaderText);
+readerController.bindNavigation();
 listen(els.openWork, "click", () => openLibraryWork("pistis-sophia"));
 listen(els.thomasDetailsToggle, "click", () => openLibraryWork("gospel-of-thomas"));
 
@@ -3836,63 +2844,22 @@ listen(els.footerPrivacy, "click", () => setLibrarySection("privacy"));
 listen(els.footerChanges, "click", () => setLibrarySection("changes"));
 listen(els.footerSupport, "click", () => setLibrarySection("support"));
 
-listen(els.dictionarySearchInput, "input", renderDictionarySearch);
-listen(els.dictionarySearchClear, "click", clearDictionarySearch);
-if (els.dictionarySearchResults) {
-  els.dictionarySearchResults.addEventListener("click", event => {
-    const button = event.target.closest("[data-dictionary-open]");
-    if (!button) return;
-    showInterlinearDictionaryCard(button.dataset.dictionaryOpen || "");
-  });
-}
+dictionaryController.bind(listen);
 
 function returnToLibrary() {
-  setAppView("library");
-  closeReaderPanels();
-  closeMobileSheet();
-  setLibrarySection("books");
-  document.querySelector(".library-home")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  libraryController.returnToLibrary();
 }
 
 function goToHome() {
-  setAppView("library");
-  closeReaderPanels();
-  closeMobileSheet();
-  setLibrarySection("home");
-  updateVisitCounter();
-  document.querySelector(".library-home")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  libraryController.goHome();
 }
 
 function openLibraryWork(workId = "pistis-sophia", options = {}) {
-  const availableBookIds = new Set(["pistis-sophia", "gospel-of-thomas", "gospel-of-philip"]);
-  const moduleId = availableBookIds.has(workId) ? workId : "pistis-sophia";
-  const targetPage = options.preservePage
-    ? (appStorage.getItem(`gnostyk.lastPage.${moduleId}`) || appStorage.getItem("ps.lastPage") || "1")
-    : String(defaultStartPageForBook(moduleId));
-  appStorage.setItem("gnostyk.activeBook", moduleId);
-  appStorage.setItem("gnostyk.lastWork", moduleId);
-  appStorage.setItem("ps.lastPage", targetPage);
-  appStorage.setItem("ps.view", "reader");
-  if (moduleId !== activeBookId) {
-    const targetUrl = new URL(window.location.href);
-    targetUrl.searchParams.set("book", moduleId);
-    targetUrl.searchParams.set("view", "reader");
-    targetUrl.searchParams.set("page", String(targetPage));
-    window.location.href = targetUrl.toString();
-    return;
-  }
-  const currentUrl = new URL(window.location.href);
-  currentUrl.searchParams.set("book", moduleId);
-  currentUrl.searchParams.set("view", "reader");
-  currentUrl.searchParams.set("page", String(targetPage));
-  window.history.replaceState({}, "", currentUrl.toString());
-  setAppView("reader");
-  goToPage(Number(targetPage) || 1, { scrollToText: true });
+  libraryController.openWork(workId, options);
 }
 
 function continueLastWork() {
-  const lastWork = appStorage.getItem("gnostyk.lastWork") || appStorage.getItem("gnostyk.activeBook") || "pistis-sophia";
-  openLibraryWork(lastWork, { preservePage: true });
+  libraryController.continueLastWork();
 }
 
 document.addEventListener("click", event => {
@@ -3904,16 +2871,7 @@ document.addEventListener("click", event => {
   openLibraryWork(workLink.dataset.openWork || "pistis-sophia");
 }, true);
 
-document.addEventListener("click", event => {
-  const articleLink = event.target.closest("[data-open-article]");
-  if (!articleLink) return;
-  event.preventDefault();
-  articleLink.dataset.openArticle === "thomas-translation"
-    ? openThomasTranslationArticle()
-    : articleLink.dataset.openArticle === "philip-translation"
-      ? openPhilipTranslationArticle()
-      : openTranslationComparisonArticle();
-});
+articlesController.bind();
 
 document.addEventListener("keydown", event => {
   if (event.key !== "Enter" && event.key !== " ") return;
@@ -3929,10 +2887,6 @@ listen(els.backToLibrary, "click", returnToLibrary);
 listen(els.mobileBackToLibrary, "click", returnToLibrary);
 listen(els.mobileClose, "click", closeMobileSheet);
 listen(els.mobileOverlay, "click", closeMobileSheet);
-listen(els.polishMode, "click", () => setReaderMode("pl"));
-listen(els.sourceMode, "click", () => setReaderMode("source"));
-listen(els.copticMode, "click", () => setReaderMode("coptic"));
-listen(els.interlinearMode, "click", () => setReaderMode("interlinear"));
 
 document.addEventListener("click", event => {
   const homeLink = event.target.closest("[data-go-home]");
@@ -3965,138 +2919,109 @@ document.addEventListener("keydown", event => {
 });
 
 
-document.addEventListener("click", event => {
-  const button = event.target.closest("[data-reader-mode]");
-  if (!button) return;
-  const mode = button.dataset.readerMode;
-  if (!VALID_READER_MODES.includes(mode)) return;
-  event.preventDefault();
-  setReaderMode(mode);
-});
-listen(els.focusModeToggle, "click", event => {
-  event.stopPropagation();
-  const isOpen = !els.focusModeMenu?.hidden;
-  setHidden(els.focusModeMenu, isOpen);
-  els.focusModeToggle?.setAttribute("aria-expanded", String(!isOpen));
-});
-els.focusModeItems?.forEach(button => {
-  listen(button, "click", event => {
-    event.stopPropagation();
-    setReaderMode(button.dataset.focusMode);
-    setHidden(els.focusModeMenu, true);
-    els.focusModeToggle?.setAttribute("aria-expanded", "false");
-  });
-});
-
-els.textAlignButtons?.forEach(button => {
-  listen(button, "click", () => {
-    const alignment = button.dataset.textAlign;
-    if (!["left", "justify", "center"].includes(alignment)) return;
-    state.settings.textAlignment = alignment;
-    state.settings.bookJustify = alignment === "justify";
-    saveSettings();
-    applySettings();
-  });
-});
-
-listen(els.citationFormat, "change", event => {
-  state.citationFormat = event.target.value;
-  els.mobileCitationFormats?.forEach(button => {
-    button.classList.toggle("is-active", button.dataset.mobileCitation === state.citationFormat);
-  });
-  saveReadingState();
-});
+readerModeController.bind(listen);
 
 listen(els.aboutToggle, "click", () => {
   setReaderPanel("about");
+  if (state.aboutOpen) requestAnimationFrame(scrollToAboutText);
 });
 
 listen(els.settingsToggle, "click", () => {
   setLibrarySection("settings");
 });
 
-[els.languageSetting, els.themeSetting, els.fontSizeSetting, els.lineHeightSetting, els.widthSetting, els.interlinearLayoutSetting, els.dictionaryScopeSetting].filter(Boolean).forEach(control => {
-  listen(control, "change", event => {
-    const map = {
-      languageSetting: "language",
-      themeSetting: "theme",
-      fontSizeSetting: "fontSize",
-      lineHeightSetting: "lineHeight",
-      widthSetting: "width",
-      interlinearLayoutSetting: "interlinearLayout",
-      dictionaryScopeSetting: "dictionaryScope"
-    };
-    state.settings[map[event.target.id]] = event.target.value;
-    if (event.target.id === "languageSetting") {
-      state.sessionLanguage = null;
-      appStorage.removeItem("ps.interfaceLanguage");
-    }
-    commitSettingsChange({ feedback: true });
-  });
-});
-[els.bookJustifySetting, els.interlinearExperimentalSetting, els.interlinearLemmaSetting, els.interlinearTypeSetting].filter(Boolean).forEach(control => {
-  listen(control, "change", event => {
-    const map = {
-      bookJustifySetting: "bookJustify",
-      interlinearExperimentalSetting: "interlinearExperimental",
-      interlinearLemmaSetting: "interlinearShowLemma",
-      interlinearTypeSetting: "interlinearShowType"
-    };
-    state.settings[map[event.target.id]] = Boolean(event.target.checked);
-    if (event.target.id === "bookJustifySetting") {
-      state.settings.textAlignment = event.target.checked ? "justify" : "left";
-    }
-    if (!interlinearExperimentalEnabled() && state.readerMode === "interlinear") {
-      state.readerMode = "pl";
-      saveReadingState();
-    }
-    commitSettingsChange({ feedback: true });
-  });
+const notesController = notesControllerFactory.create({
+  state,
+  elements: els,
+  stateStore,
+  activeBookId,
+  libraryVersion: libraryMeta.version,
+  translate: t,
+  setText,
+  setValue,
+  renderReader,
+  renderLists,
+  renderMobileNavigation,
+  markButtonHtml,
+  onSettingsImported() {
+    state.sessionLanguage = null;
+    stateStore.updateInterface({ language: null });
+    saveSettings();
+    applySettings();
+    applyLanguage();
+  },
+  onMobileBookmark: closeMobileSheet,
+  windowRef: window,
+  documentRef: document
 });
 
-listen(els.saveSettingsButton, "click", () => {
-  commitSettingsChange({ feedback: true });
+settingsController.bind({
+  elements: els,
+  settings: state.settings,
+  listen,
+  commit: commitSettingsChange,
+  clearSessionLanguage() {
+    state.sessionLanguage = null;
+    stateStore.updateInterface({ language: null });
+  },
+  leaveInterlinearMode() {
+    if (state.readerMode !== "interlinear") return;
+    state.readerMode = "pl";
+    saveReadingState();
+  },
+  setInterfaceLanguage
 });
 
-listen(els.chooseBackupFolder, "click", chooseBackupFolder);
-listen(els.exportNotes, "click", exportNotesBackup);
-listen(els.importNotes, "click", () => {
-  els.restoreNotesInput?.click();
+notesController.bind(listen);
+glossaryController.bind(listen);
+if (!localizationControllerFactory) throw new Error("Localization controller unavailable");
+const localizationController = localizationControllerFactory.create({
+  elements: els,
+  currentLanguage,
+  translate: t,
+  setText,
+  notesController,
+  glossaryController,
+  renderDictionarySearch,
+  navigatorRef: navigator,
+  documentRef: document,
+  libraryVersion: libraryMeta.version,
+  getActiveBook: () => activeBook,
+  getBookData: () => data,
+  bookInfo,
+  supportedReaderModes: window.GNOSTYK_READER_ENGINE.supportedReaderModes,
+  syncLanguageSwitches
 });
-listen(els.restoreNotesInput, "change", event => {
-  importNotesBackupFile(event.target.files?.[0]);
-  event.target.value = "";
+if (!citationControllerFactory) throw new Error("Citation controller unavailable");
+const citationController = citationControllerFactory.create({
+  state,
+  elements: els,
+  citationEngine: window.GNOSTYK_CITATION_ENGINE,
+  stateStore,
+  activeBook,
+  libraryVersion: libraryMeta.version,
+  translate: t,
+  currentLanguage,
+  localizedLibraryName,
+  logionBookTitle,
+  logionUnitLabel,
+  manuscriptRefsForPage,
+  pageByNumber,
+  chapterForPage,
+  currentPlainText,
+  setText,
+  setValue,
+  windowRef: window,
+  documentRef: document
 });
-listen(els.saveGloss, "click", saveGlossFromForm);
-listen(els.clearGlossary, "click", clearCustomGlossary);
-listen(els.exportGlossary, "click", exportGlossary);
-listen(els.importGlossary, "click", () => {
-  els.restoreGlossaryInput?.click();
-});
-listen(els.restoreGlossaryInput, "change", event => {
-  importGlossaryFile(event.target.files?.[0]);
-  event.target.value = "";
-});
-listen(els.customGlossaryList, "click", event => {
-  const target = event.target instanceof Element ? event.target : event.target?.parentElement;
-  const item = target?.closest(".custom-gloss-item");
-  if (!item) return;
-  const token = item.dataset.glossToken;
-  setValue(els.glossaryTokenInput, token);
-  setValue(els.glossaryGlossInput, state.customGlosses[token] || "");
-  els.glossaryGlossInput?.focus();
-});
+citationController.bind(listen);
 listen(els.pageText, "click", event => {
   const target = event.target instanceof Element ? event.target : event.target?.parentElement;
   const item = target?.closest(".interlinear-token");
   const token = item?.dataset.copticLemma || item?.dataset.copticToken;
   if (!token) return;
   showInterlinearDictionaryCard(token);
-  if (!els.glossaryTokenInput) return;
-  setValue(els.glossaryTokenInput, token);
-  setValue(els.glossaryGlossInput, state.customGlosses[token] || "");
-  glossaryStatusKey = "glossaryStatusEmpty";
-  renderGlossaryPanel();
+  glossaryController.selectToken(token, { focus: false, resetStatus: true });
 });
 
 listen(document, "click", event => {
@@ -4119,18 +3044,19 @@ listen(document, "click", event => {
     if (Number.isFinite(page)) {
       const targetMode = interlinearExperimentalEnabled() ? "interlinear" : "coptic";
       if (bookId !== activeBookId) {
-        appStorage.setItem("gnostyk.activeBook", bookId);
-        appStorage.setItem("gnostyk.lastWork", bookId);
-        appStorage.setItem(`gnostyk.lastPage.${bookId}`, String(page));
-        appStorage.setItem("ps.lastPage", String(page));
-        appStorage.setItem("ps.view", "reader");
-        appStorage.setItem("ps.readerMode", targetMode);
-        const targetUrl = new URL(window.location.href);
-        targetUrl.searchParams.set("book", bookId);
-        targetUrl.searchParams.set("view", "reader");
-        targetUrl.searchParams.set("page", String(page));
-        targetUrl.searchParams.set("mode", targetMode);
-        targetUrl.searchParams.set("highlight", token);
+        stateStore.updateReader(bookId, {
+          page,
+          mode: targetMode,
+          activeBook: bookId,
+          lastWork: bookId
+        });
+        stateStore.updateInterface({ view: "reader" });
+        const targetUrl = navigation.readerUrl({
+          bookId,
+          page,
+          mode: targetMode,
+          highlight: token
+        }, window.location.href);
         window.location.href = targetUrl.toString();
         return;
       }
@@ -4141,25 +3067,6 @@ listen(document, "click", event => {
     }
     return;
   }
-  if (target?.closest("[data-dictionary-close]")) hideInterlinearDictionaryCard();
-});
-
-listen(document, "keydown", event => {
-  if (event.key === "Escape") hideInterlinearDictionaryCard();
-});
-
-els.languageSwitchButtons?.forEach(button => {
-  listen(button, "click", () => setInterfaceLanguage(button.dataset.languageSwitch));
-});
-
-listen(els.bookmark, "click", toggleBookmark);
-
-listen(els.copy, "click", async () => {
-  await copyCurrentFragment();
-  setText(els.copy, t("copied"));
-  setTimeout(() => {
-    setText(els.copy, t("copyFragment"));
-  }, 1100);
 });
 
 listen(els.addendaSidebarToggle, "click", () => {
@@ -4172,23 +3079,10 @@ listen(els.addendaSidebarToggle, "click", () => {
   els.chapters?.scrollTo({ top: 0, behavior: "smooth" });
 });
 
-listen(els.mobileBookmark, "click", () => {
-  toggleBookmark();
-  closeMobileSheet();
-});
-
-listen(els.mobileCopy, "click", async () => {
-  await copyCurrentFragment();
-  setText(els.mobileCopy, t("copied"));
-  setTimeout(() => {
-    setText(els.mobileCopy, t("copyQuote"));
-  }, 1100);
-});
-
 listen(els.mobileAbout, "click", () => {
   closeMobileSheet();
   setReaderPanel("about");
-  requestAnimationFrame(scrollToReaderText);
+  if (state.aboutOpen) requestAnimationFrame(scrollToAboutText);
 });
 
 listen(els.mobileSettings, "click", () => {
@@ -4197,98 +3091,39 @@ listen(els.mobileSettings, "click", () => {
   requestAnimationFrame(scrollToReaderText);
 });
 
-listen(els.mobileFocus, "click", enterFocusMode);
-
-listen(els.mobilePolishMode, "click", () => setReaderMode("pl"));
-listen(els.mobileSourceMode, "click", () => setReaderMode("source"));
-listen(els.mobileCopticMode, "click", () => setReaderMode("coptic"));
-listen(els.mobileInterlinearMode, "click", () => setReaderMode("interlinear"));
-
-els.mobileCitationFormats?.forEach(button => {
-  listen(button, "click", () => {
-    state.citationFormat = button.dataset.mobileCitation;
-    setValue(els.citationFormat, state.citationFormat);
-    els.mobileCitationFormats.forEach(item => {
-      item.classList.toggle("is-active", item === button);
-    });
-    saveReadingState();
-  });
+if (!focusControllerFactory) throw new Error("Focus controller unavailable");
+const focusController = focusControllerFactory.create({
+  elements: els,
+  setAppView,
+  closeReaderPanels,
+  closeMobileSheet,
+  scrollToReaderText,
+  isMobileLayout,
+  setChecked,
+  setHidden,
+  documentRef: document,
+  requestFrame: requestAnimationFrame
 });
-
-listen(els.notes, "input", event => {
-  state.notes[state.page] = event.target.value;
-  saveNotes();
-  setText(els.saveStatus, t("saved"));
-  setTimeout(() => {
-    setText(els.saveStatus, t("localSave"));
-  }, 900);
-});
-
-listen(els.clearNote, "click", () => {
-  delete state.notes[state.page];
-  saveNotes();
-  setValue(els.notes, "");
-});
-
-function enterFocusMode() {
-  setAppView("reader");
-  closeReaderPanels();
-  closeMobileSheet();
-  setChecked(els.focus, true);
-  document.body.classList.add("focus");
-  requestAnimationFrame(scrollToReaderText);
-}
-
-function exitFocusMode() {
-  setChecked(els.focus, false);
-  setHidden(els.focusModeMenu, true);
-  els.focusModeToggle?.setAttribute("aria-expanded", "false");
-  document.body.classList.remove("focus");
-  if (isMobileLayout()) {
-    closeMobileSheet();
-    requestAnimationFrame(scrollToReaderText);
-  }
-}
-
-listen(els.focus, "change", event => {
-  if (event.target.checked) {
-    enterFocusMode();
-  } else {
-    exitFocusMode();
-  }
-});
-
-listen(els.focusExit, "click", exitFocusMode);
-
-document.addEventListener("click", event => {
-  if (els.focusModeMenu?.hidden) return;
-  if (event.target.closest(".focus-mode-field")) return;
-  setHidden(els.focusModeMenu, true);
-  els.focusModeToggle?.setAttribute("aria-expanded", "false");
-});
+focusController.bind(listen);
 
 document.addEventListener("keydown", event => {
   if (event.target.matches("input, textarea")) return;
-  if (event.key === "ArrowLeft") goToPage(adjacentReaderPage("previous"));
-  if (event.key === "ArrowRight") goToPage(adjacentReaderPage("next"));
+  if (event.key === "ArrowLeft") goToPage(readerController.adjacentPage("previous"));
+  if (event.key === "ArrowRight") goToPage(readerController.adjacentPage("next"));
   if (event.key === "/") {
     event.preventDefault();
     els.search?.focus();
   }
   if (event.key === "Escape") {
-    setHidden(els.focusModeMenu, true);
-    els.focusModeToggle?.setAttribute("aria-expanded", "false");
-    if (document.body.classList.contains("focus")) {
-      exitFocusMode();
-    }
+    focusController.handleEscape();
     closeMobileSheet();
   }
 });
 
 setText(els.pageCount, data.pageCount);
 setText(els.chapterCount, data.chapters.length);
-loadLibraryVersion();
-state.page = resolveReaderPage(state.page);
+changelogController.load();
+state.page = readerController.resolvePage(state.page);
 applySettings();
 applyLanguage();
 updateVisitCounter();
@@ -4300,22 +3135,14 @@ window.addEventListener("offline", updateOfflineNotice);
 renderReader();
 renderLists();
 setTab(state.tab);
-const startupHighlightToken = startupParams.get("highlight") || "";
+const startupHighlightToken = startupRoute.highlight || "";
 if (startupHighlightToken && state.readerMode === "interlinear") {
   requestAnimationFrame(() => requestAnimationFrame(() => {
     highlightCopticOccurrenceToken(startupHighlightToken, state.page);
   }));
 }
-if (startupParams.get("article") === "translation-comparison" && isPistisBook()) {
-  navigateToTranslationComparisonArticle();
-}
-if (startupParams.get("article") === "thomas-translation" && isThomasBook) {
-  navigateToThomasTranslationArticle();
-}
-if (startupParams.get("article") === "philip-translation" && isPhilipBook) {
-  navigateToPhilipTranslationArticle();
-}
-restoreNotesFromStoredBackup();
+articlesController.openStartup(startupRoute.article);
+notesController.restoreStoredBackup();
 
 if ("serviceWorker" in navigator && location.protocol !== "file:") {
   window.addEventListener("load", () => {

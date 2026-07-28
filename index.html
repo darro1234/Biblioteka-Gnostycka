@@ -22,7 +22,7 @@
 </script>
 <meta content="yes" name="apple-mobile-web-app-capable"/>
 <meta content="Gnostyk" name="apple-mobile-web-app-title"/>
-<link href="manifest.webmanifest?v=1.7.89" rel="manifest"/>
+<link href="manifest.webmanifest?v=1.7.112" rel="manifest"/>
 <link href="assets/pwa-icon-32.png" rel="icon" sizes="32x32"/>
 <link href="assets/pwa-icon-192.png" rel="icon" sizes="192x192"/>
 <link href="assets/pwa-icon-180.png" rel="apple-touch-icon" sizes="180x180"/>
@@ -30,15 +30,16 @@
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Caesar+Dressing&amp;family=Cormorant+Garamond:wght@600;700&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&amp;display=swap" rel="stylesheet"/>
-<link href="styles.css?v=1.7.89" rel="stylesheet"/>
+<link href="styles.css?v=1.7.112" rel="stylesheet"/>
+<script src="navigation-engine.js?v=1.7.112"></script>
 </head>
 <body data-theme="dark" data-view="library">
 <script>
       (function () {
         document.body.dataset.theme = window.__GNOSTYK_BOOT_THEME__ || document.documentElement.dataset.theme || "dark";
         try {
-          var params = new URLSearchParams(window.location.search || "");
-          if (params.get("view") === "reader" || params.get("book")) {
+          var route = window.GNOSTYK_NAVIGATION.parseReaderRoute(window.location.href);
+          if (route.view === "reader") {
             document.body.dataset.view = "reader";
           }
         } catch (error) {}
@@ -189,7 +190,7 @@
 <span data-i18n-en="Recent changes" data-i18n-pl="Ostatnie zmiany">Ostatnie zmiany</span>
 <button class="text-button" data-i18n-en="Change history" data-i18n-pl="Historia zmian" data-nav-section="changes" type="button">Historia zmian</button>
 </header>
-<ul id="homeRecentUpdates"><li><strong>1.7.89</strong><span data-i18n-en="Interlinear links connected to the correct book" data-i18n-pl="Interlinia połączona z właściwą księgą">Interlinia połączona z właściwą księgą</span></li><li><strong>1.7.82</strong><span data-i18n-en="Reliable mobile codex layout" data-i18n-pl="Pewny układ kodeksów na telefonie">Pewny układ kodeksów na telefonie</span></li><li><strong>1.7.81</strong><span data-i18n-en="Correct mobile codex order" data-i18n-pl="Prawidłowa kolejność kodeksów na telefonie">Prawidłowa kolejność kodeksów na telefonie</span></li></ul>
+<ul id="homeRecentUpdates"><li><strong>1.7.111</strong><span data-i18n-en="About translation panel scrolling" data-i18n-pl="Przewijanie panelu O przekładzie">Przewijanie panelu O przekładzie</span></li><li><strong>1.7.104</strong><span data-i18n-en="Article text alignment" data-i18n-pl="Wyrównanie tekstu artykułów">Wyrównanie tekstu artykułów</span></li><li><strong>1.7.89</strong><span data-i18n-en="Interlinear links connected to the correct book" data-i18n-pl="Interlinia połączona z właściwą księgą">Interlinia połączona z właściwą księgą</span></li></ul>
 </section>
 </section>
 <section aria-label="Czytelnia" class="library-about library-reading-room-panel" hidden="" id="libraryReadingRoomPanel">
@@ -320,7 +321,7 @@
 <h4>Czym jest Biblioteka Gnozy</h4>
 <p><strong>Biblioteka Gnozy</strong> jest cyfrową biblioteką polskich wydań tekstów gnostyckich. Nie jest tylko czytnikiem: każda księga ma własną podstawę źródłową, status opracowania, aparat cytowania, paginację, notatki oraz ustawienia czytania zapisane lokalnie w przeglądarce.</p>
 <p>Projekt ma charakter redakcyjny i czytelniczy. Teksty źródłowe oraz wykorzystane wydania publiczno-domenowe pozostają wolne, natomiast polskie przekłady, dobór terminologii, noty, układ aplikacji i aparat czytelniczy tworzą nową warstwę twórczą. Biblioteka ma zachowywać język misteryjny, rytm tekstów objawieniowych, nazwy własne i gnostycką terminologię, a jednocześnie prowadzić je w stronę czytelnego polskiego brzmienia.</p>
-<p>Biblioteka jest rozwijana modułowo: traktaty, ewangelie, hymny i pisma pokrewne będą dodawane jako osobne księgi. Przy cytowaniu warto podawać tytuł księgi, stronę wydania źródłowego, ewentualną paginację rękopiśmienną lub edytorską oraz wersję biblioteki, np. <strong>Biblioteka Gnozy v<span class="inline-library-version">1.7.89</span></strong>.</p>
+<p>Biblioteka jest rozwijana modułowo: traktaty, ewangelie, hymny i pisma pokrewne będą dodawane jako osobne księgi. Przy cytowaniu warto podawać tytuł księgi, stronę wydania źródłowego, ewentualną paginację rękopiśmienną lub edytorską oraz wersję biblioteki, np. <strong>Biblioteka Gnozy v<span class="inline-library-version">1.7.112</span></strong>.</p>
 <div aria-label="Podstawowe informacje" class="library-info-strip">
 <span><strong>Zakres</strong>Teksty gnostyckie</span>
 <span><strong>Forma</strong>Przekład i opracowanie</span>
@@ -567,7 +568,7 @@
 <button class="footer-link" id="footerPrivacyButton" type="button">Prywatność</button>
 <button class="footer-link" id="footerChangesButton" type="button">Zmiany</button>
 <button class="footer-link footer-support-link" id="footerSupportButton" type="button"><span aria-hidden="true" class="support-icon">♡</span><span>Wsparcie</span></button>
-<span>v<span id="libraryVersionFooterHome">1.7.89</span></span>
+<span>v<span id="libraryVersionFooterHome">1.7.112</span></span>
 </div>
 </footer>
 <section class="reader-hero book-view">
@@ -669,7 +670,7 @@
 <div><dt>Prawa</dt><dd>Polski przekład, dobór terminologii, układ czytelniczy, noty, aparat cytowania i warstwa redakcyjna Biblioteka Gnozy stanowią nową warstwę twórczą objętą prawami autorskimi.</dd></div>
 </dl>
 <h3>Jak cytować</h3>
-<p>Najprostszy zapis: <strong>Pistis Sophia, Mead s. 218, Schw.-Pet. |319, Biblioteka Gnozy v<span class="inline-library-version">1.7.89</span>.</strong></p>
+<p>Najprostszy zapis: <strong>Pistis Sophia, Mead s. 218, Schw.-Pet. |319, Biblioteka Gnozy v<span class="inline-library-version">1.7.112</span>.</strong></p>
 <p>Przy cytowaniu naukowym dodaj informację: polski przekład i opracowanie Biblioteka Gnozy na podstawie wydania G. R. S. Meada z 1921 roku, z porównawczą kontrolą przekładu Violet MacDermot z 1978 roku i tekstu koptyjskiego.</p>
 </section>
 <div class="page-text" id="pageText"></div>
@@ -696,7 +697,7 @@
 <p>Podstawą przekładu jest publiczno-domenowe wydanie G. R. S. Meada, <em>Pistis Sophia: A Gnostic Miscellany</em>, Londyn 1921. Polski tekst został porównawczo skontrolowany z przekładem Violet MacDermot z 1978 roku i transkrypcją koptyjską. Starożytny tekst oraz wydanie Meada pozostają w domenie publicznej.</p>
 <p>Polski przekład, dobór terminologii, układ czytelniczy, noty, aparat cytowania i warstwa redakcyjna biblioteki Gnostyk stanowią nową warstwę twórczą i są objęte prawami autorskimi. Przy cytowaniu podawaj numer strony Meada, ewentualny numer Schwartze-Petermanna oraz wersję biblioteki.</p>
 <p>Warstwa koptyjska Unicode jest oznaczona jako robocza: opiera się na cyfrowej transkrypcji Marcion według edycji Schwartze/Petermann i służy do kontroli źródłowej przy numeracji rękopiśmiennej.</p>
-<p class="library-version"><span data-i18n-en="Gnostic Library" data-i18n-pl="Biblioteka Gnozy">Biblioteka Gnozy</span> v<span id="libraryVersionFooter">1.7.89</span></p>
+<p class="library-version"><span data-i18n-en="Gnostic Library" data-i18n-pl="Biblioteka Gnozy">Biblioteka Gnozy</span> v<span id="libraryVersionFooter">1.7.112</span></p>
 </footer>
 </main>
 </div>
@@ -777,19 +778,32 @@
 <button data-mobile-panel="more" type="button">Więcej</button>
 </nav>
 <div aria-live="polite" class="settings-toast" hidden="" id="settingsToast" role="status"></div>
-<script src="coptic-dictionary.js?v=1.7.89"></script>
-<script src="coptic-polish-overrides.js?v=1.7.89"></script>
-<script src="app-content.js?v=1.7.89"></script>
-<script src="coptic-config.js?v=1.7.89"></script>
-<script src="coptic-text-tools.js?v=1.7.89"></script>
-<script src="interlinear-engine.js?v=1.7.89"></script>
-<script src="coptic-lookup.js?v=1.7.89"></script>
-<script src="dictionary-engine.js?v=1.7.89"></script>
-<script src="citation-engine.js?v=1.7.89"></script>
-<script src="reader-engine.js?v=1.7.89"></script>
-<script src="changelog-fallback.js?v=1.7.89"></script>
-<script src="storage.js?v=1.7.89"></script>
-<script src="changelog-tools.js?v=1.7.89"></script>
-<script src="book-loader.js?v=1.7.89"></script>
+<script src="coptic-dictionary.js?v=1.7.112"></script>
+<script src="coptic-polish-overrides.js?v=1.7.112"></script>
+<script src="app-content.js?v=1.7.112"></script>
+<script src="coptic-config.js?v=1.7.112"></script>
+<script src="coptic-text-tools.js?v=1.7.112"></script>
+<script src="interlinear-engine.js?v=1.7.112"></script>
+<script src="coptic-lookup.js?v=1.7.112"></script>
+<script src="dictionary-engine.js?v=1.7.112"></script>
+<script src="citation-engine.js?v=1.7.112"></script>
+<script src="reader-engine.js?v=1.7.112"></script>
+<script src="changelog-fallback.js?v=1.7.112"></script>
+<script src="storage.js?v=1.7.112"></script>
+<script src="state-store.js?v=1.7.112"></script>
+<script src="settings-controller.js?v=1.7.112"></script>
+<script src="library-controller.js?v=1.7.112"></script>
+<script src="notes-controller.js?v=1.7.112"></script>
+<script src="reader-controller.js?v=1.7.112"></script>
+<script src="articles-controller.js?v=1.7.112"></script>
+<script src="glossary-controller.js?v=1.7.112"></script>
+<script src="citation-controller.js?v=1.7.112"></script>
+<script src="dictionary-controller.js?v=1.7.112"></script>
+<script src="reader-mode-controller.js?v=1.7.112"></script>
+<script src="focus-controller.js?v=1.7.112"></script>
+<script src="localization-controller.js?v=1.7.112"></script>
+<script src="changelog-tools.js?v=1.7.112"></script>
+<script src="changelog-controller.js?v=1.7.112"></script>
+<script src="book-loader.js?v=1.7.112"></script>
 </body>
 </html>

@@ -1,5 +1,235 @@
 # Changelog
 
+## 1.7.112 - Stabilny test przewijania panelu
+
+### PL
+- Poprawiono scenariusz Chromium panelu O przekładzie, aby sprawdzał rzeczywistą osiągalną pozycję początku panelu niezależnie od wysokości okna i kierunku przewijania.
+
+### EN
+- Fixed the About translation Chromium scenario to verify the panel's actually reachable start position regardless of viewport height and scroll direction.
+
+## 1.7.111 - Przewijanie panelu O przekładzie
+
+### PL
+- Po otwarciu panelu „O przekładzie” czytnik przewija stronę do początku jego treści.
+- Poprawka działa w widoku komputerowym i mobilnym, bez skoku podczas zamykania panelu.
+
+### EN
+- Opening the About translation panel now scrolls the reader to the start of its content.
+- The fix works in desktop and mobile views without scrolling when the panel is closed.
+
+## 1.7.110 - Kontroler historii zmian
+
+### PL
+- Wydzielono pobieranie wersji i historii zmian do osobnego kontrolera.
+- Zachowano trzy ostatnie wpisy na stronie głównej, pełną historię 25 wydań i fallback offline.
+
+### EN
+- Extracted version and changelog loading into a dedicated controller.
+- Preserved the three recent Home entries, the 25-release full history, and the offline fallback.
+
+## 1.7.109 - Lokalizacja informacji o aktywnej księdze
+
+### PL
+- Przeniesiono nagłówek aktywnej księgi, oznaczenia dostępnych warstw oraz opis mobilny do kontrolera lokalizacji.
+- Przeniesiono pola panelu O przekładzie, formaty cytowania i noty prawne bez zmiany treści ani działania czytnika.
+
+### EN
+- Moved the active-book heading, available-layer labels, and mobile description into the localization controller.
+- Moved the About translation fields, citation guidance, and legal notices without changing content or reader behavior.
+
+## 1.7.108 - Dynamiczna lokalizacja czytnika
+
+### PL
+- Przeniesiono lokalizację metadanych aktywnej księgi, etykiet formatów cytowania i elementów zależnych od języka do wspólnego kontrolera lokalizacji.
+- Zachowano skróty Tomasza, etykietę sekcji Filipa oraz synchronizację przełączników języka bez zmian routingu i renderowania ksiąg.
+
+### EN
+- Moved active-book metadata, citation-format labels, and language-dependent interface elements into the shared localization controller.
+- Preserved the Thomas abbreviations, Philip section label, and language-switch synchronization without changing routing or book rendering.
+
+## 1.7.107 - Lokalizacja głównego interfejsu biblioteki
+
+### PL
+- Przeniesiono lokalizację strony głównej, katalogu ksiąg i głównej nawigacji do kontrolera lokalizacji.
+- Ujednolicono lokalizację statycznych elementów ustawień i stopki bez zmiany routingu ani działania aplikacji.
+
+### EN
+- Moved Home, book catalogue, and main navigation localization into the localization controller.
+- Unified localization of static settings and footer elements without changing routing or application behavior.
+
+## 1.7.106 - Lokalizacja nawigacji czytnika
+
+### PL
+- Przeniesiono lokalizację etykiet nawigacji i paska narzędzi czytnika do kontrolera lokalizacji.
+- Ujednolicono lokalizację widoku mobilnego i trybu skupienia bez zmiany wyglądu ani działania czytnika.
+
+### EN
+- Moved reader navigation and toolbar label localization into the localization controller.
+- Unified mobile and focus-mode localization without changing the reader appearance or behavior.
+
+## 1.7.105 - Kontroler lokalizacji paneli informacyjnych
+
+### PL
+- Wydzielono lokalizację paneli Biblioteka, Kontakt, Prywatność, Zmiany, Słownik, Narzędzia i Wsparcie do wspólnego kontrolera.
+- Zachowano dotychczasowe teksty PL/EN, treści HTML, pola słownika i etykiety dostępności.
+
+### EN
+- Moved localization for the Library, Contact, Privacy, Changes, Dictionary, Tools and Support panels into the shared controller.
+- Preserved the existing Polish and English text, HTML content, dictionary fields and accessibility labels.
+
+## 1.7.104 - Wyrównanie tekstu artykułów
+
+### PL
+- Naprawiono wyrównanie do lewej, justowanie i wyśrodkowanie tekstu artykułów w Dodatkach.
+- Ustawienie obejmuje teraz lead, akapity, uzasadnienia decyzji translatorskich i notę końcową, bez zmiany nagłówków i etykiet.
+
+### EN
+- Fixed left alignment, justification, and centering for article text in Addenda.
+- The setting now covers the lead, body paragraphs, translation-decision explanations, and final note without changing headings or labels.
+
+## 1.7.103 - Kontroler lokalizacji ustawień
+
+### PL
+- Wydzielono lokalizację etykiet i opcji ustawień do osobnego kontrolera.
+- Wydzielono lokalizację pól wyszukiwania, notatek i podpowiedzi języka bez zmian wyglądu ani treści.
+
+### EN
+- Extracted settings labels and option localization into a dedicated controller.
+- Extracted search, notes, and language-hint placeholder localization without changing appearance or content.
+
+## 1.7.102 - Kontroler trybu skupienia
+
+### PL
+- Wydzielono obsługę wejścia i wyjścia z trybu skupienia do osobnego kontrolera.
+- Ujednolicono zamykanie menu trybu skupienia oraz obsługę klawisza Escape na komputerze i urządzeniach mobilnych.
+
+### EN
+- Extracted focus mode entry and exit handling into a dedicated controller.
+- Unified focus-mode menu closing and Escape handling across desktop and mobile.
+
+## 1.7.101 - Kontroler trybów czytnika
+
+### PL
+- Wydzielono przełączanie trybów PL, EN, koptyjskiego i interlinearnego do osobnego kontrolera.
+- Ujednolicono synchronizację kontrolek desktopowych, mobilnych i trybu skupienia bez zmiany renderowania tekstów.
+
+### EN
+- Extracted PL, EN, Coptic, and interlinear mode switching into a dedicated controller.
+- Unified desktop, mobile, and focus-mode control synchronization without changing text rendering.
+
+## 1.7.100 - Kontroler wyszukiwania i karty słownikowej
+
+### PL
+- Wydzielono wyszukiwanie w słowniku, czyszczenie pola i prezentację wyników do osobnego kontrolera.
+- Wydzielono cykl otwierania, odświeżania i zamykania karty słownikowej bez zmiany danych, wyglądu ani algorytmów językowych.
+
+### EN
+- Extracted dictionary search, search clearing, and result presentation into a dedicated controller.
+- Extracted dictionary-card opening, refreshing, and closing without changing data, appearance, or linguistic algorithms.
+
+## 1.7.99 - Kontroler cytowania i kopiowania
+
+### PL
+- Wydzielono obsługę formatów cytowania i synchronizację kontrolek do osobnego kontrolera.
+- Wydzielono kopiowanie zaznaczenia lub bieżącej jednostki wraz z cytatem i zachowano awaryjny mechanizm schowka.
+
+### EN
+- Extracted citation format handling and control synchronization into a dedicated controller.
+- Extracted selected-text or current-unit copying with citations while preserving the clipboard fallback.
+
+## 1.7.98 - Kontroler własnych glos
+
+### PL
+- Wydzielono zapis, edycję, czyszczenie oraz import i eksport własnych glos koptyjskich do osobnego kontrolera.
+- Dodano walidację formatu kopii słownika oraz testy normalizacji glos i obsługi offline.
+
+### EN
+- Extracted custom Coptic gloss persistence, editing, clearing, import and export into a dedicated controller.
+- Added glossary backup validation plus tests for gloss normalization and offline availability.
+
+## 1.7.97 - Kontroler artykułów
+
+### PL
+- Wydzielono otwieranie artykułów i dodatków redakcyjnych do osobnego kontrolera.
+- Ujednolicono przypisanie artykułów do właściwych ksiąg, adresów i kotwic.
+
+### EN
+- Extracted article and editorial-addenda opening into a dedicated controller.
+- Centralized article ownership across books, routes, and anchors.
+
+## 1.7.96 - Wydzielenie kontrolera nawigacji czytnika
+
+### PL
+- Wydzielono zmianę stron, nawigację poprzednia/następna i stan przycisków czytnika do osobnego kontrolera.
+- Ujednolicono obsługę nawigacji w czytniku zwykłym, trybie skupienia i widoku mobilnym bez zmiany wyglądu ani funkcjonalności.
+
+### EN
+- Extracted page changes, previous/next navigation, and reader button state into a dedicated controller.
+- Unified navigation handling across the standard reader, focus mode, and mobile view without changing appearance or functionality.
+
+## 1.7.95 - Wydzielenie kontrolera notatek i zakładek
+
+### PL
+- Wydzielono obsługę notatek, zakładek oraz ich kopii zapasowych do osobnego kontrolera.
+- Naprawiono przywracanie kopii zawierającej ustawienia bez zmiany wyglądu aplikacji.
+
+### EN
+- Extracted notes, bookmarks, and their backups into a dedicated controller.
+- Fixed restoration of backups containing settings without changing the application interface.
+
+## 1.7.94 - Wydzielenie kontrolera biblioteki
+
+### PL
+- Wydzielono obsługę strony głównej, katalogu, paneli biblioteki i otwierania ksiąg z app.js do niezależnego kontrolera bez zmiany wyglądu i działania.
+- Dodano testy kontraktu katalogu, kontynuacji lektury oraz obecności modułu w wydaniu i pamięci offline.
+
+### EN
+- Moved Home, catalogue panels, and book-opening navigation from app.js into an independent controller without changing appearance or behaviour.
+- Added contract tests for catalogue state, reading continuation, release inclusion, and offline caching.
+
+## 1.7.93 - Wydzielenie kontrolera ustawień
+
+### PL
+- Wydzielono obsługę ustawień interfejsu z app.js do niezależnego kontrolera bez zmiany wyglądu i działania aplikacji.
+- Dodano test kontraktu ustawień oraz kontrolę obecności modułu w wydaniu i pamięci offline.
+
+### EN
+- Moved interface settings handling from app.js into an independent controller without changing the application's appearance or behaviour.
+- Added settings contract tests and checks that the module is included in the release and offline cache.
+
+## 1.7.92 - Centralny routing aplikacji
+
+### PL
+- Wydzielono jeden parser i generator tras dla katalogu, czytnika, artykułów, słownika oraz interlinii.
+- Walidacja identyfikatorów ksiąg korzysta z rejestru zasobów, a testy chronią księgę, jednostkę, warstwę i podświetlenie.
+
+### EN
+- Introduced one route parser and generator for the catalogue, reader, articles, dictionary, and interlinear navigation.
+- Book identifiers are validated against the asset registry, with tests guarding the book, unit, layer, and highlight.
+
+## 1.7.91 - Jeden bezpieczny model stanu
+
+### PL
+- Wprowadzono jeden wersjonowany model stanu dla ustawień, czytnika i danych użytkownika.
+- Stare notatki i zakładki są bezpiecznie migrowane oraz rozdzielane według księgi.
+- Uszkodzone wpisy JSON nie zatrzymują już uruchomienia aplikacji.
+
+### EN
+- Introduced one versioned state model for settings, reader state, and user data.
+- Legacy notes and bookmarks are migrated safely and isolated by book.
+- Malformed JSON entries no longer prevent the application from starting.
+
+## 1.7.90 - Niezależne scenariusze testu Chromium
+
+### PL
+- Podzielono test Chromium na cztery niezależne scenariusze z osobnymi kontekstami i jawnie zdefiniowanym stanem początkowym.
+- Dodano automatyczną kontrolę izolacji pamięci pomiędzy scenariuszami bez zmian w działaniu i wyglądzie aplikacji.
+
+### EN
+- Split the Chromium test into four independent scenarios with separate contexts and explicitly defined initial state.
+- Added automated storage-isolation coverage between scenarios without changing application behavior or appearance.
+
 ## 1.7.89 - Interlinia połączona z właściwą księgą
 
 ### PL
